@@ -11,6 +11,8 @@ The main idea is that different questions may require different input modalities
 
 Our goal is to build a small controlled QA dataset that can be used to test whether a router can correctly choose between **TEXT, AUDIO, and BOTH** for each query. The dataset will later support modality-ablation experiments and adaptive routing experiments.
 
+For setup and instructions to reproduce the baseline experiments, see the [baseline evaluation guide](baseline_eval/README.md#reproducing).
+
 ## Source Dataset
 
 The questions are constructed from **MELD (Multimodal EmotionLines Dataset)**. Each MELD sample provides information such as the transcript, speaker, emotion/sentiment labels, dialogue ID, utterance ID, and the corresponding audio/video clip.
