@@ -118,6 +118,41 @@ sbatch --account=<your-account> slurm/run_eval.sbatch qwen2.5-omni-7b-instructed
 sbatch --account=<your-account> slurm/run_eval.sbatch gemma-4-e4b-it google/gemma-4-E4B-it
 ```
 
+### Planned router workflow
+
+The router arguments are available in the CLI. Execution is still being wired up.
+In this workflow, `--run-dir` selects where to save the output.
+
+> By default, router evaluation reuses saved baseline predictions. Pass `--run-model` only when you want the model to generate new answers.
+
+| Options | What happens |
+| --- | --- |
+| Neither `--run-model` nor `--router` | The oracle selects one saved baseline answer per question. |
+| `--router mlp` | MLP selects one saved baseline answer per question. |
+| `--run-model` | The model generates answers for all three modalities, creating a baseline. |
+| `--run-model --router mlp` | MLP selects a modality, and the model generates one new answer per question. |
+
+The router options are `oracle`, `mlp`, `logistic-regression`, and `attention`.
+If the selected router is pending implementation, the oracle chooses the modality
+and the output records the fallback.
+
+| `--model-id` | Default baseline directory |
+| --- | --- |
+| `Qwen/Qwen2.5-Omni-7B` (default) | `results/baselines/qwen2.5-omni-7b-instructed/` |
+| `google/gemma-4-E4B-it` | `results/baselines/gemma-4-e4b-it/` |
+
+Use `--baseline-dir` to read saved predictions from a different directory. If a
+required prediction is missing, the command reports it and exits.
+
+```bash
+# Evaluate MLP using Gemma's saved baseline
+python -m adamoss.infer --model-id google/gemma-4-E4B-it \
+  --router mlp --run-dir results/routers/gemma-4-e4b-it/mlp
+
+# Generate a fresh Qwen baseline in a separate directory
+python -m adamoss.infer --run-model --run-dir results/baselines/qwen-v2
+```
+
 ## Dataset notes
 
 [`data/meld_qa.csv`](data/meld_qa.csv) is the unmodified spreadsheet export, a newer

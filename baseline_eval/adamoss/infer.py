@@ -32,6 +32,14 @@ from adamoss.prepare_audio import SAMPLE_RATE
 from adamoss.prompts import SETTINGS, TRANSCRIPT_ONLY, build_conversation
 
 
+DEFAULT_MODEL_ID = "Qwen/Qwen2.5-Omni-7B"
+BASELINES_DIR = Path(__file__).resolve().parents[1] / "results" / "baselines"
+BASELINE_DIRS = {
+    DEFAULT_MODEL_ID: BASELINES_DIR / "qwen2.5-omni-7b-instructed",
+    "google/gemma-4-E4B-it": BASELINES_DIR / "gemma-4-e4b-it",
+}
+
+
 class Answerer:
     """Shared generation loop; subclasses load a model and prepare its inputs."""
 
@@ -119,13 +127,22 @@ def load_finished(path: Path) -> set[tuple[str, str]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--model-id", default="Qwen/Qwen2.5-Omni-7B")
+    parser.add_argument("--run-model", action="store_true")
+    parser.add_argument("--router", choices=("oracle", "mlp", "logistic-regression", "attention"), help="Router to use with saved baseline predictions")
+    parser.add_argument("--baseline-dir", type=Path, help="Directory containing the baseline predictions.jsonl (defaults to the selected model's baseline)")
+    parser.add_argument("--model-id", choices=tuple(BASELINE_DIRS), default=DEFAULT_MODEL_ID)
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
     parser.add_argument("--audio-dir", type=Path, default=MELD_DATA_ROOT / "audio")
     parser.add_argument("--settings", nargs="+", choices=SETTINGS, default=list(SETTINGS))
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")
     args = parser.parse_args()
+
+    if args.router is not None or args.baseline_dir is not None:
+        baseline_dir = args.baseline_dir or BASELINE_DIRS[args.model_id]
+        if args.run_dir.resolve() == baseline_dir.resolve():
+            parser.error("--run-dir must differ from --baseline-dir")
+        raise SystemExit("Router mode is not implemented yet.")
 
     examples = load_examples(args.qa_csv)[: args.limit]
     missing = [str(e.audio_path(args.audio_dir)) for e in examples if not e.audio_path(args.audio_dir).exists()]
