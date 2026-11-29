@@ -27,7 +27,7 @@ from transformers import (
     Qwen2_5OmniProcessor,
 )
 
-from adamoss.data import QAExample, load_examples
+from adamoss.data import QAExample, MELD_DATA_ROOT, load_examples
 from adamoss.prepare_audio import SAMPLE_RATE
 from adamoss.prompts import SETTINGS, TRANSCRIPT_ONLY, build_conversation
 
@@ -121,7 +121,7 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--model-id", default="Qwen/Qwen2.5-Omni-7B")
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
-    parser.add_argument("--audio-dir", type=Path, default=Path("data/audio"))
+    parser.add_argument("--audio-dir", type=Path, default=MELD_DATA_ROOT / "audio")
     parser.add_argument("--settings", nargs="+", choices=SETTINGS, default=list(SETTINGS))
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")

@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import csv
 import re
+import os
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+
+MELD_DATA_ROOT = Path(os.getenv("MELD_DATA_ROOT") or "/fs/scratch/PAS3239/group_11/meld")
 
 _CLIP_PATTERN = re.compile(r"(dia\d+_utt\d+)")
 

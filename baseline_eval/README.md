@@ -84,19 +84,28 @@ verdict) and `correct` (the verdict used in the tables). Delete the overrides fi
 
 ## Reproducing
 
-Requires a GPU with about 24 GB of memory and the original MELD archives (`train.tar.gz`,
-`test.tar.gz`) from the [MELD site](https://affective-meld.github.io). MELD media is not
-included in this repository. Run every command from this `baseline_eval/` folder.
+Run these commands from `baseline_eval/`. Inference requires a GPU with about 24 GB
+of memory.
+
+On OSC, the default MELD directory is `/fs/scratch/PAS3239/group_11/meld`.
+
+Place `train.tar.gz` and `test.tar.gz` from the [MELD site](https://affective-meld.github.io) in its `MELD.Raw/` subdirectory.
+The preparation script writes WAV files to `audio/<split>/` under the same
+directory. The QA CSV is checked into the repository at `data/meld_qa.csv`.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m adamoss.prepare_audio --meld-root /path/to/MELD.Raw   # 16 kHz WAV per clip
-python -m adamoss.infer --run-dir results/my-run                # resumes if interrupted
-python -m adamoss.score --run-dir results/my-run                # writes the result tables
+python -m adamoss.prepare_audio
+python -m adamoss.infer --run-dir results/my-run
+python -m adamoss.score --run-dir results/my-run
 pytest
 ```
+
+To use a different MELD directory, set `MELD_DATA_ROOT` before running these
+commands or submitting the Slurm job.
 
 Add `--model-id google/gemma-4-E4B-it` to `adamoss.infer` for Gemma. Audio goes before the
 text for Qwen and after it for Gemma, as Gemma's model card recommends.

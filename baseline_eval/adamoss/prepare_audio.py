@@ -18,7 +18,7 @@ import av
 import numpy as np
 import soundfile as sf
 
-from adamoss.data import load_examples
+from adamoss.data import MELD_DATA_ROOT, load_examples
 
 SAMPLE_RATE = 16_000
 ARCHIVES = {"train": "train.tar.gz", "dev": "dev.tar.gz", "test": "test.tar.gz"}
@@ -57,9 +57,9 @@ def extract_split(archive: Path, clips: set[str], output_dir: Path) -> set[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--meld-root", type=Path, required=True, help="Folder holding the *.tar.gz files")
+    parser.add_argument("--meld-root", type=Path, default=MELD_DATA_ROOT / "MELD.Raw", help="Folder holding the *.tar.gz files")
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
-    parser.add_argument("--audio-dir", type=Path, default=Path("data/audio"))
+    parser.add_argument("--audio-dir", type=Path, default=MELD_DATA_ROOT / "audio")
     args = parser.parse_args()
 
     clips_by_split: dict[str, set[str]] = {}
