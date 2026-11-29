@@ -163,7 +163,7 @@ def replay_oracle(qa_csv: Path, baseline_dir: Path, run_dir: Path, limit: int | 
         record = predictions.get((qid, setting))
         if record is None:
             raise SystemExit(f"Missing baseline prediction for {qid} / {setting}")
-        selected.append({**record, "router_requested": "oracle", "router_used": "oracle", "used_fallback": False})
+        selected.append({**record, "router": "oracle"})
 
     run_dir.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=run_dir, delete=False) as output:
