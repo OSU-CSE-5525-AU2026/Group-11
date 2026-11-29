@@ -16,6 +16,7 @@ import json
 import time
 from dataclasses import asdict
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Any
 
 import librosa
@@ -29,7 +30,8 @@ from transformers import (
 
 from adamoss.data import QAExample, MELD_DATA_ROOT, load_examples
 from adamoss.prepare_audio import SAMPLE_RATE
-from adamoss.prompts import SETTINGS, TRANSCRIPT_ONLY, build_conversation
+from adamoss.prompts import AUDIO_AND_TRANSCRIPT, AUDIO_ONLY, SETTINGS, TRANSCRIPT_ONLY, build_conversation
+from adamoss.routers import OracleRouter
 
 
 DEFAULT_MODEL_ID = "Qwen/Qwen2.5-Omni-7B"
@@ -124,6 +126,57 @@ def load_finished(path: Path) -> set[tuple[str, str]]:
         return {(record["qid"], record["setting"]) for record in map(json.loads, handle)}
 
 
+def replay_oracle(qa_csv: Path, baseline_dir: Path, run_dir: Path, limit: int | None) -> None:
+    baseline_path = baseline_dir / "predictions.jsonl"
+    if not baseline_path.is_file():
+        raise SystemExit(f"Baseline predictions not found: {baseline_path}")
+
+    predictions = {}
+    with baseline_path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            key = (record["qid"], record["setting"])
+            if key in predictions:
+                raise SystemExit(f"Duplicate baseline prediction for {key[0]} / {key[1]}")
+            predictions[key] = record
+    if not predictions:
+        raise SystemExit(f"Baseline has no predictions: {baseline_path}")
+
+    question_ids = list(dict.fromkeys(qid for qid, _ in predictions))[:limit]
+    examples = {example.qid: example for example in load_examples(qa_csv)}
+    missing_ids = [qid for qid in question_ids if qid not in examples]
+    if missing_ids:
+        raise SystemExit(f"Baseline questions missing from {qa_csv}: {', '.join(missing_ids)}")
+
+    oracle = OracleRouter({qid: examples[qid].question_type for qid in question_ids})
+    settings_by_route = {
+        "TEXT": TRANSCRIPT_ONLY,
+        "AUDIO": AUDIO_ONLY,
+        "BOTH": AUDIO_AND_TRANSCRIPT,
+    }
+    selected = []
+    for qid in question_ids:
+        route = oracle.route(qid, examples[qid].question)
+        setting = settings_by_route[route]
+        record = predictions.get((qid, setting))
+        if record is None:
+            raise SystemExit(f"Missing baseline prediction for {qid} / {setting}")
+        selected.append({**record, "router_requested": "oracle", "router_used": "oracle", "used_fallback": False})
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=run_dir, delete=False) as output:
+        temporary_path = Path(output.name)
+        try:
+            for record in selected:
+                output.write(json.dumps(record, ensure_ascii=False) + "\n")
+            output.close()
+            temporary_path.replace(run_dir / "predictions.jsonl")
+        finally:
+            temporary_path.unlink(missing_ok=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run-dir", type=Path, required=True)
@@ -138,10 +191,15 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")
     args = parser.parse_args()
 
-    if args.router is not None or args.baseline_dir is not None:
+    if not args.run_model:
+        if args.router not in (None, "oracle"):
+            raise SystemExit("Router mode is not implemented yet.")
         baseline_dir = args.baseline_dir or BASELINE_DIRS[args.model_id]
         if args.run_dir.resolve() == baseline_dir.resolve():
             parser.error("--run-dir must differ from --baseline-dir")
+        replay_oracle(args.qa_csv, baseline_dir, args.run_dir, args.limit)
+        return
+    if args.router is not None:
         raise SystemExit("Router mode is not implemented yet.")
 
     examples = load_examples(args.qa_csv)[: args.limit]

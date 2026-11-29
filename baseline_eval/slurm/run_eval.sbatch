@@ -12,11 +12,11 @@
 
 set -euo pipefail
 
-RUN_DIR="results/${1:-qwen2.5-omni-7b}"
+RUN_DIR="results/baselines/${1:-qwen2.5-omni-7b}"
 source .venv/bin/activate
 
 # Without a usable GPU the model would silently fall back to the CPU.
 python -c "import torch; assert torch.cuda.is_available(), 'No usable GPU'; print(torch.cuda.get_device_name(0))"
 
-python -m adamoss.infer --run-dir "$RUN_DIR" --model-id "${2:-Qwen/Qwen2.5-Omni-7B}"
+python -m adamoss.infer --run-model --run-dir "$RUN_DIR" --model-id "${2:-Qwen/Qwen2.5-Omni-7B}"
 python -m adamoss.score --run-dir "$RUN_DIR"

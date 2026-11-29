@@ -99,8 +99,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m adamoss.prepare_audio
-python -m adamoss.infer --run-dir results/my-run
-python -m adamoss.score --run-dir results/my-run
+python -m adamoss.infer --run-model --run-dir results/baselines/qwen-v2
+python -m adamoss.score --run-dir results/baselines/qwen-v2
 pytest
 ```
 
@@ -110,48 +110,40 @@ commands or submitting the Slurm job.
 Add `--model-id google/gemma-4-E4B-it` to `adamoss.infer` for Gemma. Audio goes before the
 text for Qwen and after it for Gemma, as Gemma's model card recommends.
 
-On OSC Ascend (partition `nextgen`), each run took about 7 minutes on one A100:
+On OSC Ascend (partition `nextgen`), the published 81-question runs took about
+7 minutes each on one A100. The Slurm script generates and scores a baseline in
+`results/baselines/<run-name>/`.
 
 ```bash
 mkdir -p logs   # Slurm writes job output here
-sbatch --account=<your-account> slurm/run_eval.sbatch qwen2.5-omni-7b-instructed
-sbatch --account=<your-account> slurm/run_eval.sbatch gemma-4-e4b-it google/gemma-4-E4B-it
+sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch qwen-v2
+sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch gemma-v2 google/gemma-4-E4B-it
 ```
 
-### Planned router workflow
-
-The router arguments are available in the CLI. Execution is still being wired up.
-In this workflow, `--run-dir` selects where to save the output.
+### Run the oracle with saved predictions
 
 > By default, router evaluation reuses saved baseline predictions. Pass `--run-model` only when you want the model to generate new answers.
 
-| Options | What happens |
-| --- | --- |
-| Neither `--run-model` nor `--router` | The oracle selects one saved baseline answer per question. |
-| `--router mlp` | MLP selects one saved baseline answer per question. |
-| `--run-model` | The model generates answers for all three modalities, creating a baseline. |
-| `--run-model --router mlp` | MLP selects a modality, and the model generates one new answer per question. |
-
-The router options are `oracle`, `mlp`, `logistic-regression`, and `attention`.
-If the selected router is pending implementation, the oracle chooses the modality
-and the output records the fallback.
+The oracle selects one saved answer per question using its annotated modality
+and writes `predictions.jsonl` to `--run-dir`. You can select it explicitly
+with `--router oracle`.
 
 | `--model-id` | Default baseline directory |
 | --- | --- |
 | `Qwen/Qwen2.5-Omni-7B` (default) | `results/baselines/qwen2.5-omni-7b-instructed/` |
 | `google/gemma-4-E4B-it` | `results/baselines/gemma-4-e4b-it/` |
 
-Use `--baseline-dir` to read saved predictions from a different directory. If a
-required prediction is missing, the command reports it and exits.
-
 ```bash
-# Evaluate MLP using Gemma's saved baseline
-python -m adamoss.infer --model-id google/gemma-4-E4B-it \
-  --router mlp --run-dir results/routers/gemma-4-e4b-it/mlp
+python -m adamoss.infer --run-dir results/routers/qwen-oracle
 
-# Generate a fresh Qwen baseline in a separate directory
-python -m adamoss.infer --run-model --run-dir results/baselines/qwen-v2
+# Use a custom baseline directory
+python -m adamoss.infer --baseline-dir results/baselines/qwen-v2 \
+  --run-dir results/routers/qwen-oracle-v2
 ```
+
+If a required prediction is missing, the command reports it and exits. MLP,
+logistic regression, attention, and generating new answers with a router are
+pending implementation.
 
 ## Dataset notes
 

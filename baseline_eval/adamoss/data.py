@@ -40,7 +40,7 @@ def load_examples(csv_path: Path) -> list[QAExample]:
     - Rows without a question (spreadsheet separators) are dropped.
     - Clip names are normalised, since some lack ``.mp4`` or have a trailing dot, and
       known wrong clips are replaced using ``CLIP_CORRECTIONS``.
-    - ``question_type_corrected`` is used, as it holds the reviewers' final label.
+    - ``question_type_corrected`` takes precedence when provided.
     - Rows without an ID get one derived from their split and clip.
     """
     examples = []
@@ -69,7 +69,8 @@ def load_examples(csv_path: Path) -> list[QAExample]:
                     transcript=row["transcript"].strip(),
                     question=question,
                     gold_answer=row["gold_answer"].strip(),
-                    question_type=row["question_type_corrected"].strip(),
+                    question_type=(row.get("question_type_corrected") or "").strip()
+                    or row["question_type"].strip(),
                     review_status=row["review_status"].strip(),
                 )
             )
