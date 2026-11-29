@@ -40,6 +40,11 @@ BASELINE_DIRS = {
     DEFAULT_MODEL_ID: BASELINES_DIR / "qwen2.5-omni-7b-instructed",
     "google/gemma-4-E4B-it": BASELINES_DIR / "gemma-4-e4b-it",
 }
+SETTINGS_BY_ROUTE = {
+    "TEXT": TRANSCRIPT_ONLY,
+    "AUDIO": AUDIO_ONLY,
+    "BOTH": AUDIO_AND_TRANSCRIPT,
+}
 
 
 class Answerer:
@@ -119,11 +124,23 @@ def load_answerer(model_id: str, max_new_tokens: int) -> Answerer:
     return answerer_class(model_id, max_new_tokens)
 
 
-def load_finished(path: Path) -> set[tuple[str, str]]:
+def load_finished(path: Path, *, model_id: str, router: str | None) -> set[tuple[str, str]]:
     if not path.exists():
         return set()
+    finished = set()
     with open(path, encoding="utf-8") as handle:
-        return {(record["qid"], record["setting"]) for record in map(json.loads, handle)}
+        for record in map(json.loads, handle):
+            if (
+                record.get("model_id") != model_id
+                or record.get("router") != router
+                or (router == "oracle" and record.get("prediction_source") != "model")
+            ):
+                raise SystemExit(
+                    f"{path} contains predictions from a different model or inference mode. "
+                    "Use a different --run-dir."
+                )
+            finished.add((record["qid"], record["setting"]))
+    return finished
 
 
 def replay_oracle(qa_csv: Path, baseline_dir: Path, run_dir: Path, limit: int | None) -> None:
@@ -151,15 +168,10 @@ def replay_oracle(qa_csv: Path, baseline_dir: Path, run_dir: Path, limit: int | 
         raise SystemExit(f"Baseline questions missing from {qa_csv}: {', '.join(missing_ids)}")
 
     oracle = OracleRouter({qid: examples[qid].question_type for qid in question_ids})
-    settings_by_route = {
-        "TEXT": TRANSCRIPT_ONLY,
-        "AUDIO": AUDIO_ONLY,
-        "BOTH": AUDIO_AND_TRANSCRIPT,
-    }
     selected = []
     for qid in question_ids:
         route = oracle.route(qid, examples[qid].question)
-        setting = settings_by_route[route]
+        setting = SETTINGS_BY_ROUTE[route]
         record = predictions.get((qid, setting))
         if record is None:
             raise SystemExit(f"Missing baseline prediction for {qid} / {setting}")
@@ -181,7 +193,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--run-model", action="store_true")
-    parser.add_argument("--router", choices=("oracle", "mlp", "logistic-regression", "attention"), help="Router to use with saved baseline predictions")
+    parser.add_argument("--router", choices=("oracle", "mlp", "logistic-regression", "attention"), help="Router to use when selecting a modality")
     parser.add_argument("--baseline-dir", type=Path, help="Directory containing the baseline predictions.jsonl (defaults to the selected model's baseline)")
     parser.add_argument("--model-id", choices=tuple(BASELINE_DIRS), default=DEFAULT_MODEL_ID)
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
@@ -191,35 +203,46 @@ def main() -> None:
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")
     args = parser.parse_args()
 
+    if args.router not in (None, "oracle"):
+        raise SystemExit("Router mode is not implemented yet.")
     if not args.run_model:
-        if args.router not in (None, "oracle"):
-            raise SystemExit("Router mode is not implemented yet.")
         baseline_dir = args.baseline_dir or BASELINE_DIRS[args.model_id]
         if args.run_dir.resolve() == baseline_dir.resolve():
             parser.error("--run-dir must differ from --baseline-dir")
         replay_oracle(args.qa_csv, baseline_dir, args.run_dir, args.limit)
         return
-    if args.router is not None:
-        raise SystemExit("Router mode is not implemented yet.")
-
     examples = load_examples(args.qa_csv)[: args.limit]
-    missing = [str(e.audio_path(args.audio_dir)) for e in examples if not e.audio_path(args.audio_dir).exists()]
-    if missing:
-        raise SystemExit(f"{len(missing)} audio files missing; run adamoss.prepare_audio first: {missing[:3]}")
+    if args.router == "oracle":
+        oracle = OracleRouter({example.qid: example.question_type for example in examples})
+        requested = [
+            (example, SETTINGS_BY_ROUTE[oracle.route(example.qid, example.question)])
+            for example in examples
+        ]
+        route_metadata = {"router": "oracle", "prediction_source": "model"}
+    else:
+        requested = [(example, setting) for example in examples for setting in args.settings]
+        route_metadata = {}
 
-    args.run_dir.mkdir(parents=True, exist_ok=True)
     predictions_path = args.run_dir / "predictions.jsonl"
-    finished = load_finished(predictions_path)
-    pending = [(e, s) for e in examples for s in args.settings if (e.qid, s) not in finished]
+    finished = load_finished(predictions_path, model_id=args.model_id, router=args.router)
+    pending = [(example, setting) for example, setting in requested if (example.qid, setting) not in finished]
     print(f"{len(pending)} predictions to generate ({len(finished)} already done)", flush=True)
     if not pending:
         return
 
+    audio_paths = dict.fromkeys(
+        example.audio_path(args.audio_dir) for example, setting in pending if setting != TRANSCRIPT_ONLY
+    )
+    missing = [str(path) for path in audio_paths if not path.is_file()]
+    if missing:
+        raise SystemExit(f"{len(missing)} audio files missing; run adamoss.prepare_audio first: {missing[:3]}")
+
+    args.run_dir.mkdir(parents=True, exist_ok=True)
     answerer = load_answerer(args.model_id, args.max_new_tokens)
     with open(predictions_path, "a", encoding="utf-8") as handle:
         for index, (example, setting) in enumerate(pending, start=1):
             result = answerer.answer(example, setting, args.audio_dir)
-            record = {**asdict(example), "setting": setting, "model_id": args.model_id, **result}
+            record = {**asdict(example), "setting": setting, "model_id": args.model_id, **result, **route_metadata}
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             handle.flush()
             print(f"[{index}/{len(pending)}] {example.qid} {setting}: {result['prediction']!r}", flush=True)

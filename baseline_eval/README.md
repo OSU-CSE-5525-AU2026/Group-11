@@ -120,7 +120,7 @@ sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch qwen-v2
 sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch gemma-v2 google/gemma-4-E4B-it
 ```
 
-### Run the oracle with saved predictions
+### Run the oracle
 
 > By default, router evaluation reuses saved baseline predictions. Pass `--run-model` only when you want the model to generate new answers.
 
@@ -141,9 +141,18 @@ python -m adamoss.infer --baseline-dir results/baselines/qwen-v2 \
   --run-dir results/routers/qwen-oracle-v2
 ```
 
-If a required prediction is missing, the command reports it and exits. MLP,
-logistic regression, attention, and generating new answers with a router are
-pending implementation.
+If a required saved prediction is missing, the command reports it and exits.
+
+To generate one new answer per question using the annotated modality, pass
+`--run-model --router oracle`. Use a separate output directory for this run.
+The following example processes just the first question on a GPU node.
+
+```bash
+python -m adamoss.infer --run-model --router oracle --limit 1 \
+  --run-dir results/routers/qwen-oracle-generated
+```
+
+MLP, logistic regression, and attention are pending implementation.
 
 ## Dataset notes
 
