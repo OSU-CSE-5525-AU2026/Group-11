@@ -1,0 +1,13 @@
+subset,question_type,setting,n,judge_accuracy,ci95_low,ci95_high,token_f1,bertscore_f1,mean_input_tokens,mean_latency_s
+all,ALL,audio_only,1,1.0000,0.2065,1.0000,1.0000,0.9586,202.0000,9.7800
+all,ALL,transcript_only,1,1.0000,0.2065,1.0000,1.0000,1.0000,85.0000,0.2010
+all,ALL,audio_and_transcript,1,1.0000,0.2065,1.0000,1.0000,1.0000,231.0000,0.1380
+all,TEXT,audio_only,1,1.0000,0.2065,1.0000,1.0000,0.9586,202.0000,9.7800
+all,TEXT,transcript_only,1,1.0000,0.2065,1.0000,1.0000,1.0000,85.0000,0.2010
+all,TEXT,audio_and_transcript,1,1.0000,0.2065,1.0000,1.0000,1.0000,231.0000,0.1380
+approved,ALL,audio_only,1,1.0000,0.2065,1.0000,1.0000,0.9586,202.0000,9.7800
+approved,ALL,transcript_only,1,1.0000,0.2065,1.0000,1.0000,1.0000,85.0000,0.2010
+approved,ALL,audio_and_transcript,1,1.0000,0.2065,1.0000,1.0000,1.0000,231.0000,0.1380
+approved,TEXT,audio_only,1,1.0000,0.2065,1.0000,1.0000,0.9586,202.0000,9.7800
+approved,TEXT,transcript_only,1,1.0000,0.2065,1.0000,1.0000,1.0000,85.0000,0.2010
+approved,TEXT,audio_and_transcript,1,1.0000,0.2065,1.0000,1.0000,1.0000,231.0000,0.1380

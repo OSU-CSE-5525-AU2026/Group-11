@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import csv
 import re
+import os
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+
+MELD_DATA_ROOT = Path(os.getenv("MELD_DATA_ROOT") or "/fs/scratch/PAS3239/group_11/meld")
 
 _CLIP_PATTERN = re.compile(r"(dia\d+_utt\d+)")
 
@@ -37,7 +40,7 @@ def load_examples(csv_path: Path) -> list[QAExample]:
     - Rows without a question (spreadsheet separators) are dropped.
     - Clip names are normalised, since some lack ``.mp4`` or have a trailing dot, and
       known wrong clips are replaced using ``CLIP_CORRECTIONS``.
-    - ``question_type_corrected`` is used, as it holds the reviewers' final label.
+    - ``question_type_corrected`` takes precedence when provided.
     - Rows without an ID get one derived from their split and clip.
     """
     examples = []
@@ -66,7 +69,8 @@ def load_examples(csv_path: Path) -> list[QAExample]:
                     transcript=row["transcript"].strip(),
                     question=question,
                     gold_answer=row["gold_answer"].strip(),
-                    question_type=row["question_type_corrected"].strip(),
+                    question_type=(row.get("question_type_corrected") or "").strip()
+                    or row["question_type"].strip(),
                     review_status=row["review_status"].strip(),
                 )
             )
