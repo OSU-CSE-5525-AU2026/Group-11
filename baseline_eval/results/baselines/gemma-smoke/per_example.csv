@@ -1,0 +1,4 @@
+qid,question_type,review_status,setting,question,gold_answer,prediction,correct,judge_correct,token_f1,bertscore_f1
+T001,TEXT,Approved,audio_and_transcript,What system was Chandler's company transitioning to?,GR-6,GR-6,True,True,1.0,1.0
+T001,TEXT,Approved,audio_only,What system was Chandler's company transitioning to?,GR-6,GR6,True,True,1.0,0.9586181
+T001,TEXT,Approved,transcript_only,What system was Chandler's company transitioning to?,GR-6,GR-6,True,True,1.0,1.0

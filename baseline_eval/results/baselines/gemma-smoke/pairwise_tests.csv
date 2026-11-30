@@ -1,0 +1,13 @@
+subset,question_type,setting_a,setting_b,n,only_a_correct,only_b_correct,mcnemar_p
+all,ALL,audio_only,transcript_only,1,0,0,1.0000
+all,ALL,audio_only,audio_and_transcript,1,0,0,1.0000
+all,ALL,transcript_only,audio_and_transcript,1,0,0,1.0000
+all,TEXT,audio_only,transcript_only,1,0,0,1.0000
+all,TEXT,audio_only,audio_and_transcript,1,0,0,1.0000
+all,TEXT,transcript_only,audio_and_transcript,1,0,0,1.0000
+approved,ALL,audio_only,transcript_only,1,0,0,1.0000
+approved,ALL,audio_only,audio_and_transcript,1,0,0,1.0000
+approved,ALL,transcript_only,audio_and_transcript,1,0,0,1.0000
+approved,TEXT,audio_only,transcript_only,1,0,0,1.0000
+approved,TEXT,audio_only,audio_and_transcript,1,0,0,1.0000
+approved,TEXT,transcript_only,audio_and_transcript,1,0,0,1.0000

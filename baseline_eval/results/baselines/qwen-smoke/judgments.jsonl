@@ -1,0 +1,3 @@
+{"qid": "T001", "setting": "audio_only", "correct": true, "reply": "CORRECT", "judge": "Qwen/Qwen2-7B-Instruct"}
+{"qid": "T001", "setting": "transcript_only", "correct": true, "reply": "CORRECT", "judge": "Qwen/Qwen2-7B-Instruct"}
+{"qid": "T001", "setting": "audio_and_transcript", "correct": true, "reply": "CORRECT", "judge": "Qwen/Qwen2-7B-Instruct"}

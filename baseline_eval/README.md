@@ -15,6 +15,41 @@ Every question, whatever its type, is asked in all three settings:
 
 ## Results
 
+### Full dataset (231 questions)
+
+Correct answers out of the total, with 95% Wilson intervals. Each model produced
+693 predictions, three per question. These tables use the original verdicts from
+Qwen2-7B-Instruct.
+
+**Qwen2.5-Omni-7B**
+
+| Question type | Transcript only | Audio only | Audio + transcript |
+| --- | --- | --- | --- |
+| TEXT | 75/76 (0.93–1.00) | 66/76 (0.77–0.93) | 75/76 (0.93–1.00) |
+| AUDIO | 45/78 (0.47–0.68) | 49/78 (0.52–0.73) | 50/78 (0.53–0.74) |
+| BOTH | 42/77 (0.43–0.65) | 34/77 (0.34–0.55) | 41/77 (0.42–0.64) |
+| All | 162/231 (0.64–0.76) | 149/231 (0.58–0.70) | 166/231 (0.66–0.77) |
+
+**Gemma 4 E4B** (`google/gemma-4-E4B-it`)
+
+| Question type | Transcript only | Audio only | Audio + transcript |
+| --- | --- | --- | --- |
+| TEXT | 74/76 (0.91–0.99) | 62/76 (0.71–0.89) | 74/76 (0.91–0.99) |
+| AUDIO | 42/78 (0.43–0.64) | 41/78 (0.42–0.63) | 41/78 (0.42–0.63) |
+| BOTH | 35/77 (0.35–0.57) | 32/77 (0.31–0.53) | 31/77 (0.30–0.51) |
+| All | 151/231 (0.59–0.71) | 135/231 (0.52–0.65) | 146/231 (0.57–0.69) |
+
+For both models, the best overall setting scored higher than audio only in the
+paired comparisons (uncorrected McNemar p = 0.0095 for Qwen and p = 0.0402 for
+Gemma). Comparing transcript only with audio plus transcript yielded p = 0.5034
+for Qwen and p = 0.4869 for Gemma.
+
+The [Qwen run](results/baselines/qwen-full-231/) and
+[Gemma run](results/baselines/gemma-full-231/) include `per_example.csv`,
+`pairwise_tests.csv`, and `summary.csv`, which also reports the 46 approved questions.
+
+### Historical 81-question results
+
 Correct answers out of the total for all 81 questions, with 95% Wilson intervals. Verdicts
 come from an LLM judge plus the [reviewed corrections](#judge-corrections).
 
@@ -36,7 +71,7 @@ come from an LLM judge plus the [reviewed corrections](#judge-corrections).
 | BOTH | 12/27 (0.28–0.63) | 12/27 (0.28–0.63) | 15/27 (0.37–0.72) |
 | All | 45/81 (0.45–0.66) | 43/81 (0.42–0.64) | 52/81 (0.53–0.74) |
 
-### What this shows
+#### What this shows
 
 - **Without audio, both models do much worse on AUDIO questions than on TEXT questions.**
   Transcript-only falls from 25/26 on TEXT to 14/28 (Qwen) and 8/28 (Gemma) on AUDIO, and
@@ -52,9 +87,9 @@ come from an LLM judge plus the [reviewed corrections](#judge-corrections).
 - **Having both modalities helps Gemma only.** Gemma overall is better with both than with
   transcript only (p = 0.04) or audio only (p = 0.05). Qwen shows no significant differences.
 
-The p-values come from exact McNemar tests, uncorrected for the many comparisons made, so
-treat them as suggestive. Each run's folder under [`results/`](results/) has `summary.csv`
-(including the 46 reviewer-approved questions), `pairwise_tests.csv` and `per_example.csv`.
+The p-values come from exact McNemar tests, uncorrected for multiple comparisons.
+The historical runs are in the [Qwen](results/baselines/qwen2.5-omni-7b-instructed/)
+and [Gemma](results/baselines/gemma-4-e4b-it/) baseline directories.
 
 ## Metrics
 
@@ -63,8 +98,9 @@ fact and a tone), and answers vary in length. Overlap metrics handle this poorly
 speaker is male, and the second speaker is female" gets token F1 = 1.0 against a gold answer
 with the genders reversed. The judge is Qwen2-7B-Instruct.
 
-**Secondary: token F1 and BERTScore,** which need no judge. Token F1 separates right from
-wrong answers better (about 0.70 vs 0.27) than BERTScore (about 0.95 vs 0.90).
+**Secondary: token F1 and BERTScore,** which need no judge. In the historical runs,
+token F1 separated right from wrong answers better (about 0.70 vs 0.27) than
+BERTScore (about 0.95 vs 0.90).
 
 Accuracy intervals are Wilson intervals. Settings are compared with an exact McNemar test
 because they answer the same questions. Input tokens and `generate()` latency are recorded
@@ -73,14 +109,13 @@ per question; latency excludes audio loading and preprocessing.
 ### Judge corrections
 
 The judge makes mistakes, including accepting refusals such as "the transcript does not
-provide enough context", which its rules count as wrong. All 486 verdicts from the two runs
-were therefore read and clear errors corrected: 8 for Qwen and 16 for Gemma, with a reason
-for each, in each run's `judge_overrides.csv`.
+provide enough context", which its rules count as wrong. The historical 81-question
+runs included a manual review of all 486 verdicts. The team's overrides are recorded
+in each run's `judge_overrides.csv` (8 for Qwen and 16 for Gemma).
 
-Borderline verdicts were left alone. The corrections still need checking by the team.
-`per_example.csv` keeps both `judge_correct` (the raw
-verdict) and `correct` (the verdict used in the tables). Delete the overrides file and rerun
-`adamoss.score` to get the raw results.
+The full 231-question runs use the original judge verdicts. `per_example.csv`
+keeps both `judge_correct` (the original verdict) and `correct` (the verdict used
+in the tables after applying any overrides).
 
 ## Reproducing
 
@@ -94,13 +129,14 @@ The preparation script writes WAV files to `audio/<split>/` under the same
 directory. The QA CSV is checked into the repository at `data/meld_qa.csv`.
 
 ```bash
+module load python/3.12
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m adamoss.prepare_audio
-python -m adamoss.infer --run-model --run-dir results/baselines/qwen-v2
-python -m adamoss.score --run-dir results/baselines/qwen-v2
+python -m adamoss.infer --run-model --run-dir results/baselines/qwen-full-231-repro
+python -m adamoss.score --run-dir results/baselines/qwen-full-231-repro
 pytest
 ```
 
@@ -110,15 +146,24 @@ commands or submitting the Slurm job.
 Add `--model-id google/gemma-4-E4B-it` to `adamoss.infer` for Gemma. Audio goes before the
 text for Qwen and after it for Gemma, as Gemma's model card recommends.
 
-On OSC Ascend (partition `nextgen`), the published 81-question runs took about
-7 minutes each on one A100. The Slurm script generates and scores a baseline in
-`results/baselines/<run-name>/`.
+On OSC Ascend, submit the audio preparation job once. It prepares 224 unique WAVs
+in scratch for the full dataset.
 
 ```bash
 mkdir -p logs   # Slurm writes job output here
-sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch qwen-v2
-sbatch --account=YOUR_ACCOUNT slurm/run_eval.sbatch gemma-v2 google/gemma-4-E4B-it
+sbatch slurm/prepare_audio.sbatch
 ```
+
+Once the audio job completes, submit one GPU job per model. These commands use
+fresh run names, so each reproduction has its own results directory.
+
+```bash
+sbatch slurm/run_eval.sbatch qwen-full-231-repro Qwen/Qwen2.5-Omni-7B
+sbatch slurm/run_eval.sbatch gemma-full-231-repro google/gemma-4-E4B-it
+```
+
+The script generates and scores a baseline in `results/baselines/<run-name>/`.
+On one A100 per job, the saved full runs took 5:53 for Qwen and 10:49 for Gemma.
 
 ### Run the oracle
 
@@ -136,9 +181,9 @@ with `--router oracle`.
 ```bash
 python -m adamoss.infer --run-dir results/routers/qwen-oracle
 
-# Use a custom baseline directory
-python -m adamoss.infer --baseline-dir results/baselines/qwen-v2 \
-  --run-dir results/routers/qwen-oracle-v2
+# Use the full 231-question baseline
+python -m adamoss.infer --baseline-dir results/baselines/qwen-full-231 \
+  --run-dir results/routers/qwen-oracle-full-231
 ```
 
 If a required saved prediction is missing, the command reports it and exits.
@@ -156,28 +201,30 @@ MLP, logistic regression, and attention are pending implementation.
 
 ## Dataset notes
 
-[`data/meld_qa.csv`](data/meld_qa.csv) is the unmodified spreadsheet export, a newer
-version than the CSV at the top of this repository (which has 61 questions and no
-`question_type_corrected` column). It has 81
-questions: 26 TEXT, 28 AUDIO and 27 BOTH, of which 46 are Approved, 15 marked Revise and
-20 Needs Review. [`adamoss/data.py`](adamoss/data.py) handles these issues when loading:
+[`data/meld_qa.csv`](data/meld_qa.csv) combines the original 81 questions and the
+150-question expansion. `qa_set` records the source of each row. The unified CSV
+has 76 `TEXT`, 78 `AUDIO`, and 77 `BOTH` questions. Of the original 81, 46 are
+approved, 15 are marked `Revise`, and 20 are marked `Needs Review`. The 150
+expansion rows have an empty review status.
 
 - **Clip names repeat across MELD splits** with different content, so audio is always
   looked up by split as well as name.
-- **Two rows pointed at the wrong clip**, found by comparing against the official MELD
-  CSVs: A004 now uses `dia9_utt1` and A008 uses `dia20_utt15`.
-- **Inconsistent file names and IDs:** a blank row is dropped, file names are normalised,
-  and the 11 test rows without IDs get generated ones such as `test-dia210_utt4-q1`.
-- `question_type_corrected` is used as the question type.
+- **Two clip references were corrected** against the official MELD CSVs. A004
+  uses `dia9_utt1` and A008 uses `dia20_utt15`.
+- The [loader](adamoss/data.py) normalizes filenames and generates IDs for the 11
+  test questions without one, such as `test-dia210_utt4-q1`.
+- The loader uses `question_type_corrected` when available and `question_type`
+  otherwise.
 
 ## Limitations
 
-- **Small sample:** about 27 questions per type, which is too few to detect modest effects.
-- **Weak test of audio use:** roughly 70% of AUDIO questions are yes/no or either/or, so
-  guessing can score near 50%. Questions can also leak information through quoted words and
-  names, which may explain why transcript-only Qwen does as well as it does.
-- **Unreviewed data:** 35 of the 81 questions are not yet approved, and some gold answers
-  are vague or subjective.
+- **Sample size:** the full dataset has 76–78 questions per type, and the approved
+  subset has 46 questions in total. Modest effects remain hard to measure precisely.
+- **Question phrasing:** roughly 70% of the `AUDIO` questions in the historical
+  run were yes/no or either/or. Guessing and clues in the wording can help models
+  answer these questions.
+- **Review coverage:** 46 of the 231 questions are approved. Some gold answers are
+  vague or subjective, and the full-run judge verdicts await manual review.
 - **Single utterance only:** the model never sees the surrounding dialogue.
 
 ## Project layout
@@ -191,8 +238,8 @@ adamoss/
   metrics.py         Token F1, Wilson intervals, McNemar test
   score.py           Judge answers and write result tables
 data/meld_qa.csv     QA dataset
-results/             Predictions, verdicts, corrections and summary tables
-slurm/               Batch script
+results/baselines/   Predictions, verdicts, corrections and summary tables
+slurm/               Audio preparation and evaluation scripts
 tests/               Unit tests
 ```
 
