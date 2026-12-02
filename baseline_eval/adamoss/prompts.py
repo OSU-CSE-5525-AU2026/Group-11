@@ -6,6 +6,11 @@ AUDIO_ONLY = "audio_only"
 TRANSCRIPT_ONLY = "transcript_only"
 AUDIO_AND_TRANSCRIPT = "audio_and_transcript"
 SETTINGS = (AUDIO_ONLY, TRANSCRIPT_ONLY, AUDIO_AND_TRANSCRIPT)
+SETTINGS_BY_ROUTE = {
+    "TEXT": TRANSCRIPT_ONLY,
+    "AUDIO": AUDIO_ONLY,
+    "BOTH": AUDIO_AND_TRANSCRIPT,
+}
 
 ANSWER_SYSTEM_PROMPT = (
     "Reply with a short, direct answer. If the question asks about more than one thing, "
