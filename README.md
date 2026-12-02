@@ -11,7 +11,7 @@ The main idea is that different questions may require different input modalities
 
 Our goal is to build a controlled QA dataset that can be used to test whether a router can correctly choose between **TEXT, AUDIO, and BOTH** for each query. The dataset supports modality-ablation experiments and adaptive routing experiments.
 
-For setup and instructions to reproduce the baseline experiments, see the [baseline evaluation guide](baseline_eval/README.md#reproducing).
+See the [router study](baseline_eval/ROUTER_EXPERIMENTS.md) for the Oracle, zero-shot experiments, results, and latency analysis. The [baseline evaluation guide](baseline_eval/README.md#reproducing) contains setup and run commands.
 
 ## Source Dataset
 
@@ -89,7 +89,7 @@ Team members used the following criteria to review questions from the original s
 
 Reviewers recorded feedback in `reviewer_notes` and updated `review_status` when a question was approved or required revision.
 
-## Next Step
+## Evaluation
 
 The modality-ablation baseline evaluates every question under three inference conditions:
 
@@ -97,7 +97,7 @@ The modality-ablation baseline evaluates every question under three inference co
 - Audio Only
 - Audio + Transcript
 
-The next step is to compare the accuracy and cost of adaptive routers against these fixed-modality baselines.
+The [router study](baseline_eval/ROUTER_EXPERIMENTS.md#full-benchmark-results) compares the fixed-modality baselines with the annotation Oracle and zero-shot routers.
 
 ## Modality-Ablation Baseline Results
 

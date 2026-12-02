@@ -1,0 +1,65 @@
+id,question,label,subtype,predicted_audio,router_model
+R0295,What reason does Carol give for quitting her job?,TEXT,fact_reason,True,Qwen/Qwen2.5-0.5B-Instruct
+R0962,Who does the woman say is coming to the birthday party?,TEXT,fact_who,True,Qwen/Qwen2.5-0.5B-Instruct
+R0521,Why does Monica want to leave Monica's apartment early?,TEXT,fact_reason,True,Qwen/Qwen2.5-0.5B-Instruct
+R0014,What does Janice want to cook for the dinner?,TEXT,fact_what,True,Qwen/Qwen2.5-0.5B-Instruct
+R0227,What does Mr. Geller say his job is?,TEXT,fact_content,True,Qwen/Qwen2.5-0.5B-Instruct
+R0793,Where is Emily going after the party?,TEXT,fact_where,False,Qwen/Qwen2.5-0.5B-Instruct
+R0419,How many cats does Gunther say he has?,TEXT,fact_number,True,Qwen/Qwen2.5-0.5B-Instruct
+R0846,Which noise does Chandler say kept him up all night?,TEXT,anti_keyword,True,Qwen/Qwen2.5-0.5B-Instruct
+R0417,What does Mr. Geller order at the mall?,TEXT,fact_what,False,Qwen/Qwen2.5-0.5B-Instruct
+R0012,What day is the game Monica mentions?,TEXT,fact_when,True,Qwen/Qwen2.5-0.5B-Instruct
+R0506,Where does Mrs. Geller want to have the party?,TEXT,fact_where,False,Qwen/Qwen2.5-0.5B-Instruct
+R0750,What nickname does Ursula use for Mike?,TEXT,fact_what,True,Qwen/Qwen2.5-0.5B-Instruct
+R0872,What job does Janice say she applied for?,TEXT,fact_what,True,Qwen/Qwen2.5-0.5B-Instruct
+R0050,Why does the receptionist say he was late?,TEXT,fact_reason,True,Qwen/Qwen2.5-0.5B-Instruct
+R0555,What does Ursula say she is allergic to?,TEXT,fact_what,True,Qwen/Qwen2.5-0.5B-Instruct
+R0271,Where does Phoebe say Gunther grew up?,TEXT,fact_where,True,Qwen/Qwen2.5-0.5B-Instruct
+R0208,Does Richard speak quickly or slowly?,AUDIO,delivery,True,Qwen/Qwen2.5-0.5B-Instruct
+R0121,Is Janice slightly frustrated or extremely frustrated?,AUDIO,intensity,True,Qwen/Qwen2.5-0.5B-Instruct
+R0863,Is more than one person talking at the same time?,AUDIO,speaker_info,True,Qwen/Qwen2.5-0.5B-Instruct
+R0105,How does Chandler feel while speaking?,AUDIO,emotion,False,Qwen/Qwen2.5-0.5B-Instruct
+R0466,Is the apology heartfelt?,AUDIO,sincerity,False,Qwen/Qwen2.5-0.5B-Instruct
+R0434,Is there background noise while the speaker talks?,AUDIO,background,True,Qwen/Qwen2.5-0.5B-Instruct
+R0523,Is Gunther whispering?,AUDIO,delivery,False,Qwen/Qwen2.5-0.5B-Instruct
+R0757,Is Monica shouting or speaking quietly?,AUDIO,delivery,True,Qwen/Qwen2.5-0.5B-Instruct
+R0650,"What does the second speaker say, and how does it sound?",BOTH,time_aligned,False,Qwen/Qwen2.5-0.5B-Instruct
+R0340,"What does Monica order, and does she seem happy with it?",BOTH,fact_plus_tone,True,Qwen/Qwen2.5-0.5B-Instruct
+R0688,What does Carol shout?,BOTH,time_aligned,False,Qwen/Qwen2.5-0.5B-Instruct
+R0841,What does the waiter say right after the audience laughs?,BOTH,time_aligned,True,Qwen/Qwen2.5-0.5B-Instruct
+R0440,Rachel says she doesn't care about the date. Does she sound like she means it?,BOTH,sarcasm_meaning,False,Qwen/Qwen2.5-0.5B-Instruct
+R0665,What does Rachel shout?,BOTH,time_aligned,False,Qwen/Qwen2.5-0.5B-Instruct
+R0186,What does the doctor really mean when he calls the speech nice?,BOTH,sarcasm_meaning,False,Qwen/Qwen2.5-0.5B-Instruct
+R0605,What does Rachel really mean when she calls the song wonderful?,BOTH,sarcasm_meaning,False,Qwen/Qwen2.5-0.5B-Instruct
+R0295,What reason does Carol give for quitting her job?,TEXT,fact_reason,True,Qwen/Qwen2.5-1.5B-Instruct
+R0962,Who does the woman say is coming to the birthday party?,TEXT,fact_who,False,Qwen/Qwen2.5-1.5B-Instruct
+R0521,Why does Monica want to leave Monica's apartment early?,TEXT,fact_reason,True,Qwen/Qwen2.5-1.5B-Instruct
+R0014,What does Janice want to cook for the dinner?,TEXT,fact_what,True,Qwen/Qwen2.5-1.5B-Instruct
+R0227,What does Mr. Geller say his job is?,TEXT,fact_content,False,Qwen/Qwen2.5-1.5B-Instruct
+R0793,Where is Emily going after the party?,TEXT,fact_where,False,Qwen/Qwen2.5-1.5B-Instruct
+R0419,How many cats does Gunther say he has?,TEXT,fact_number,True,Qwen/Qwen2.5-1.5B-Instruct
+R0846,Which noise does Chandler say kept him up all night?,TEXT,anti_keyword,True,Qwen/Qwen2.5-1.5B-Instruct
+R0417,What does Mr. Geller order at the mall?,TEXT,fact_what,True,Qwen/Qwen2.5-1.5B-Instruct
+R0012,What day is the game Monica mentions?,TEXT,fact_when,False,Qwen/Qwen2.5-1.5B-Instruct
+R0506,Where does Mrs. Geller want to have the party?,TEXT,fact_where,False,Qwen/Qwen2.5-1.5B-Instruct
+R0750,What nickname does Ursula use for Mike?,TEXT,fact_what,True,Qwen/Qwen2.5-1.5B-Instruct
+R0872,What job does Janice say she applied for?,TEXT,fact_what,True,Qwen/Qwen2.5-1.5B-Instruct
+R0050,Why does the receptionist say he was late?,TEXT,fact_reason,True,Qwen/Qwen2.5-1.5B-Instruct
+R0555,What does Ursula say she is allergic to?,TEXT,fact_what,True,Qwen/Qwen2.5-1.5B-Instruct
+R0271,Where does Phoebe say Gunther grew up?,TEXT,fact_where,True,Qwen/Qwen2.5-1.5B-Instruct
+R0208,Does Richard speak quickly or slowly?,AUDIO,delivery,True,Qwen/Qwen2.5-1.5B-Instruct
+R0121,Is Janice slightly frustrated or extremely frustrated?,AUDIO,intensity,True,Qwen/Qwen2.5-1.5B-Instruct
+R0863,Is more than one person talking at the same time?,AUDIO,speaker_info,False,Qwen/Qwen2.5-1.5B-Instruct
+R0105,How does Chandler feel while speaking?,AUDIO,emotion,True,Qwen/Qwen2.5-1.5B-Instruct
+R0466,Is the apology heartfelt?,AUDIO,sincerity,True,Qwen/Qwen2.5-1.5B-Instruct
+R0434,Is there background noise while the speaker talks?,AUDIO,background,True,Qwen/Qwen2.5-1.5B-Instruct
+R0523,Is Gunther whispering?,AUDIO,delivery,True,Qwen/Qwen2.5-1.5B-Instruct
+R0757,Is Monica shouting or speaking quietly?,AUDIO,delivery,True,Qwen/Qwen2.5-1.5B-Instruct
+R0650,"What does the second speaker say, and how does it sound?",BOTH,time_aligned,True,Qwen/Qwen2.5-1.5B-Instruct
+R0340,"What does Monica order, and does she seem happy with it?",BOTH,fact_plus_tone,False,Qwen/Qwen2.5-1.5B-Instruct
+R0688,What does Carol shout?,BOTH,time_aligned,True,Qwen/Qwen2.5-1.5B-Instruct
+R0841,What does the waiter say right after the audience laughs?,BOTH,time_aligned,True,Qwen/Qwen2.5-1.5B-Instruct
+R0440,Rachel says she doesn't care about the date. Does she sound like she means it?,BOTH,sarcasm_meaning,True,Qwen/Qwen2.5-1.5B-Instruct
+R0665,What does Rachel shout?,BOTH,time_aligned,True,Qwen/Qwen2.5-1.5B-Instruct
+R0186,What does the doctor really mean when he calls the speech nice?,BOTH,sarcasm_meaning,True,Qwen/Qwen2.5-1.5B-Instruct
+R0605,What does Rachel really mean when she calls the song wonderful?,BOTH,sarcasm_meaning,True,Qwen/Qwen2.5-1.5B-Instruct

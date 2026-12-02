@@ -8,7 +8,7 @@ QA_CSV = Path(__file__).parent.parent / "data" / "meld_qa.csv"
 
 def test_loader_cleans_the_export():
     examples = {example.qid: example for example in load_examples(QA_CSV)}
-    assert len(examples) == 81  # The blank separator row is dropped.
+    assert len(examples) == 231  # The unified file includes the 150-question expansion.
     assert examples["test-dia210_utt4-q1"].clip == "dia210_utt4"  # Had no extension.
     assert examples["A008"].clip == "dia20_utt15"  # Had a trailing dot and the wrong clip.
     assert examples["A004"].clip == "dia9_utt1"
