@@ -17,6 +17,7 @@ from adamoss.score import read_jsonl, reuse_baseline_scores
 
 BENCHMARK_DIR = Path(__file__).resolve().parents[1]
 STUDY_DIR = BENCHMARK_DIR / "results" / "router_study"
+LOGISTIC_RESULTS = BENCHMARK_DIR / "results" / "router_models" / "tfidf-logistic"
 
 
 def reproduce(decisions_path: Path, output_dir: Path) -> None:
@@ -42,8 +43,47 @@ def reproduce(decisions_path: Path, output_dir: Path) -> None:
         "audio_gate_text_audio": decisions["audio_gate_route"].where(~gate_uses_audio, "AUDIO"),
         "audio_gate_text_both": decisions["audio_gate_route"],
     }
+    router_latencies = {
+        "audio_gate_text_audio": decisions["router_cpu_ms"],
+        "audio_gate_text_both": decisions["router_cpu_ms"],
+    }
+    logistic_path = LOGISTIC_RESULTS / "eval_predictions.csv"
+    if logistic_path.is_file():
+        logistic = pd.read_csv(logistic_path, dtype={"qid": str}).set_index(
+            "qid", verify_integrity=True
+        )
+        if set(logistic.index) != set(reference.index):
+            raise ValueError("Logistic predictions and the QA dataset have different question IDs.")
+        logistic = logistic.reindex(reference.index)
+        if not logistic["annotated_route"].eq(reference).all():
+            raise ValueError("Logistic predictions disagree with the QA annotations.")
+        policies["tfidf_logistic_regression"] = logistic["predicted_route"]
+        router_latencies["tfidf_logistic_regression"] = logistic["router_cpu_ms"]
     if not decisions["audio_gate_route"].isin(("TEXT", "BOTH")).all():
         raise ValueError("The archived gate must choose TEXT or BOTH.")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    router_rows = []
+    for name, routes in policies.items():
+        latency = router_latencies.get(name)
+        router_rows.append({
+            "policy": name,
+            "n": len(routes),
+            "three_way_matches": int(routes.eq(reference).sum()),
+            "routing_accuracy": routes.eq(reference).mean(),
+            "audio_gate_matches": int(routes.ne("TEXT").eq(reference.ne("TEXT")).sum()),
+            "audio_gate_accuracy": routes.ne("TEXT").eq(reference.ne("TEXT")).mean(),
+            "text_routes": int(routes.eq("TEXT").sum()),
+            "audio_routes": int(routes.eq("AUDIO").sum()),
+            "both_routes": int(routes.eq("BOTH").sum()),
+            "audio_requests": int(routes.ne("TEXT").sum()),
+            "mean_router_cpu_ms": (
+                latency.mean() if latency is not None else float("nan")
+            ),
+        })
+    pd.DataFrame(router_rows).to_csv(
+        output_dir / "router_comparison.csv", index=False, float_format="%.6f"
+    )
 
     comparisons = []
     opportunity_summaries = []
@@ -91,7 +131,6 @@ def reproduce(decisions_path: Path, output_dir: Path) -> None:
                 "mean_qa_generate_ms_saved_vs_always_both": (both_latency - qa_latency.mean()) * 1000,
             })
 
-    output_dir.mkdir(parents=True, exist_ok=True)
     comparison = pd.DataFrame(comparisons)
     comparison.to_csv(output_dir / "policy_comparison.csv", index=False, float_format="%.6f")
     pd.concat(opportunity_summaries).to_csv(output_dir / "routing_opportunities_summary.csv", index=False)

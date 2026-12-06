@@ -10,11 +10,12 @@ zero-shot designs, and added a same-host latency benchmark for OSC.
 | --- | --- |
 | Annotation Oracle | Selects the QA loader's route by question ID. A corrected label takes precedence when available. |
 | Zero-Shot audio gate | Uses the question and a fixed evidence prompt. Qwen2.5-1.5B-Instruct compares the next-token scores for `Text` and `Audio` in one forward pass. The default policy maps these to `TEXT` and `BOTH`. |
+| Logistic regression router | Uses TF-IDF vectors of the question and multinomial logistic regression trained on the separate balanced 1,000-question router set. |
 | Matched audio comparison | Holds the gate's audio selections fixed and compares giving those questions the recording alone against giving the recording and transcript. |
 | Offline replay and scoring | Looks up a cached answer by question ID and setting, then reuses the matching answer grade. Scoring reports answer accuracy, exact three-way route agreement, binary agreement on audio use, and audio usage separately. |
 | OSC latency benchmark | Times live requests for Always-Text, Always-Both, and Zero-Shot on the same GPU node. The timer includes routing and per-question preprocessing. |
 
-The active router takes only question text and a fixed prompt as model input.
+Both learned and zero-shot routers take only question text as model input.
 The default threshold is simply which of the two scores is larger. The model
 weights were never updated on the project data.
 
@@ -58,6 +59,10 @@ in another setting was grounded in the intended evidence.
    needs audible evidence. The gate kept 56 questions in `TEXT` and selected
    175 for audio. It matched 137 of 231 binary annotations. We then applied
    both positive-route policies to these exact 175 questions.
+6. **TF-IDF logistic regression.** The classifier was trained on all 1,000
+   balanced router questions and evaluated externally on the 231 MELD
+   questions. There are no exact normalized question matches between the two
+   files. It matched 179 three-way labels and 202 binary audio-use labels.
 
 ## Full benchmark results
 
@@ -71,6 +76,20 @@ in another setting was grounded in the intended evidence.
 | Two-stage Zero-Shot | 166 | 147 | 230 |
 | Audio gate, TEXT/AUDIO | 157 | 142 | 175 |
 | Audio gate, TEXT/BOTH | 165 | 147 | 175 |
+| TF-IDF logistic regression | 165 | 144 | 176 |
+
+### Routing decisions
+
+| Router | Three-way matches | Audio-use matches | Audio requests | Mean router CPU time |
+| --- | ---: | ---: | ---: | ---: |
+| Three-choice Zero-Shot | 76/231 | 153/231 | 229 | Not archived |
+| Two-stage Zero-Shot | 79/231 | 154/231 | 230 | Not archived |
+| Audio gate, TEXT/BOTH | 63/231 | 137/231 | 175 | 860.0 ms |
+| TF-IDF logistic regression | **179/231** | **202/231** | 176 | **0.39 ms** |
+
+The zero-shot and logistic-router CPU timings were recorded on different
+hosts. They should not be interpreted as a controlled same-hardware speed
+comparison.
 
 - **The annotation Oracle reduced audio use by 32.9% compared with Always-Both.**
   Qwen answered one fewer question correctly and Gemma answered the same number.
@@ -96,6 +115,11 @@ in another setting was grounded in the intended evidence.
   231 questions before changing the router. The small differences in correct
   counts do not demonstrate statistical equivalence. The archived comparison
   includes paired disagreements and exact McNemar p-values versus Always-Both.
+- **Logistic regression produced the strongest learned routing agreement.** It
+  matched 77.5% of the exact three-way annotations and 87.4% of the binary
+  audio-use annotations. Its Qwen answer count matched the annotation Oracle
+  and audio gate at 165. Its Gemma count was 144, compared with 146 for the
+  annotation Oracle and 147 for the zero-shot audio gate.
 
 ## Latency
 
@@ -121,6 +145,11 @@ Run these commands from `baseline_eval/`.
 # Rebuild the tables using the archived decisions and graded answer caches.
 python -m adamoss.reproduce_router_study --output-dir results/reproduction/router_study
 
+# Train logistic regression and save its benchmark routes.
+python -m adamoss.train_router --train-csv ../router_questions_1000.csv \
+  --eval-csv data/meld_qa.csv --encoder tfidf \
+  --output-dir results/router_models/tfidf-logistic
+
 # Rerun the default router and grade its cached answers.
 python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-gate-rerun
 python -m adamoss.score --run-dir results/routers/qwen-gate-rerun \
@@ -132,8 +161,10 @@ python -m adamoss.routing_analysis --baseline-dir results/baselines/qwen-full-23
 ```
 
 Archived evidence is in [`results/router_study/`](results/router_study/).
-`route_decisions.csv` stores the routes for the three zero-shot designs and
-the annotated routes. `policy_comparison.csv` and
+`route_decisions.csv` stores the zero-shot and annotated routes.
+`results/router_models/tfidf-logistic/eval_predictions.csv` stores the logistic
+regression routes. `router_comparison.csv` summarizes route agreement, route
+counts, and measured router latency. `policy_comparison.csv` and
 `routing_opportunities_summary.csv` can be rebuilt with pandas from those
 decisions and the existing baseline records. `old_prompt_diagnostics.csv`
 and `development_predictions.csv` store the two development experiments.

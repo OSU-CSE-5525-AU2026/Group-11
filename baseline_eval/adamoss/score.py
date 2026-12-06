@@ -239,7 +239,10 @@ def main() -> None:
         columns.extend(["router", "predicted_route", "route_correct", "uses_audio", "audio_gate_correct"])
         columns.extend(
             name
-            for name in ("router_method", "router_model_id", "router_device", "router_audio_route", "router_latency_s")
+            for name in (
+                "router_method", "router_model_id", "router_device", "router_audio_route",
+                "router_artifact", "router_encoder", "router_latency_s",
+            )
             if name in df.columns
         )
     df[columns].sort_values(KEY).to_csv(args.run_dir / "per_example.csv", index=False)

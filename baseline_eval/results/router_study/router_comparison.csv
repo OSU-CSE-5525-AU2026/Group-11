@@ -1,0 +1,10 @@
+policy,n,three_way_matches,routing_accuracy,audio_gate_matches,audio_gate_accuracy,text_routes,audio_routes,both_routes,audio_requests,mean_router_cpu_ms
+always_text,231,76,0.329004,76,0.329004,231,0,0,0,
+always_audio,231,78,0.337662,155,0.670996,0,231,0,231,
+always_both,231,77,0.333333,155,0.670996,0,0,231,231,
+annotation_oracle,231,231,1.000000,231,1.000000,76,78,77,155,
+three_choice_zero_shot,231,76,0.329004,153,0.662338,2,0,229,229,
+two_stage_zero_shot,231,79,0.341991,154,0.666667,1,3,227,230,
+audio_gate_text_audio,231,93,0.402597,137,0.593074,56,175,0,175,860.036806
+audio_gate_text_both,231,63,0.272727,137,0.593074,56,0,175,175,860.036806
+tfidf_logistic_regression,231,179,0.774892,202,0.874459,55,72,104,176,0.394342
