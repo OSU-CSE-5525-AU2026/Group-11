@@ -181,6 +181,9 @@ model and writes `predictions.jsonl` to a new run directory.
   The prompt contains no labeled examples. The default router is
   `Qwen/Qwen2.5-1.5B-Instruct` on CPU. Use `--router-model-id` to change it or
   `--router-device cuda` to run it on a GPU.
+- **Logistic regression** classifies TF-IDF or sentence-transformer question
+  representations. Its artifact is trained separately and loaded by the same
+  replay path as the other routers.
 
 ```bash
 python -m adamoss.infer --router oracle --run-dir results/routers/qwen-oracle-full-231
@@ -189,6 +192,15 @@ python -m adamoss.score --run-dir results/routers/qwen-oracle-full-231 \
 
 python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-zero-shot-gate-231
 python -m adamoss.score --run-dir results/routers/qwen-zero-shot-gate-231 \
+  --baseline-dir results/baselines/qwen-full-231
+
+python -m adamoss.train_router --train-csv ../router_questions_1000.csv \
+  --eval-csv data/meld_qa.csv --encoder tfidf \
+  --output-dir results/router_models/tfidf-logistic
+python -m adamoss.infer --router logistic-regression \
+  --router-artifact results/router_models/tfidf-logistic/router.joblib \
+  --run-dir results/routers/qwen-tfidf-logistic
+python -m adamoss.score --run-dir results/routers/qwen-tfidf-logistic \
   --baseline-dir results/baselines/qwen-full-231
 ```
 
@@ -256,6 +268,7 @@ against the 231 benchmark questions after normalizing case and punctuation.
 | Three-choice zero-shot (0.5B) | 166/231 | 145/231 | 229/231 | 76/231 |
 | Two-stage zero-shot (0.5B) | 166/231 | 147/231 | 230/231 | 79/231 |
 | Audio gate with TEXT/BOTH (1.5B) | 165/231 | 147/231 | 175/231 | 63/231 |
+| TF-IDF logistic regression | 165/231 | 144/231 | 176/231 | **179/231** |
 
 The last column compares exact three-way labels. The audio gate matched 137/231
 annotations on the binary decision to load audio. It skipped audio on 56/231
@@ -311,7 +324,9 @@ answered 18 Qwen queries and 22 Gemma queries correctly, while only
 These counts describe the existing model outputs and grades. A runtime router
 makes its choice before it has those grades.
 
-MLP, logistic regression, and attention are pending implementation.
+Sentence-transformer representations use the same training command with
+`--encoder sentence-transformer`. Their model weights must be available on the
+training and inference host. Attention routing remains pending.
 
 ## Dataset notes
 

@@ -3,9 +3,18 @@
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
 from inspect import signature
-from typing import Literal, cast, get_args
+from pathlib import Path
+from typing import Any, Literal, cast, get_args
 
 Route = Literal["TEXT", "AUDIO", "BOTH"]
+ROUTES = get_args(Route)
+
+
+def validate_route(value: str, context: str) -> Route:
+    route = value.strip().upper()
+    if route not in ROUTES:
+        raise ValueError(f"{context}: invalid route {value!r}")
+    return cast(Route, route)
 
 
 class Router(ABC):
@@ -23,10 +32,7 @@ class OracleRouter(Router):
         self._routes_by_id = dict(routes_by_id)
 
     def route(self, example_id: str, question: str) -> Route:
-        route = self._routes_by_id[example_id].strip().upper()
-        if route not in get_args(Route):
-            raise ValueError(f"{example_id}: invalid annotated route {route!r}")
-        return cast(Route, route)
+        return validate_route(self._routes_by_id[example_id], example_id)
 
 
 DEFAULT_ROUTER_MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
@@ -98,14 +104,50 @@ def route_with_fallback(
         return oracle.route(example_id, question), True
 
 
-class MLPRouter(Router):
-    def route(self, example_id: str, question: str) -> Route:
-        raise NotImplementedError("The MLP router has not been implemented.")
-
-
 class LogisticRegressionRouter(Router):
+    """Question-only logistic regression router loaded from a trained artifact."""
+
+    def __init__(self, model_path: Path | str) -> None:
+        try:
+            import joblib
+        except ImportError as error:
+            raise RuntimeError("Install the learned-router dependencies from requirements.txt") from error
+
+        self.model_path = Path(model_path)
+        artifact = joblib.load(self.model_path)
+        if artifact.get("artifact_version") != 1:
+            raise ValueError(f"Unsupported router artifact: {self.model_path}")
+        if artifact.get("classifier_type") != "logistic-regression":
+            raise ValueError(f"{self.model_path} is not a logistic regression router")
+        self.encoder_type = artifact["encoder_type"]
+        self.classifier = artifact["classifier"]
+        self.vectorizer = artifact.get("vectorizer")
+        self.embedding_model_id = artifact.get("embedding_model_id")
+        self._embedding_model: Any | None = None
+
+    def _encode(self, questions: list[str]) -> Any:
+        if self.encoder_type == "tfidf":
+            return self.vectorizer.transform(questions)
+        if self.encoder_type != "sentence-transformer":
+            raise ValueError(f"Unknown encoder type in {self.model_path}: {self.encoder_type!r}")
+        if self._embedding_model is None:
+            try:
+                from sentence_transformers import SentenceTransformer
+            except ImportError as error:
+                raise RuntimeError(
+                    "This artifact requires the sentence-transformers package."
+                ) from error
+            self._embedding_model = SentenceTransformer(self.embedding_model_id)
+        return self._embedding_model.encode(
+            questions,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+
     def route(self, example_id: str, question: str) -> Route:
-        raise NotImplementedError("The logistic regression router has not been implemented.")
+        prediction = self.classifier.predict(self._encode([question]))[0]
+        return validate_route(str(prediction), example_id)
 
 
 class AttentionRouter(Router):

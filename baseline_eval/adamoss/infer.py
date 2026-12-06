@@ -21,7 +21,14 @@ from typing import Any
 
 from adamoss.data import QAExample, MELD_DATA_ROOT, load_examples
 from adamoss.prompts import SETTINGS, SETTINGS_BY_ROUTE, TRANSCRIPT_ONLY, build_conversation
-from adamoss.routers import DEFAULT_ROUTER_MODEL_ID, ZERO_SHOT_METHOD, OracleRouter, Router, ZeroShotRouter
+from adamoss.routers import (
+    DEFAULT_ROUTER_MODEL_ID,
+    ZERO_SHOT_METHOD,
+    LogisticRegressionRouter,
+    OracleRouter,
+    Router,
+    ZeroShotRouter,
+)
 
 
 DEFAULT_MODEL_ID = "Qwen/Qwen2.5-Omni-7B"
@@ -121,7 +128,8 @@ def load_answerer(model_id: str, max_new_tokens: int) -> Answerer:
 
 
 def load_finished(
-    path: Path, *, model_id: str, router: str | None, router_model_id: str | None
+    path: Path, *, model_id: str, router: str | None, router_model_id: str | None,
+    router_artifact: str | None,
 ) -> dict[tuple[str, str], dict]:
     if not path.exists():
         return {}
@@ -132,6 +140,7 @@ def load_finished(
                 record.get("model_id") != model_id
                 or record.get("router") != router
                 or record.get("router_model_id") != router_model_id
+                or record.get("router_artifact") != router_artifact
                 or (router == "zero-shot" and record.get("router_method") != ZERO_SHOT_METHOD)
                 or (router and record.get("prediction_source") != "model")
             ):
@@ -222,6 +231,13 @@ def replay_router(args: argparse.Namespace, baseline_dir: Path) -> None:
 def build_router(args: argparse.Namespace, examples: list[QAExample]) -> tuple[Router, dict]:
     if args.router == "oracle":
         return OracleRouter({example.qid: example.question_type for example in examples}), {"router": "oracle"}
+    if args.router == "logistic-regression":
+        router = LogisticRegressionRouter(args.router_artifact)
+        return router, {
+            "router": "logistic-regression",
+            "router_artifact": str(args.router_artifact),
+            "router_encoder": router.encoder_type,
+        }
     return ZeroShotRouter(args.router_model_id, args.router_device, args.router_audio_route), {
         "router": "zero-shot",
         "router_method": ZERO_SHOT_METHOD,
@@ -236,10 +252,14 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--run-model", action="store_true")
     parser.add_argument(
-        "--router", choices=("oracle", "zero-shot", "mlp", "logistic-regression", "attention"),
+        "--router", choices=("oracle", "zero-shot", "logistic-regression", "attention"),
         help="Router to use when selecting a modality",
     )
     parser.add_argument("--router-model-id", default=DEFAULT_ROUTER_MODEL_ID, help="Text model for the zero-shot router")
+    parser.add_argument(
+        "--router-artifact", type=Path,
+        help="router.joblib produced by adamoss.train_router",
+    )
     parser.add_argument("--router-device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument(
         "--router-audio-route", choices=("AUDIO", "BOTH"), default="BOTH",
@@ -256,8 +276,10 @@ def main() -> None:
 
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
-    if args.router not in (None, "oracle", "zero-shot"):
-        raise SystemExit("Router mode is not implemented yet.")
+    if args.router == "logistic-regression" and args.router_artifact is None:
+        parser.error("--router-artifact is required for logistic regression")
+    if args.router == "attention":
+        parser.error(f"The {args.router} router is not implemented")
     if not args.run_model:
         baseline_dir = args.baseline_dir or BASELINE_DIRS[args.model_id]
         if args.run_dir.resolve() == baseline_dir.resolve():
@@ -272,6 +294,9 @@ def main() -> None:
         model_id=args.model_id,
         router=args.router,
         router_model_id=args.router_model_id if args.router == "zero-shot" else None,
+        router_artifact=(
+            str(args.router_artifact) if args.router == "logistic-regression" else None
+        ),
     )
 
     if args.router:
@@ -288,6 +313,10 @@ def main() -> None:
                         saved.get("router_device") != args.router_device
                         or saved.get("router_audio_route") != args.router_audio_route
                     )
+                )
+                or (
+                    args.router == "logistic-regression"
+                    and saved.get("router_artifact") != str(args.router_artifact)
                 )
             ):
                 raise SystemExit(f"{example.qid}: saved routing inputs differ. Use a new --run-dir.")

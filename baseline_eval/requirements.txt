@@ -2,8 +2,11 @@ accelerate==1.15.0
 av==19.0.2
 bert-score==0.3.13
 librosa==1.0.0
+joblib==1.5.3
 pandas==3.1.1
 pytest==9.2.0
+scikit-learn==1.8.0
+sentence-transformers==5.2.3
 soundfile==0.14.0
 torch==2.15.0
 torchvision==0.29.2
