@@ -1,0 +1,37 @@
+qid,type,model,order,comparison,audio,transcript,audio_tokens,transcript_tokens,drops,kept_answer_correct,transcript_only_correct,audio_only_correct
+T062,TEXT,Qwen2.5-Omni-7B,"audio, transcript, question",mass,0.0514,0.1168,138,16,audio,True,True,False
+T062,TEXT,Qwen2.5-Omni-7B,"audio, transcript, question",per token,0.0004,0.0073,138,16,audio,True,True,False
+A068,AUDIO,Qwen2.5-Omni-7B,"audio, transcript, question",mass,0.0454,0.0795,56,10,audio,False,False,True
+A068,AUDIO,Qwen2.5-Omni-7B,"audio, transcript, question",per token,0.0008,0.0079,56,10,audio,False,False,True
+AT028,BOTH,Qwen2.5-Omni-7B,"audio, transcript, question",mass,0.0503,0.0794,70,9,audio,False,False,True
+AT028,BOTH,Qwen2.5-Omni-7B,"audio, transcript, question",per token,0.0007,0.0088,70,9,audio,False,False,True
+T062,TEXT,Qwen2.5-Omni-7B,"transcript, audio, question",mass,0.0953,0.074,138,16,transcript,False,True,False
+T062,TEXT,Qwen2.5-Omni-7B,"transcript, audio, question",per token,0.0007,0.0046,138,16,audio,True,True,False
+A068,AUDIO,Qwen2.5-Omni-7B,"transcript, audio, question",mass,0.0796,0.0365,56,10,transcript,True,False,True
+A068,AUDIO,Qwen2.5-Omni-7B,"transcript, audio, question",per token,0.0014,0.0037,56,10,audio,False,False,True
+AT028,BOTH,Qwen2.5-Omni-7B,"transcript, audio, question",mass,0.0933,0.0351,70,9,transcript,True,False,True
+AT028,BOTH,Qwen2.5-Omni-7B,"transcript, audio, question",per token,0.0013,0.0039,70,9,audio,False,False,True
+T062,TEXT,Gemma 4 E4B,"audio, transcript, question",mass,0.0831,0.1647,138,18,audio,True,True,False
+T062,TEXT,Gemma 4 E4B,"audio, transcript, question",per token,0.0006,0.0092,138,18,audio,True,True,False
+A068,AUDIO,Gemma 4 E4B,"audio, transcript, question",mass,0.0674,0.0967,57,10,audio,True,True,True
+A068,AUDIO,Gemma 4 E4B,"audio, transcript, question",per token,0.0012,0.0097,57,10,audio,True,True,True
+AT028,BOTH,Gemma 4 E4B,"audio, transcript, question",mass,0.0607,0.0902,70,9,audio,False,False,True
+AT028,BOTH,Gemma 4 E4B,"audio, transcript, question",per token,0.0009,0.01,70,9,audio,False,False,True
+T062,TEXT,Gemma 4 E4B,"transcript, audio, question",mass,0.1827,0.0949,138,18,transcript,False,True,False
+T062,TEXT,Gemma 4 E4B,"transcript, audio, question",per token,0.0013,0.0053,138,18,audio,True,True,False
+A068,AUDIO,Gemma 4 E4B,"transcript, audio, question",mass,0.1252,0.0585,57,10,transcript,True,True,True
+A068,AUDIO,Gemma 4 E4B,"transcript, audio, question",per token,0.0022,0.0058,57,10,audio,True,True,True
+AT028,BOTH,Gemma 4 E4B,"transcript, audio, question",mass,0.1329,0.0561,70,9,transcript,True,False,True
+AT028,BOTH,Gemma 4 E4B,"transcript, audio, question",per token,0.0019,0.0062,70,9,audio,False,False,True
+T062,TEXT,Qwen2-Audio-7B,"audio, transcript, question",mass,0.2478,0.1122,138,16,transcript,False,True,False
+T062,TEXT,Qwen2-Audio-7B,"audio, transcript, question",per token,0.0018,0.007,138,16,audio,True,True,False
+A068,AUDIO,Qwen2-Audio-7B,"audio, transcript, question",mass,0.1714,0.0674,56,10,transcript,True,False,True
+A068,AUDIO,Qwen2-Audio-7B,"audio, transcript, question",per token,0.0031,0.0067,56,10,audio,False,False,True
+AT028,BOTH,Qwen2-Audio-7B,"audio, transcript, question",mass,0.1919,0.0701,70,9,transcript,True,True,True
+AT028,BOTH,Qwen2-Audio-7B,"audio, transcript, question",per token,0.0027,0.0078,70,9,audio,True,True,True
+T062,TEXT,Qwen2-Audio-7B,"transcript, audio, question",mass,0.3218,0.0412,138,16,transcript,False,True,False
+T062,TEXT,Qwen2-Audio-7B,"transcript, audio, question",per token,0.0023,0.0026,138,16,audio,True,True,False
+A068,AUDIO,Qwen2-Audio-7B,"transcript, audio, question",mass,0.1981,0.0306,56,10,transcript,True,False,True
+A068,AUDIO,Qwen2-Audio-7B,"transcript, audio, question",per token,0.0035,0.0031,56,10,transcript,True,False,True
+AT028,BOTH,Qwen2-Audio-7B,"transcript, audio, question",mass,0.2316,0.0259,70,9,transcript,True,True,True
+AT028,BOTH,Qwen2-Audio-7B,"transcript, audio, question",per token,0.0033,0.0029,70,9,transcript,True,True,True

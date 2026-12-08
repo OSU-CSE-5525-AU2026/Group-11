@@ -1,0 +1,12 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "setting": "audio_and_transcript",
+  "spans": [
+    "audio",
+    "transcript",
+    "question",
+    "other"
+  ],
+  "num_examples": 231,
+  "qa_csv": "data/meld_qa.csv"
+}

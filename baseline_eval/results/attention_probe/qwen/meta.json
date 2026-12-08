@@ -1,0 +1,12 @@
+{
+  "model_id": "Qwen/Qwen2.5-Omni-7B",
+  "setting": "audio_and_transcript",
+  "spans": [
+    "audio",
+    "transcript",
+    "question",
+    "other"
+  ],
+  "num_examples": 231,
+  "qa_csv": "data/meld_qa.csv"
+}

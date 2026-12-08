@@ -29,6 +29,18 @@ def test_audio_can_follow_the_text():
     assert [part["type"] for part in content] == ["text", "audio"]
 
 
+def test_question_can_follow_both_modalities():
+    content = build_conversation(
+        AUDIO_AND_TRANSCRIPT, "Q?", "Secret words", "clip.wav", question_last=True
+    )[1]["content"]
+    assert [part["type"] for part in content] == ["text", "audio", "text"]
+    assert "Secret words" in content[0]["text"] and "Q?" not in content[0]["text"]
+    assert content[2]["text"] == "Question: Q?"
+    # The single-modality prompts are unaffected apart from the question coming last.
+    transcript_only = build_conversation(TRANSCRIPT_ONLY, "Q?", "Secret words", "clip.wav", question_last=True)
+    assert transcript_only == build_conversation(TRANSCRIPT_ONLY, "Q?", "Secret words", "clip.wav")
+
+
 def test_each_setting_exposes_only_its_modalities():
     audio_only = _user_content(AUDIO_ONLY)
     assert audio_only[0]["type"] == "audio"

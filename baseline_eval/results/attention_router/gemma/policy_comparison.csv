@@ -1,0 +1,53 @@
+model,policy,n,correct_mean,correct_sd,accuracy,three_way_matches,text_routes,audio_routes,both_routes,audio_requests,mean_tflops_rerun,mean_tflops_resume,flops_saved_vs_both_rerun,flops_saved_vs_both_resume,gained_vs_both,lost_vs_both,mcnemar_vs_both_p,probe
+google/gemma-4-E4B-it,always_text,231,151.0,0.0,0.6537,76,231,0,0,0,0.8008,0.8008,0.5501,0.5501,19,14,0.4869,
+google/gemma-4-E4B-it,always_audio,231,135.0,0.0,0.5844,78,0,231,0,231,1.5794,1.5794,0.1127,0.1127,21,32,0.169,
+google/gemma-4-E4B-it,always_both,231,146.0,0.0,0.632,77,0,0,231,231,1.7801,1.7801,0.0,0.0,0,0,1.0,
+google/gemma-4-E4B-it,annotation_oracle,231,146.0,0.0,0.632,231,76,78,77,155,1.3212,1.3212,0.2578,0.2578,10,10,1.0,
+google/gemma-4-E4B-it,tfidf_logistic_regression,231,144.0,0.0,0.6234,179,55,72,104,176,1.4325,1.4325,0.1952,0.1952,8,10,0.8145,
+google/gemma-4-E4B-it,post_hoc_cheapest_correct (ceiling),231,177.0,0.0,0.7662,116,151,19,61,80,1.0991,1.0991,0.3825,0.3825,31,0,0.0,
+google/gemma-4-E4B-it,"attention_threshold[three-way, lambda=0.0]",231,142.9,2.59,0.6186,92,107,91,33,124,2.015,1.9135,-0.132,-0.0749,11,18,0.2649,attention:last/mass column 26 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[three-way, lambda=0.05]",231,143.4,1.74,0.6208,76,146,55,30,85,1.324,1.3056,0.2562,0.2665,12,17,0.4583,attention:last/density column 0 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[three-way, lambda=0.1]",231,146.4,1.8,0.6338,82,173,43,15,58,1.0594,1.0562,0.4048,0.4067,16,16,1.0,attention:last/density column 1 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[three-way, lambda=0.2]",231,148.6,1.11,0.6433,83,209,15,7,22,0.9638,0.9628,0.4585,0.4591,17,14,0.7201,attention:last/mass column 0 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[drop-audio, lambda=0.0]",231,146.3,2.15,0.6333,88,139,0,92,92,2.1614,1.8746,-0.2142,-0.0531,7,9,0.8036,attention:last/density column 26 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[drop-audio, lambda=0.05]",231,147.8,2.18,0.6398,75,227,0,4,4,1.0477,1.027,0.4114,0.423,18,14,0.5966,attention:last/mass column 0 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[drop-audio, lambda=0.1]",231,150.3,1.49,0.6506,76,231,0,0,0,0.9252,0.9223,0.4803,0.4819,19,14,0.4869,attention:last/mass column 0 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[drop-audio, lambda=0.2]",231,151.0,0.0,0.6537,76,231,0,0,0,0.9037,0.9037,0.4923,0.4923,19,14,0.4869,attention:last/mass column 0 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[forced, lambda=0.0]",231,145.2,3.09,0.6286,108,124,107,0,107,2.0533,2.0533,-0.1535,-0.1535,15,19,0.6076,attention:last/mass column 25 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[forced, lambda=0.05]",231,146.8,2.09,0.6355,83,157,74,0,74,1.1627,1.1627,0.3468,0.3468,22,18,0.6358,attention:last/density column 2 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[forced, lambda=0.1]",231,147.6,1.85,0.639,86,205,26,0,26,1.0251,1.0251,0.4241,0.4241,18,14,0.5966,attention:last/density column 1 (most chosen)
+google/gemma-4-E4B-it,"attention_threshold[forced, lambda=0.2]",231,148.8,0.75,0.6442,80,216,15,0,15,0.9562,0.9562,0.4628,0.4628,17,14,0.7201,attention:last/mass column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[three-way, lambda=0.0]",231,149.0,2.86,0.645,65,86,1,144,145,1.5438,1.5438,0.1327,0.1327,14,7,0.1892,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[three-way, lambda=0.05]",231,146.5,2.91,0.6342,80,187,24,20,44,0.9572,0.9572,0.4623,0.4623,14,16,0.8555,length column 3 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[three-way, lambda=0.1]",231,149.2,1.47,0.6459,85,214,9,8,17,0.8192,0.8192,0.5398,0.5398,17,13,0.5847,length column 3 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[three-way, lambda=0.2]",231,149.2,1.47,0.6459,85,214,9,8,17,0.8192,0.8192,0.5398,0.5398,17,13,0.5847,length column 3 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[drop-audio, lambda=0.0]",231,150.6,2.15,0.6519,65,86,0,145,145,1.5789,1.5789,0.113,0.113,14,7,0.1892,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[drop-audio, lambda=0.05]",231,148.1,1.64,0.6411,73,177,0,54,54,1.0858,1.0858,0.39,0.39,16,13,0.7111,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[drop-audio, lambda=0.1]",231,150.6,0.8,0.6519,76,231,0,0,0,0.8022,0.8022,0.5493,0.5493,19,14,0.4869,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[drop-audio, lambda=0.2]",231,150.6,0.8,0.6519,76,231,0,0,0,0.8022,0.8022,0.5493,0.5493,19,14,0.4869,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[forced, lambda=0.0]",231,146.8,3.03,0.6355,64,170,59,2,61,0.8492,0.8492,0.5229,0.5229,19,24,0.5424,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[forced, lambda=0.05]",231,149.2,1.4,0.6459,79,228,3,0,3,0.8035,0.8035,0.5486,0.5486,18,14,0.5966,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[forced, lambda=0.1]",231,149.2,1.4,0.6459,79,228,3,0,3,0.8035,0.8035,0.5486,0.5486,18,14,0.5966,length column 0 (most chosen)
+google/gemma-4-E4B-it,"length_threshold[forced, lambda=0.2]",231,149.2,1.4,0.6459,79,228,3,0,3,0.8035,0.8035,0.5486,0.5486,18,14,0.5966,length column 0 (most chosen)
+google/gemma-4-E4B-it,logreg-annotation[length],231,141.6,0.49,0.613,168,77,65,89,154,1.3009,1.3009,0.2692,0.2692,10,15,0.4244,
+google/gemma-4-E4B-it,logreg-annotation[length + tfidf],231,144.1,0.83,0.6238,197,69,79,83,162,1.3463,1.3463,0.2437,0.2437,11,12,1.0,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-9],231,140.1,1.45,0.6065,138,82,70,79,149,1.7481,1.5849,0.018,0.1097,10,13,0.6776,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-9 + length],231,141.8,1.66,0.6139,159,80,68,83,151,1.74,1.5743,0.0225,0.1156,10,14,0.5413,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-9 + length + tfidf],231,141.9,0.7,0.6143,203,76,73,82,155,1.7785,1.6111,0.0009,0.0949,11,14,0.69,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-20],231,141.0,1.18,0.6104,155,77,76,78,154,2.1652,1.8581,-0.2164,-0.0438,10,14,0.5413,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-20 + length],231,142.8,2.09,0.6182,159,82,67,82,149,2.1707,1.8533,-0.2195,-0.0411,10,14,0.5413,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-20 + length + tfidf],231,140.9,1.04,0.61,198,78,71,82,153,2.2044,1.8712,-0.2384,-0.0512,11,16,0.4421,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-41],231,147.3,0.64,0.6377,201,72,79,80,159,3.0067,2.4049,-0.6891,-0.351,12,10,0.8318,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-41 + length],231,146.4,0.8,0.6338,205,74,79,78,157,2.9969,2.4024,-0.6836,-0.3496,12,11,1.0,
+google/gemma-4-E4B-it,logreg-annotation[attention 0-41 + length + tfidf],231,146.4,1.02,0.6338,211,76,77,78,155,2.9947,2.4173,-0.6824,-0.358,12,11,1.0,
+google/gemma-4-E4B-it,logreg-outcome[length],231,151.0,0.0,0.6537,76,231,0,0,0,0.8008,0.8008,0.5501,0.5501,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[length + tfidf],231,151.0,0.0,0.6537,76,231,0,0,0,0.8008,0.8008,0.5501,0.5501,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-9],231,151.0,0.0,0.6537,76,231,0,0,0,1.2499,1.2499,0.2978,0.2978,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-9 + length],231,151.0,0.0,0.6537,76,231,0,0,0,1.2499,1.2499,0.2978,0.2978,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-9 + length + tfidf],231,151.0,0.0,0.6537,76,231,0,0,0,1.2499,1.2499,0.2978,0.2978,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-20],231,151.0,0.0,0.6537,76,231,0,0,0,1.6787,1.6787,0.057,0.057,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-20 + length],231,151.0,0.0,0.6537,76,231,0,0,0,1.6781,1.6781,0.0573,0.0573,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-20 + length + tfidf],231,150.9,0.3,0.6532,76,231,0,0,0,1.6788,1.6788,0.0569,0.0569,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-41],231,151.0,0.0,0.6537,77,227,1,3,4,2.4791,2.4735,-0.3927,-0.3895,19,14,0.4869,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-41 + length],231,150.9,0.3,0.6532,77,226,2,3,5,2.4808,2.4745,-0.3936,-0.3901,19,15,0.6076,
+google/gemma-4-E4B-it,logreg-outcome[attention 0-41 + length + tfidf],231,150.9,0.3,0.6532,77,225,3,3,6,2.4827,2.4756,-0.3947,-0.3908,19,15,0.6076,

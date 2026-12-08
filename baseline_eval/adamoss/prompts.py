@@ -45,13 +45,16 @@ Reply with exactly one word: CORRECT or INCORRECT."""
 
 
 def build_conversation(
-    setting: str, question: str, transcript: str, audio_path: str, audio_first: bool = True
+    setting: str, question: str, transcript: str, audio_path: str, audio_first: bool = True,
+    question_last: bool = False,
 ) -> list[dict]:
     """Build a chat conversation in which only the supplied modality varies.
 
     The speaker name is left out of the transcript so that the transcript and audio
     settings differ only in modality. ``audio_first`` sets where the audio goes relative
-    to the text, since models document different preferred orders.
+    to the text, since models document different preferred orders. ``question_last``
+    overrides it with the order instruction + transcript, audio, question, so that the
+    question comes after both modalities.
     """
     if setting not in SETTINGS:
         raise ValueError(f"Unknown setting: {setting!r}")
@@ -63,7 +66,13 @@ def build_conversation(
     text = "\n\n".join(parts)
 
     content: list[dict] = [{"type": "text", "text": text}]
-    if setting != TRANSCRIPT_ONLY:
+    if setting != TRANSCRIPT_ONLY and question_last:
+        content = [
+            {"type": "text", "text": "\n\n".join(parts[:-1])},
+            {"type": "audio", "audio": audio_path},
+            {"type": "text", "text": parts[-1]},
+        ]
+    elif setting != TRANSCRIPT_ONLY:
         content.insert(0 if audio_first else 1, {"type": "audio", "audio": audio_path})
 
     return [

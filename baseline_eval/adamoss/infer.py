@@ -20,6 +20,7 @@ from tempfile import NamedTemporaryFile
 from typing import Any
 
 from adamoss.data import QAExample, MELD_DATA_ROOT, load_examples
+from adamoss.flops import count_generate_flops
 from adamoss.prompts import SETTINGS, SETTINGS_BY_ROUTE, TRANSCRIPT_ONLY, build_conversation
 from adamoss.routers import (
     DEFAULT_ROUTER_MODEL_ID,
@@ -36,11 +37,16 @@ BASELINES_DIR = Path(__file__).resolve().parents[1] / "results" / "baselines"
 BASELINE_DIRS = {
     DEFAULT_MODEL_ID: BASELINES_DIR / "qwen-full-231",
     "google/gemma-4-E4B-it": BASELINES_DIR / "gemma-full-231",
+    "Qwen/Qwen2-Audio-7B-Instruct": BASELINES_DIR / "qwen2-audio-full-231",
 }
 
 
 class Answerer:
     """Shared generation loop; subclasses load a model and prepare its inputs."""
+
+    # Prompt order (see ``build_conversation``). The attention probe may change these.
+    audio_first = True
+    question_last = False
 
     processor: Any
     model: Any
@@ -50,32 +56,49 @@ class Answerer:
     def prepare_inputs(self, example: QAExample, setting: str, audio_path: Path) -> Any:
         raise NotImplementedError
 
-    def answer(self, example: QAExample, setting: str, audio_dir: Path) -> dict:
+    def answer(self, example: QAExample, setting: str, audio_dir: Path, count_flops: bool = False) -> dict:
         import torch
 
         inputs = self.prepare_inputs(example, setting, example.audio_path(audio_dir))
         inputs = inputs.to(self.model.device).to(self.model.dtype)
         input_tokens = inputs["input_ids"].shape[1]
+        generate_kwargs = {"max_new_tokens": self.max_new_tokens, "do_sample": False}
 
         start = time.perf_counter()
         with torch.inference_mode():
-            output = self.generator.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+            output = self.generator.generate(**inputs, **generate_kwargs)
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         latency = time.perf_counter() - start
 
-        prediction = self.processor.decode(output[0, input_tokens:], skip_special_tokens=True).strip()
-        return {"prediction": prediction, "input_tokens": input_tokens, "latency_s": round(latency, 3)}
+        generated = output[0, input_tokens:]
+        prediction = self.processor.decode(generated, skip_special_tokens=True).strip()
+        result = {
+            "prediction": prediction,
+            "input_tokens": input_tokens,
+            "output_tokens": int(generated.shape[0]),
+            "latency_s": round(latency, 3),
+        }
+        if count_flops:
+            # A separate, untimed pass so that counting overhead never enters latency_s.
+            counted = count_generate_flops(self.generator, inputs, generate_kwargs)
+            counted_output = counted.pop("output")
+            result.update(counted)
+            result["flops_output_matches"] = bool(torch.equal(counted_output, output))
+        return result
 
 
 class OmniAnswerer(Answerer):
-    def __init__(self, model_id: str, max_new_tokens: int) -> None:
+    pass_sampling_rate = False
+
+    def __init__(self, model_id: str, max_new_tokens: int, attn_implementation: str | None = None) -> None:
         import torch
         from transformers import Qwen2_5OmniForConditionalGeneration, Qwen2_5OmniProcessor
 
         self.processor = Qwen2_5OmniProcessor.from_pretrained(model_id)
         self.model = Qwen2_5OmniForConditionalGeneration.from_pretrained(
-            model_id, dtype=torch.bfloat16, device_map="auto"
+            model_id, dtype=torch.bfloat16, device_map="auto",
+            **({"attn_implementation": attn_implementation} if attn_implementation else {}),
         )
         self.model.disable_talker()  # Text answers only; skips loading speech generation.
         self.model.eval()
@@ -85,7 +108,10 @@ class OmniAnswerer(Answerer):
         self.max_new_tokens = max_new_tokens
 
     def prepare_inputs(self, example: QAExample, setting: str, audio_path: Path) -> Any:
-        conversation = build_conversation(setting, example.question, example.transcript, str(audio_path))
+        conversation = build_conversation(
+            setting, example.question, example.transcript, str(audio_path),
+            audio_first=self.audio_first, question_last=self.question_last,
+        )
         prompt = self.processor.apply_chat_template(conversation, add_generation_prompt=True, tokenize=False)
         audio = None
         if setting != TRANSCRIPT_ONLY:
@@ -94,23 +120,50 @@ class OmniAnswerer(Answerer):
             from adamoss.prepare_audio import SAMPLE_RATE
 
             audio = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)[0]
-        return self.processor(text=prompt, audio=audio, return_tensors="pt", padding=True)
+        audio_kwargs = {"sampling_rate": SAMPLE_RATE} if audio is not None and self.pass_sampling_rate else {}
+        return self.processor(text=prompt, audio=audio, return_tensors="pt", padding=True, **audio_kwargs)
+
+
+class Qwen2AudioAnswerer(OmniAnswerer):
+    """Qwen2-Audio-Instruct. Same chat-template-then-processor flow as Qwen2.5-Omni."""
+
+    pass_sampling_rate = True
+
+    def __init__(self, model_id: str, max_new_tokens: int, attn_implementation: str | None = None) -> None:
+        import torch
+        from transformers import AutoProcessor, Qwen2AudioForConditionalGeneration
+
+        self.processor = AutoProcessor.from_pretrained(model_id)
+        self.model = Qwen2AudioForConditionalGeneration.from_pretrained(
+            model_id, dtype=torch.bfloat16, device_map="auto",
+            **({"attn_implementation": attn_implementation} if attn_implementation else {}),
+        )
+        self.model.eval()
+        self.generator = self.model
+        self.max_new_tokens = max_new_tokens
 
 
 class GemmaAnswerer(Answerer):
-    def __init__(self, model_id: str, max_new_tokens: int) -> None:
+    # The Gemma 4 model card recommends placing audio after the text. The attention probe
+    # can override this so that question tokens are able to attend to the audio.
+    audio_first = False
+
+    def __init__(self, model_id: str, max_new_tokens: int, attn_implementation: str | None = None) -> None:
         from transformers import AutoModelForMultimodalLM, AutoProcessor
 
         self.processor = AutoProcessor.from_pretrained(model_id)
-        self.model = AutoModelForMultimodalLM.from_pretrained(model_id, dtype="auto", device_map="auto")
+        self.model = AutoModelForMultimodalLM.from_pretrained(
+            model_id, dtype="auto", device_map="auto",
+            **({"attn_implementation": attn_implementation} if attn_implementation else {}),
+        )
         self.model.eval()
         self.generator = self.model
         self.max_new_tokens = max_new_tokens
 
     def prepare_inputs(self, example: QAExample, setting: str, audio_path: Path) -> Any:
-        # The Gemma 4 model card recommends placing audio after the text.
         conversation = build_conversation(
-            setting, example.question, example.transcript, str(audio_path), audio_first=False
+            setting, example.question, example.transcript, str(audio_path),
+            audio_first=self.audio_first, question_last=self.question_last,
         )
         return self.processor.apply_chat_template(
             conversation,
@@ -122,9 +175,15 @@ class GemmaAnswerer(Answerer):
         )
 
 
-def load_answerer(model_id: str, max_new_tokens: int) -> Answerer:
-    answerer_class = GemmaAnswerer if "gemma" in model_id.lower() else OmniAnswerer
-    return answerer_class(model_id, max_new_tokens)
+def load_answerer(model_id: str, max_new_tokens: int, attn_implementation: str | None = None) -> Answerer:
+    name = model_id.lower()
+    if "gemma" in name:
+        answerer_class = GemmaAnswerer
+    elif "qwen2-audio" in name:
+        answerer_class = Qwen2AudioAnswerer
+    else:
+        answerer_class = OmniAnswerer
+    return answerer_class(model_id, max_new_tokens, attn_implementation)
 
 
 def load_finished(
@@ -272,6 +331,10 @@ def main() -> None:
     parser.add_argument("--settings", nargs="+", choices=SETTINGS, default=list(SETTINGS))
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")
+    parser.add_argument(
+        "--count-flops", action="store_true",
+        help="Also record FLOPs per request (total, prefill/decode, per component) in an untimed extra pass",
+    )
     args = parser.parse_args()
 
     if args.limit is not None and args.limit < 1:
@@ -351,7 +414,7 @@ def main() -> None:
     answerer = load_answerer(args.model_id, args.max_new_tokens)
     with open(predictions_path, "a", encoding="utf-8") as handle:
         for index, (example, setting, route_metadata) in enumerate(pending, start=1):
-            result = answerer.answer(example, setting, args.audio_dir)
+            result = answerer.answer(example, setting, args.audio_dir, count_flops=args.count_flops)
             record = {**asdict(example), "setting": setting, "model_id": args.model_id, **result, **route_metadata}
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             handle.flush()

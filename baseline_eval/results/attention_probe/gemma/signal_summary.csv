@@ -1,0 +1,5 @@
+target,positives,best_variant,best_layer,best_auc,null_max_auc_95pct,p_value,length_control_auc,length_control_feature
+needs_audio,155/231,last/mass,35,0.923,0.626,0.005,0.733,transcript_tokens
+needs_text,153/231,last/mass,35,0.948,0.625,0.005,0.795,transcript_tokens
+text_sufficient,151/231,last/density,24,0.692,0.623,0.005,0.579,transcript_tokens
+audio_sufficient,135/231,last/density,0,0.584,0.616,0.358,0.581,transcript_tokens

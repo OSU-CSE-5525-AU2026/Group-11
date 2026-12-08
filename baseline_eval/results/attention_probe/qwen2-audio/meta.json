@@ -1,0 +1,15 @@
+{
+  "model_id": "Qwen/Qwen2-Audio-7B-Instruct",
+  "setting": "audio_and_transcript",
+  "layout": "model-default",
+  "audio_first": true,
+  "question_last": false,
+  "spans": [
+    "audio",
+    "transcript",
+    "question",
+    "other"
+  ],
+  "num_examples": 231,
+  "qa_csv": "data/meld_qa.csv"
+}
