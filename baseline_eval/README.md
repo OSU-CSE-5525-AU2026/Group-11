@@ -172,23 +172,26 @@ per question. Replay reads the corresponding cached answer for the selected
 model and writes `predictions.jsonl` to a new run directory.
 
 - **Oracle** uses the loader's annotated route, including corrected labels.
-- **Zero-shot** classifies the evidence the question asks for. A fixed prompt
-  distinguishes evidence available as spoken words from evidence that depends on
-  delivery or other sounds. One text-model forward pass compares the next-token
-  scores for `Text` and `Audio`. A `Text` decision uses `TEXT`. An `Audio`
-  decision uses `BOTH` by default, so an available transcript is retained. Set
-  `--router-audio-route AUDIO` to send those same questions to audio only.
-  The prompt contains no labeled examples. The default router is
+- **Zero-shot** first checks whether the question calls for audible evidence.
+  If the first pass selects `Text`, the route is `TEXT`. Otherwise a second
+  pass asks whether the answer must also report content from the words spoken.
+  A purely acoustic answer uses `AUDIO`. An answer that must give spoken
+  content as well as an audible observation uses `BOTH`. Both decisions
+  use next-token scores from question-only prompts without labeled examples.
+  The default router is
   `Qwen/Qwen2.5-1.5B-Instruct` on CPU. Use `--router-model-id` to change it or
   `--router-device cuda` to run it on a GPU.
+- **Legacy zero-shot gate** runs only the first pass. Set
+  `--router-audio-route BOTH` or `--router-audio-route AUDIO` to run this
+  control. The flag fixes the positive route for all questions sent to audio.
 
 ```bash
 python -m adamoss.infer --router oracle --run-dir results/routers/qwen-oracle-full-231
 python -m adamoss.score --run-dir results/routers/qwen-oracle-full-231 \
   --baseline-dir results/baselines/qwen-full-231
 
-python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-zero-shot-gate-231
-python -m adamoss.score --run-dir results/routers/qwen-zero-shot-gate-231 \
+python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-zero-shot-three-way-231
+python -m adamoss.score --run-dir results/routers/qwen-zero-shot-three-way-231 \
   --baseline-dir results/baselines/qwen-full-231
 ```
 
@@ -238,8 +241,13 @@ run with both models resident on the GPU. The default routes on CPU. Add
 `summary.csv` reports the mean, median, p95, and mean difference relative to
 Always-Both. `requests.csv` contains individual timings and `metadata.json`
 records the model and hardware configuration.
+Pass `--router-audio-route BOTH` to benchmark the legacy gate in a separate run.
 
 ### Router replay on the 231-question set
+
+The table below reports the earlier prompt variants. The three-way
+`acoustic-lexical-v1` policy is documented with its matched controls in the
+[three-way follow-up](ROUTER_EXPERIMENTS.md#three-way-zero-shot-follow-up).
 
 On 12 development questions, the previous transcript-sufficiency prompt
 returned `No` for every question under both forced next-token scoring and

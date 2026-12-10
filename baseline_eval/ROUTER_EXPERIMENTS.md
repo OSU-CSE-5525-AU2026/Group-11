@@ -97,6 +97,55 @@ in another setting was grounded in the intended evidence.
   counts do not demonstrate statistical equivalence. The archived comparison
   includes paired disagreements and exact McNemar p-values versus Always-Both.
 
+## Three-way zero-shot follow-up
+
+The `acoustic-lexical-v1` router first uses the existing audio gate. It sends
+questions it predicts are answerable from the transcript alone to `TEXT`. For each question
+that requests sound, a second prompt asks whether the answer must also report
+words or a fact from the conversation. A positive decision selects `BOTH`;
+otherwise the route is `AUDIO`. A phrase already quoted in the question can
+identify the moment to listen to. The answer may only need to report a sound
+or manner of delivery. Both passes score two candidate next tokens using the
+same frozen Qwen2.5-1.5B-Instruct model and the written question alone.
+
+We ran the router per question on CPU (PyTorch 2.9.1+cpu, Transformers 4.57.6,
+Qwen revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`) and replayed the
+existing 231-question answer and grade caches for each answering model.
+The [archived decisions](results/router_study/three_way_zero_shot_routes.csv)
+record 46 TEXT, 116 AUDIO, and 69 BOTH routes. The matched controls use the
+same 185 audio selections and fix their answering input to AUDIO or BOTH.
+
+| Policy | Qwen correct / 231 | Gemma correct / 231 | Audio requests | Exact route matches |
+| --- | ---: | ---: | ---: | ---: |
+| Always-Text | 162 | 151 | 0 | 76 |
+| Always-Both | 166 | 146 | 231 | 77 |
+| Annotation Oracle | 165 | 146 | 155 | 231 |
+| Matched gate, TEXT/AUDIO | 158 | 139 | 185 | 87 |
+| Matched gate, TEXT/BOTH | 167 | 146 | 185 | 61 |
+| Three-way zero-shot | 159 | 142 | 185 | 105 |
+
+Relative to the matched TEXT/BOTH control, the new second pass leaves audio
+use fixed and changes 116 questions to AUDIO. Qwen gains 5 correct answers
+and loses 13; Gemma gains 12 and loses 16. The absolute answer counts use
+the baseline grades in this checkout. The second pass improves agreement
+with the annotated modality while lowering replay accuracy for both answer
+models. The unchanged first pass sends 63 of 76 annotated TEXT questions
+to audio. This is an exploratory comparison on the same benchmark used to
+inspect earlier variants. End-to-end timing for this follow-up is still open.
+
+To reproduce the tables from the saved routes with pandas only:
+
+```bash
+python -m adamoss.reproduce_router_study \
+  --three-way-decisions results/router_study/three_way_zero_shot_routes.csv \
+  --output-dir results/reproduction/three-way-zero-shot
+```
+
+The evaluation walkthrough covers [fresh routing and cached scoring](README.md#run-the-routers)
+and [OSC request timing](README.md#measure-request-latency-on-osc). Set
+`--router-audio-route BOTH` to rerun the earlier binary control. Use a new
+run directory when switching methods.
+
 ## Latency
 
 | Answer model | Always-Both generation | Generation under TEXT/BOTH gate | Savings per question |
@@ -121,8 +170,8 @@ Run these commands from `baseline_eval/`.
 # Rebuild the tables using the archived decisions and graded answer caches.
 python -m adamoss.reproduce_router_study --output-dir results/reproduction/router_study
 
-# Rerun the default router and grade its cached answers.
-python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-gate-rerun
+# Rerun the legacy binary gate and grade its cached answers.
+python -m adamoss.infer --router zero-shot --router-audio-route BOTH --run-dir results/routers/qwen-gate-rerun
 python -m adamoss.score --run-dir results/routers/qwen-gate-rerun \
   --baseline-dir results/baselines/qwen-full-231
 
