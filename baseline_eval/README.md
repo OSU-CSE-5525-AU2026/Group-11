@@ -165,37 +165,151 @@ sbatch slurm/run_eval.sbatch gemma-full-231-repro google/gemma-4-E4B-it
 The script generates and scores a baseline in `results/baselines/<run-name>/`.
 On one A100 per job, the saved full runs took 5:53 for Qwen and 10:49 for Gemma.
 
-### Run the oracle
+### Run the routers
 
-> By default, router evaluation reuses saved baseline predictions. Pass `--run-model` only when you want the model to generate new answers.
+Run the following commands from `baseline_eval/`. The router selects one modality
+per question. Replay reads the corresponding cached answer for the selected
+model and writes `predictions.jsonl` to a new run directory.
 
-The oracle selects one saved answer per question using its annotated modality
-and writes `predictions.jsonl` to `--run-dir`. You can select it explicitly
-with `--router oracle`.
-
-| `--model-id` | Default baseline directory |
-| --- | --- |
-| `Qwen/Qwen2.5-Omni-7B` (default) | `results/baselines/qwen2.5-omni-7b-instructed/` |
-| `google/gemma-4-E4B-it` | `results/baselines/gemma-4-e4b-it/` |
-
-```bash
-python -m adamoss.infer --run-dir results/routers/qwen-oracle
-
-# Use the full 231-question baseline
-python -m adamoss.infer --baseline-dir results/baselines/qwen-full-231 \
-  --run-dir results/routers/qwen-oracle-full-231
-```
-
-If a required saved prediction is missing, the command reports it and exits.
-
-To generate one new answer per question using the annotated modality, pass
-`--run-model --router oracle`. Use a separate output directory for this run.
-The following example processes just the first question on a GPU node.
+- **Oracle** uses the loader's annotated route, including corrected labels.
+- **Zero-shot** classifies the evidence the question asks for. A fixed prompt
+  distinguishes evidence available as spoken words from evidence that depends on
+  delivery or other sounds. One text-model forward pass compares the next-token
+  scores for `Text` and `Audio`. A `Text` decision uses `TEXT`. An `Audio`
+  decision uses `BOTH` by default, so an available transcript is retained. Set
+  `--router-audio-route AUDIO` to send those same questions to audio only.
+  The prompt contains no labeled examples. The default router is
+  `Qwen/Qwen2.5-1.5B-Instruct` on CPU. Use `--router-model-id` to change it or
+  `--router-device cuda` to run it on a GPU.
 
 ```bash
-python -m adamoss.infer --run-model --router oracle --limit 1 \
-  --run-dir results/routers/qwen-oracle-generated
+python -m adamoss.infer --router oracle --run-dir results/routers/qwen-oracle-full-231
+python -m adamoss.score --run-dir results/routers/qwen-oracle-full-231 \
+  --baseline-dir results/baselines/qwen-full-231
+
+python -m adamoss.infer --router zero-shot --run-dir results/routers/qwen-zero-shot-gate-231
+python -m adamoss.score --run-dir results/routers/qwen-zero-shot-gate-231 \
+  --baseline-dir results/baselines/qwen-full-231
 ```
+
+For Gemma answers, pass `--model-id google/gemma-4-E4B-it` to inference and
+`--baseline-dir results/baselines/gemma-full-231` to scoring. The score command
+with `--baseline-dir` reuses verdicts and similarity scores for matching
+answers and needs only pandas. Oracle replay itself uses the Python standard
+library. Zero-shot replay also needs PyTorch, Transformers, and the routing
+model weights.
+
+Inference defaults to the full 231-question cache for each model. To replay
+the historical 81-question results, pass the historical baseline directory
+to both commands. `--limit N` restricts inference to the first N distinct
+questions in the cache.
+
+Use the `all / ALL / ALL` row in `summary.csv` for overall answer accuracy,
+routing accuracy, and audio usage. `audio_gate_accuracy` checks whether a question
+was sent to audio when its annotation is `AUDIO` or `BOTH`. `routing_accuracy`
+checks the exact three-way label. `per_example.csv` records the chosen route
+alongside the annotation and answer grade. Audio usage counts queries routed to
+`AUDIO` or `BOTH`. Replay reports baseline answer generation latency and router
+latency separately. Replay does not measure end-to-end latency.
+
+For fresh QA inference, pass `--run-model` and the router name with a separate
+run directory. Then run `adamoss.score` on that directory to grade the new answers.
+
+### Measure request latency on OSC
+
+From `baseline_eval/` with prepared WAV files and your inference environment:
+
+```bash
+mkdir -p logs
+sbatch slurm/benchmark_latency.sbatch results/latency/qwen-30 --limit 30 --repeats 3
+```
+
+The benchmark runs Always-Text, Always-Both, and Zero-Shot on the same questions
+with the same answer model on one GPU. It warms up each policy and randomizes
+policy order within each question and repeat. The request timer starts before
+the routing decision and ends after decoding the answer. It includes the
+router, WAV reading and preprocessing when applicable, transfers, and model
+generation. Model startup and MELD preparation are outside the timed requests.
+
+Use a new output directory for each run. Omit `--limit` to measure all 231
+questions, or add `--router-device cuda` to measure GPU routing in a separate
+run with both models resident on the GPU. The default routes on CPU. Add
+`--model-id google/gemma-4-E4B-it` to benchmark Gemma as the answer model.
+`summary.csv` reports the mean, median, p95, and mean difference relative to
+Always-Both. `requests.csv` contains individual timings and `metadata.json`
+records the model and hardware configuration.
+
+### Router replay on the 231-question set
+
+On 12 development questions, the previous transcript-sufficiency prompt
+returned `No` for every question under both forced next-token scoring and
+greedy generation. Reversing the question to ask whether sound is essential
+produced a mixture of answers. In a separate 32-question development sample
+with 16 transcript questions and 16 that call for sound, the new evidence
+prompt matched 10 annotations with the 0.5B model and 19 with the 1.5B model.
+The samples came from `router_questions_1000.csv` and had no exact matches
+against the 231 benchmark questions after normalizing case and punctuation.
+
+| Router | Qwen answers correct | Gemma answers correct | Audio queries | Matches annotation |
+| --- | ---: | ---: | ---: | ---: |
+| Annotation Oracle | 165/231 | 146/231 | 155/231 | 231/231 |
+| Three-choice zero-shot (0.5B) | 166/231 | 145/231 | 229/231 | 76/231 |
+| Two-stage zero-shot (0.5B) | 166/231 | 147/231 | 230/231 | 79/231 |
+| Audio gate with TEXT/BOTH (1.5B) | 165/231 | 147/231 | 175/231 | 63/231 |
+
+The last column compares exact three-way labels. The audio gate matched 137/231
+annotations on the binary decision to load audio. It skipped audio on 56/231
+queries, compared with 1/231 for the two-stage router.
+
+The two-stage router selected `TEXT` for one question, `AUDIO` for three, and
+`BOTH` for 227. The redesign followed those experiments, so comparisons on
+the same 231 questions are exploratory.
+
+### Analyze the cached routes
+
+Run this on a baseline with scored answers for all three settings:
+
+```bash
+python -m adamoss.routing_analysis --baseline-dir results/baselines/qwen-full-231 \
+  --output-dir results/analysis/qwen-full-231
+```
+
+For Gemma, use `results/baselines/gemma-full-231` and a separate output directory.
+`routing_opportunities.csv` contains the three grades and the annotated route for
+each question. `routing_opportunities_summary.csv` counts the following for the
+whole set and by annotated route:
+
+- `annotated_audio_avoidable` counts questions whose annotated route uses audio
+  and whose transcript-only answer was correct.
+- `audio_needed_for_correctness` counts questions whose transcript-only answer
+  was wrong and whose answer was correct in at least one audio setting.
+- `annotated_missed_answerable` counts questions whose answer was wrong under
+  the annotated route and right in another setting.
+- `all_settings_wrong` counts questions where every cached answer was wrong.
+- `any_setting_correct` gives the maximum correct count if a policy could select
+  from the cached answers with knowledge of their grades.
+
+Pass an audio-gate run with `--gate-run-dir` to compare keeping or omitting
+the transcript on the exact same audio requests. The gate run can come from
+either answer model if it covers the same questions:
+
+```bash
+python -m adamoss.routing_analysis --baseline-dir results/baselines/qwen-full-231 \
+  --gate-run-dir results/routers/qwen-zero-shot-gate-231 \
+  --output-dir results/analysis/qwen-full-231
+```
+
+The additional `gate_comparison.csv` lists both policies' correct counts and
+how many questions only one policy answered correctly. Both policies use the
+transcript for every question the gate sends to `TEXT`.
+
+With the same 175 audio requests, retaining the transcript increased Qwen's
+correct count from 157 to 165 and Gemma's from 142 to 147. Only `TEXT/BOTH`
+answered 18 Qwen queries and 22 Gemma queries correctly, while only
+`TEXT/AUDIO` answered 10 Qwen queries and 17 Gemma queries correctly.
+
+These counts describe the existing model outputs and grades. A runtime router
+makes its choice before it has those grades.
 
 MLP, logistic regression, and attention are pending implementation.
 

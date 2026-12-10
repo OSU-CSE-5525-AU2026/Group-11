@@ -1,0 +1,17 @@
+model,policy,n,correct,answer_accuracy,audio_requests,three_way_matches,audio_gate_matches,only_policy_correct_vs_always_both,only_always_both_correct,mcnemar_vs_always_both_p,mean_qa_generate_ms,mean_qa_generate_ms_saved_vs_always_both
+Qwen/Qwen2.5-Omni-7B,always_text,231,162,0.701299,0,76,76,8,12,0.503445,216.653680,38.194805
+Qwen/Qwen2.5-Omni-7B,always_audio,231,149,0.645022,231,78,155,11,28,0.009475,270.939394,-16.090909
+Qwen/Qwen2.5-Omni-7B,always_both,231,166,0.718615,231,77,155,0,0,1.000000,254.848485,0.000000
+Qwen/Qwen2.5-Omni-7B,annotation_oracle,231,165,0.714286,155,231,231,5,6,1.000000,248.147186,6.701299
+Qwen/Qwen2.5-Omni-7B,three_choice_zero_shot,231,166,0.718615,229,76,153,0,0,1.000000,255.173160,-0.324675
+Qwen/Qwen2.5-Omni-7B,two_stage_zero_shot,231,166,0.718615,230,79,154,0,0,1.000000,255.341991,-0.493506
+Qwen/Qwen2.5-Omni-7B,audio_gate_text_audio,231,157,0.679654,175,93,137,12,21,0.162756,261.194805,-6.346320
+Qwen/Qwen2.5-Omni-7B,audio_gate_text_both,231,165,0.714286,175,63,137,2,3,1.000000,246.969697,7.878788
+google/gemma-4-E4B-it,always_text,231,151,0.653680,0,76,76,19,14,0.486850,745.662338,-12.904762
+google/gemma-4-E4B-it,always_audio,231,135,0.584416,231,78,155,21,32,0.168978,732.246753,0.510823
+google/gemma-4-E4B-it,always_both,231,146,0.632035,231,77,155,0,0,1.000000,732.757576,0.000000
+google/gemma-4-E4B-it,annotation_oracle,231,146,0.632035,155,231,231,10,10,1.000000,683.965368,48.792208
+google/gemma-4-E4B-it,three_choice_zero_shot,231,145,0.627706,229,76,153,0,1,1.000000,734.848485,-2.090909
+google/gemma-4-E4B-it,two_stage_zero_shot,231,147,0.636364,230,79,154,1,0,1.000000,726.995671,5.761905
+google/gemma-4-E4B-it,audio_gate_text_audio,231,142,0.614719,175,93,137,21,25,0.658738,722.493506,10.264069
+google/gemma-4-E4B-it,audio_gate_text_both,231,147,0.636364,175,63,137,4,3,1.000000,727.627706,5.129870
