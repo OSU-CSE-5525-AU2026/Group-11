@@ -1,0 +1,694 @@
+qid,question_type,review_status,setting,question,gold_answer,prediction,correct,judge_correct,token_f1,bertscore_f1
+A001,AUDIO,Approved,audio_and_transcript,What emotion was she expressing?,Sadness,She was expressing happiness.,False,False,0.0,0.8959929
+A001,AUDIO,Approved,audio_only,What emotion was she expressing?,Sadness,She was expressing happiness.,False,False,0.0,0.8959929
+A001,AUDIO,Approved,transcript_only,What emotion was she expressing?,Sadness,She was expressing happiness.,False,False,0.0,0.8959929
+A002,AUDIO,Approved,audio_and_transcript,Was he trully sorry?,"Yes, he was truly sorry.",Yes,False,False,0.33333333333333337,0.8651586
+A002,AUDIO,Approved,audio_only,Was he trully sorry?,"Yes, he was truly sorry.",Yes,False,False,0.33333333333333337,0.86515844
+A002,AUDIO,Approved,transcript_only,Was he trully sorry?,"Yes, he was truly sorry.",Yes,False,False,0.33333333333333337,0.8651586
+A003,AUDIO,Approved,audio_and_transcript,Was he being sarcastic in his compliment?,"No, it was genuine compliment",No,True,True,0.33333333333333337,0.8696158
+A003,AUDIO,Approved,audio_only,Was he being sarcastic in his compliment?,"No, it was genuine compliment",Yes,False,False,0.0,0.8692972
+A003,AUDIO,Approved,transcript_only,Was he being sarcastic in his compliment?,"No, it was genuine compliment",No,True,True,0.33333333333333337,0.8696158
+A004,AUDIO,Approved,audio_and_transcript,Is she bored with what she does?,"No, she is not, even sort of happy","No, she is not bored.",True,True,0.6153846153846154,0.9282122
+A004,AUDIO,Approved,audio_only,Is she bored with what she does?,"No, she is not, even sort of happy","No, she is not bored.",True,True,0.6153846153846154,0.9282122
+A004,AUDIO,Approved,transcript_only,Is she bored with what she does?,"No, she is not, even sort of happy",Yes,False,False,0.0,0.851409
+A005,AUDIO,Approved,audio_and_transcript,Was he really angry when he asked that?,"No, not really","No, he wasn't really angry.",True,True,0.5,0.9314012
+A005,AUDIO,Approved,audio_only,Was he really angry when he asked that?,"No, not really","No, he wasn't really angry.",True,True,0.5,0.9314012
+A005,AUDIO,Approved,transcript_only,Was he really angry when he asked that?,"No, not really",Yes,False,False,0.0,0.906306
+A006,AUDIO,Approved,audio_and_transcript,What emotion was she expressing?,"None, it was a casual question",She was expressing politeness.,False,False,0.22222222222222224,0.8752865
+A006,AUDIO,Approved,audio_only,What emotion was she expressing?,"None, it was a casual question",She was expressing doubt.,False,False,0.22222222222222224,0.87606335
+A006,AUDIO,Approved,transcript_only,What emotion was she expressing?,"None, it was a casual question",She was expressing a desire to talk.,False,False,0.1818181818181818,0.89022833
+A007,AUDIO,Revise,audio_and_transcript,"What is Monica’s tone when she asks about the sand: confused, annoyed, or surprised?",She was emotionally surprised when she saw the sand,Monica's tone is confused.,False,False,0.0,0.8949464
+A007,AUDIO,Revise,audio_only,"What is Monica’s tone when she asks about the sand: confused, annoyed, or surprised?",She was emotionally surprised when she saw the sand,Monica's tone is confused.,False,False,0.0,0.8949464
+A007,AUDIO,Revise,transcript_only,"What is Monica’s tone when she asks about the sand: confused, annoyed, or surprised?",She was emotionally surprised when she saw the sand,Monica's tone is annoyed.,False,False,0.0,0.89110106
+A008,AUDIO,Revise,audio_and_transcript,"Does Rachel sound genuinely upset, or playfully emotional when talking about Joey getting married?","Indeed, she sounded motiional and positive.",Rachel sounds playfully emotional.,False,False,0.0,0.89533067
+A008,AUDIO,Revise,audio_only,"Does Rachel sound genuinely upset, or playfully emotional when talking about Joey getting married?","Indeed, she sounded motiional and positive.",Rachel sounds playfully emotional.,False,False,0.0,0.89533067
+A008,AUDIO,Revise,transcript_only,"Does Rachel sound genuinely upset, or playfully emotional when talking about Joey getting married?","Indeed, she sounded motiional and positive.",Rachel sounds playfully emotional.,False,False,0.0,0.89533067
+A009,AUDIO,Revise,audio_and_transcript,"How intense does Joey’s reaction sound: calm, mildly concerned, or panicked?",She sounds panicked and highly alarmed reaction.,Panicked,True,True,0.25,0.8707574
+A009,AUDIO,Revise,audio_only,"How intense does Joey’s reaction sound: calm, mildly concerned, or panicked?",She sounds panicked and highly alarmed reaction.,Panicked,True,True,0.25,0.8707574
+A009,AUDIO,Revise,transcript_only,"How intense does Joey’s reaction sound: calm, mildly concerned, or panicked?",She sounds panicked and highly alarmed reaction.,Panicked,True,True,0.25,0.8707574
+A010,AUDIO,Approved,audio_and_transcript,How angry was he in his response?,"Indeed, really angry",Not angry at all.,False,False,0.28571428571428575,0.9116766
+A010,AUDIO,Approved,audio_only,How angry was he in his response?,"Indeed, really angry",He was very angry.,True,True,0.28571428571428575,0.90752846
+A010,AUDIO,Approved,transcript_only,How angry was he in his response?,"Indeed, really angry",Not angry,False,False,0.4,0.9173029
+A011,AUDIO,Needs Review,audio_and_transcript,Does Chandler sound surprised or matter-of-fact when reacting to his duties?,Surprised,Matter-of-fact,False,False,0.0,0.8661896
+A011,AUDIO,Needs Review,audio_only,Does Chandler sound surprised or matter-of-fact when reacting to his duties?,Surprised,Chandler sounds matter-of-fact when reacting to his duties.,False,False,0.0,0.8436936
+A011,AUDIO,Needs Review,transcript_only,Does Chandler sound surprised or matter-of-fact when reacting to his duties?,Surprised,Matter-of-fact,False,False,0.0,0.8661896
+A012,AUDIO,Needs Review,audio_and_transcript,Does Rachel sound nervous or confident when she says she does not know?,Nervous,Nervous,True,True,1.0,0.99999994
+A012,AUDIO,Needs Review,audio_only,Does Rachel sound nervous or confident when she says she does not know?,Nervous,Rachel sounds confident.,False,False,0.0,0.88650423
+A012,AUDIO,Needs Review,transcript_only,Does Rachel sound nervous or confident when she says she does not know?,Nervous,Rachel sounds nervous.,True,True,0.5,0.90025157
+A013,AUDIO,Needs Review,audio_and_transcript,Does Chandler's reply sound enthusiastic or reluctant?,Enthusiastic,Reluctant,True,True,0.0,0.91600627
+A013,AUDIO,Needs Review,audio_only,Does Chandler's reply sound enthusiastic or reluctant?,Enthusiastic,Enthusiastic,True,True,1.0,1.0000002
+A013,AUDIO,Needs Review,transcript_only,Does Chandler's reply sound enthusiastic or reluctant?,Enthusiastic,Reluctant,True,True,0.0,0.91600627
+A014,AUDIO,Needs Review,audio_and_transcript,"Does Chandler sound surprised or angry when he says ""No way""?",Surprised,Surprised,True,True,1.0,0.9999995
+A014,AUDIO,Needs Review,audio_only,"Does Chandler sound surprised or angry when he says ""No way""?",Surprised,Surprised,True,True,1.0,0.9999995
+A014,AUDIO,Needs Review,transcript_only,"Does Chandler sound surprised or angry when he says ""No way""?",Surprised,Surprised,True,True,1.0,0.9999995
+A015,AUDIO,Needs Review,audio_and_transcript,"Does Monica sound sad or playful when she says ""Got me""?",Sad,playful,False,False,0.0,0.8752202
+A015,AUDIO,Needs Review,audio_only,"Does Monica sound sad or playful when she says ""Got me""?",Sad,playful,False,False,0.0,0.8752202
+A015,AUDIO,Needs Review,transcript_only,"Does Monica sound sad or playful when she says ""Got me""?",Sad,playful,False,False,0.0,0.8752202
+A016,AUDIO,Needs Review,audio_and_transcript,"Does Rachel's ""Oh"" sound emotionally neutral or strongly surprised?",Neutral,Emotionally neutral,True,True,0.6666666666666666,0.9004569
+A016,AUDIO,Needs Review,audio_only,"Does Rachel's ""Oh"" sound emotionally neutral or strongly surprised?",Neutral,Strongly surprised,False,False,0.0,0.8552483
+A016,AUDIO,Needs Review,transcript_only,"Does Rachel's ""Oh"" sound emotionally neutral or strongly surprised?",Neutral,Emotionally neutral,True,True,0.6666666666666666,0.9004569
+A017,AUDIO,Needs Review,audio_and_transcript,"Does Sergei sound excited and surprised, or calm, when he calls out ""Everybody""?",Excited and surprised,"Sergei sounds excited and surprised when he calls out ""Everybody"".",True,True,0.4615384615384615,0.8872146
+A017,AUDIO,Needs Review,audio_only,"Does Sergei sound excited and surprised, or calm, when he calls out ""Everybody""?",Excited and surprised,"Sergei sounds excited and surprised when he calls out ""Everybody"".",True,True,0.4615384615384615,0.8872146
+A017,AUDIO,Needs Review,transcript_only,"Does Sergei sound excited and surprised, or calm, when he calls out ""Everybody""?",Excited and surprised,excited and surprised,True,True,1.0,0.98055506
+A018,AUDIO,Needs Review,audio_and_transcript,"Does Chandler's ""Look!"" sound urgent and surprised, or casual?",Urgent and surprised,It sounds urgent and surprised.,True,True,0.7499999999999999,0.9197475
+A018,AUDIO,Needs Review,audio_only,"Does Chandler's ""Look!"" sound urgent and surprised, or casual?",Urgent and surprised,It sounds urgent and surprised.,True,True,0.7499999999999999,0.9197475
+A018,AUDIO,Needs Review,transcript_only,"Does Chandler's ""Look!"" sound urgent and surprised, or casual?",Urgent and surprised,It sounds urgent and surprised.,True,True,0.7499999999999999,0.9197475
+A019,AUDIO,Needs Review,audio_and_transcript,Does Chandler sound pleased or frustrated when he says the phone has finally paid off?,Pleased,pleased,True,True,1.0,0.92649865
+A019,AUDIO,Needs Review,audio_only,Does Chandler sound pleased or frustrated when he says the phone has finally paid off?,Pleased,Pleased,True,True,1.0,1.0000002
+A019,AUDIO,Needs Review,transcript_only,Does Chandler sound pleased or frustrated when he says the phone has finally paid off?,Pleased,Frustrated,True,True,0.0,0.9103922
+A020,AUDIO,Needs Review,audio_and_transcript,"Does Mona's ""Really?!"" sound pleasantly surprised or skeptical?",Pleasantly surprised,Skeptical,False,False,0.0,0.8808112
+A020,AUDIO,Needs Review,audio_only,"Does Mona's ""Really?!"" sound pleasantly surprised or skeptical?",Pleasantly surprised,Skeptical,False,False,0.0,0.8808112
+A020,AUDIO,Needs Review,transcript_only,"Does Mona's ""Really?!"" sound pleasantly surprised or skeptical?",Pleasantly surprised,Skeptical,False,False,0.0,0.8808112
+A021,AUDIO,Needs Review,audio_and_transcript,"Does Charlie sound sad and resigned or cheerful when she says ""I guess""?",Sad and resigned,Charlie sounds sad and resigned.,True,True,0.7499999999999999,0.9479758
+A021,AUDIO,Needs Review,audio_only,"Does Charlie sound sad and resigned or cheerful when she says ""I guess""?",Sad and resigned,"Charlie sounds sad and resigned when she says ""I guess"".",True,True,0.4615384615384615,0.9092876
+A021,AUDIO,Needs Review,transcript_only,"Does Charlie sound sad and resigned or cheerful when she says ""I guess""?",Sad and resigned,Charlie sounds sad and resigned.,True,True,0.7499999999999999,0.9479758
+A022,AUDIO,Needs Review,audio_and_transcript,Does Phoebe's voice shift from startled surprise to a calmer greeting?,Yes,Yes,True,True,1.0,0.9999997
+A022,AUDIO,Needs Review,audio_only,Does Phoebe's voice shift from startled surprise to a calmer greeting?,Yes,Yes,True,True,1.0,0.9999997
+A022,AUDIO,Needs Review,transcript_only,Does Phoebe's voice shift from startled surprise to a calmer greeting?,Yes,Yes,True,True,1.0,0.9999997
+A023,AUDIO,,audio_and_transcript,"How does Rachel sound when she complains about the stores: amused, sad, or angry?",Sad,angry,False,False,0.0,0.9241689
+A023,AUDIO,,audio_only,"How does Rachel sound when she complains about the stores: amused, sad, or angry?",Sad,angry,False,False,0.0,0.9241689
+A023,AUDIO,,transcript_only,"How does Rachel sound when she complains about the stores: amused, sad, or angry?",Sad,angry,False,False,0.0,0.9241689
+A024,AUDIO,,audio_and_transcript,"Is the speaker making a casual remark, or does she sound emotionally upset?",Emotionally upset; she sounds sad,Emotionally upset,True,True,0.5714285714285715,0.94669497
+A024,AUDIO,,audio_only,"Is the speaker making a casual remark, or does she sound emotionally upset?",Emotionally upset; she sounds sad,Emotionally upset,True,True,0.5714285714285715,0.94669497
+A024,AUDIO,,transcript_only,"Is the speaker making a casual remark, or does she sound emotionally upset?",Emotionally upset; she sounds sad,The speaker sounds emotionally upset.,True,True,0.6666666666666665,0.9250891
+A025,AUDIO,,audio_and_transcript,What emotion comes through in Joey's voice?,Fear / anxiety,Joey's voice sounds surprised.,False,False,0.0,0.85293317
+A025,AUDIO,,audio_only,What emotion comes through in Joey's voice?,Fear / anxiety,Joey's voice conveys a sense of disbelief.,False,False,0.0,0.86099523
+A025,AUDIO,,transcript_only,What emotion comes through in Joey's voice?,Fear / anxiety,Joey's voice sounds surprised.,False,False,0.0,0.85293317
+A026,AUDIO,,audio_and_transcript,Does Rachel sound bored or surprised by what she notices?,Surprised,Rachel sounds surprised.,True,True,0.5,0.9022518
+A026,AUDIO,,audio_only,Does Rachel sound bored or surprised by what she notices?,Surprised,Rachel sounds surprised.,True,True,0.5,0.9022518
+A026,AUDIO,,transcript_only,Does Rachel sound bored or surprised by what she notices?,Surprised,Rachel sounds surprised.,True,True,0.5,0.9022518
+A027,AUDIO,,audio_and_transcript,Does Julie sound confident or nervous?,Nervous / afraid,Julie sounds nervous.,True,True,0.5,0.89922
+A027,AUDIO,,audio_only,Does Julie sound confident or nervous?,Nervous / afraid,Julie sounds nervous.,True,True,0.5,0.89922
+A027,AUDIO,,transcript_only,Does Julie sound confident or nervous?,Nervous / afraid,nervous,True,True,1.0,0.927847
+A028,AUDIO,,audio_and_transcript,Is Chandler's question delivered with disbelief or with indifference?,Disbelief / surprise,Disbelief,True,True,1.0,0.9497536
+A028,AUDIO,,audio_only,Is Chandler's question delivered with disbelief or with indifference?,Disbelief / surprise,with disbelief,True,True,0.6666666666666666,0.88065267
+A028,AUDIO,,transcript_only,Is Chandler's question delivered with disbelief or with indifference?,Disbelief / surprise,disbelief,True,True,1.0,0.9357133
+A029,AUDIO,,audio_and_transcript,"Is Joey's request calm and curious, or heated?",Heated; he sounds angry,Heated,False,False,0.4,0.8942995
+A029,AUDIO,,audio_only,"Is Joey's request calm and curious, or heated?",Heated; he sounds angry,curious,False,False,0.0,0.83700395
+A029,AUDIO,,transcript_only,"Is Joey's request calm and curious, or heated?",Heated; he sounds angry,Heated,False,False,0.4,0.8942995
+A030,AUDIO,,audio_and_transcript,What is Ross's emotional state?,Sad / down,Ross is feeling uncertain.,False,False,0.0,0.8832322
+A030,AUDIO,,audio_only,What is Ross's emotional state?,Sad / down,Ross is feeling annoyed.,False,False,0.0,0.87829775
+A030,AUDIO,,transcript_only,What is Ross's emotional state?,Sad / down,Ross is confused.,False,False,0.0,0.87803024
+A031,AUDIO,,audio_and_transcript,"Which emotion dominates the speaker's voice: surprise, anger, or sadness?",Surprise,Surprise,True,True,1.0,1.0
+A031,AUDIO,,audio_only,"Which emotion dominates the speaker's voice: surprise, anger, or sadness?",Surprise,Anger,False,False,0.0,0.9266105
+A031,AUDIO,,transcript_only,"Which emotion dominates the speaker's voice: surprise, anger, or sadness?",Surprise,Surprise,True,True,1.0,1.0
+A032,AUDIO,,audio_and_transcript,"Does Chandler state the diagnosis neutrally, or does he sound disgusted?",Disgusted,Chandler sounds disgusted.,True,True,0.5,0.8941707
+A032,AUDIO,,audio_only,"Does Chandler state the diagnosis neutrally, or does he sound disgusted?",Disgusted,Chandler sounds disgusted.,True,True,0.5,0.8941707
+A032,AUDIO,,transcript_only,"Does Chandler state the diagnosis neutrally, or does he sound disgusted?",Disgusted,Neutral,False,False,0.0,0.8676845
+A033,AUDIO,,audio_and_transcript,Is Rachel's reaction one of surprise or annoyance?,Surprise,Surprise,True,True,1.0,1.0
+A033,AUDIO,,audio_only,Is Rachel's reaction one of surprise or annoyance?,Surprise,Rachel's reaction is one of surprise.,True,True,0.2857142857142857,0.8968456
+A033,AUDIO,,transcript_only,Is Rachel's reaction one of surprise or annoyance?,Surprise,Surprise,True,True,1.0,1.0
+A034,AUDIO,,audio_and_transcript,"Does Joey sound hopeful and excited, or worried?",Excited / happy,Joey sounds hopeful and excited.,True,True,0.33333333333333337,0.89831233
+A034,AUDIO,,audio_only,"Does Joey sound hopeful and excited, or worried?",Excited / happy,Joey sounds hopeful and excited.,True,True,0.33333333333333337,0.89831233
+A034,AUDIO,,transcript_only,"Does Joey sound hopeful and excited, or worried?",Excited / happy,Joey sounds hopeful and excited.,True,True,0.33333333333333337,0.89831233
+A035,AUDIO,,audio_and_transcript,"How does Ross sound about his situation: panicked, amused, or miserable?",Miserable / sad,Panicked,False,False,0.0,0.8817779
+A035,AUDIO,,audio_only,"How does Ross sound about his situation: panicked, amused, or miserable?",Miserable / sad,Panicked,False,False,0.0,0.8817779
+A035,AUDIO,,transcript_only,"How does Ross sound about his situation: panicked, amused, or miserable?",Miserable / sad,miserable,True,True,1.0,0.94893795
+A036,AUDIO,,audio_and_transcript,"Is Monica joking lightly, or does she sound genuinely sad?",Genuinely sad,Monica sounds genuinely sad.,True,True,0.6666666666666666,0.9133588
+A036,AUDIO,,audio_only,"Is Monica joking lightly, or does she sound genuinely sad?",Genuinely sad,Monica sounds genuinely sad.,True,True,0.6666666666666666,0.9133588
+A036,AUDIO,,transcript_only,"Is Monica joking lightly, or does she sound genuinely sad?",Genuinely sad,Monica sounds genuinely sad.,True,True,0.6666666666666666,0.9133588
+A037,AUDIO,,audio_and_transcript,What emotion is Monica expressing?,Sadness,Sad.,True,True,0.0,0.96267533
+A037,AUDIO,,audio_only,What emotion is Monica expressing?,Sadness,Sad.,True,True,0.0,0.96267533
+A037,AUDIO,,transcript_only,What emotion is Monica expressing?,Sadness,Sadness,True,True,1.0,1.0
+A038,AUDIO,,audio_and_transcript,Does the speaker sound calm or surprised when she points out the book?,Surprised,The speaker sounds surprised.,True,True,0.5,0.89053816
+A038,AUDIO,,audio_only,Does the speaker sound calm or surprised when she points out the book?,Surprised,The speaker sounds surprised.,True,True,0.5,0.89053816
+A038,AUDIO,,transcript_only,Does the speaker sound calm or surprised when she points out the book?,Surprised,The speaker sounds surprised.,True,True,0.5,0.89053816
+A039,AUDIO,,audio_and_transcript,"Is the casting director politely moving on, or annoyed?",Annoyed / angry,annoyed,True,True,1.0,0.9354954
+A039,AUDIO,,audio_only,"Is the casting director politely moving on, or annoyed?",Annoyed / angry,annoyed,True,True,1.0,0.9354954
+A039,AUDIO,,transcript_only,"Is the casting director politely moving on, or annoyed?",Annoyed / angry,annoyed,True,True,1.0,0.9354954
+A040,AUDIO,,audio_and_transcript,"Is Monica asking playfully, or does she sound insecure and down?",Insecure and down; she sounds sad,Monica sounds insecure and down.,True,True,0.7272727272727272,0.94951767
+A040,AUDIO,,audio_only,"Is Monica asking playfully, or does she sound insecure and down?",Insecure and down; she sounds sad,Monica sounds insecure and down.,True,True,0.7272727272727272,0.94951767
+A040,AUDIO,,transcript_only,"Is Monica asking playfully, or does she sound insecure and down?",Insecure and down; she sounds sad,Monica sounds insecure and down.,True,True,0.7272727272727272,0.94951767
+A041,AUDIO,,audio_and_transcript,Does Rachel herself sound calm while asking her dad to stay calm?,"No, she sounds scared / nervous","No, Rachel does not sound calm.",True,True,0.2,0.9238402
+A041,AUDIO,,audio_only,Does Rachel herself sound calm while asking her dad to stay calm?,"No, she sounds scared / nervous","No, Rachel does not sound calm.",True,True,0.2,0.9238402
+A041,AUDIO,,transcript_only,Does Rachel herself sound calm while asking her dad to stay calm?,"No, she sounds scared / nervous","No, Rachel does not sound calm.",True,True,0.2,0.9238402
+A042,AUDIO,,audio_and_transcript,"Does Rachel sound worried, or cheerful?",Cheerful,Rachel sounds worried.,False,False,0.0,0.8824685
+A042,AUDIO,,audio_only,"Does Rachel sound worried, or cheerful?",Cheerful,Rachel sounds worried.,False,False,0.0,0.8824685
+A042,AUDIO,,transcript_only,"Does Rachel sound worried, or cheerful?",Cheerful,Rachel sounds worried.,False,False,0.0,0.8824685
+A043,AUDIO,,audio_and_transcript,Is the man's question hostile or startled?,Startled / surprised,Startled,True,True,1.0,0.8881606
+A043,AUDIO,,audio_only,Is the man's question hostile or startled?,Startled / surprised,startled,True,True,1.0,0.8774004
+A043,AUDIO,,transcript_only,Is the man's question hostile or startled?,Startled / surprised,Hostile,False,False,0.0,0.8733006
+A044,AUDIO,,audio_and_transcript,What emotion does Julio express?,Surprise,Julio expresses surprise.,True,True,0.5,0.9219482
+A044,AUDIO,,audio_only,What emotion does Julio express?,Surprise,Julio expresses shock.,True,True,0.0,0.91108483
+A044,AUDIO,,transcript_only,What emotion does Julio express?,Surprise,Surprise,True,True,1.0,1.0
+A045,AUDIO,,audio_and_transcript,What emotion is in Rachel's voice?,Fear,Sad.,False,False,0.0,0.9569561
+A045,AUDIO,,audio_only,What emotion is in Rachel's voice?,Fear,Rachel's voice sounds sad.,False,False,0.0,0.8897561
+A045,AUDIO,,transcript_only,What emotion is in Rachel's voice?,Fear,Sad,False,False,0.0,0.9536428
+A046,AUDIO,,audio_and_transcript,Is Joey teasing or angry?,Angry,Joey is teasing.,False,False,0.0,0.8965911
+A046,AUDIO,,audio_only,Is Joey teasing or angry?,Angry,Teasing,False,False,0.0,0.9096677
+A046,AUDIO,,transcript_only,Is Joey teasing or angry?,Angry,Teasing,False,False,0.0,0.9096677
+A047,AUDIO,,audio_and_transcript,Does Joanna sound enthusiastic or skeptical?,Enthusiastic / happy,Skeptical,False,False,0.0,0.8941684
+A047,AUDIO,,audio_only,Does Joanna sound enthusiastic or skeptical?,Enthusiastic / happy,Enthusiastic,True,True,1.0,0.95337456
+A047,AUDIO,,transcript_only,Does Joanna sound enthusiastic or skeptical?,Enthusiastic / happy,skeptical,False,False,0.0,0.87785465
+A048,AUDIO,,audio_and_transcript,Does the speaker sound irritated or amazed?,Amazed / surprised,Amazed,True,True,1.0,0.94272935
+A048,AUDIO,,audio_only,Does the speaker sound irritated or amazed?,Amazed / surprised,Amazed,True,True,1.0,0.94272935
+A048,AUDIO,,transcript_only,Does the speaker sound irritated or amazed?,Amazed / surprised,Amazed,True,True,1.0,0.94272935
+A049,AUDIO,,audio_and_transcript,Is Rachel surprised or angry?,Surprised,Rachel is surprised.,True,True,0.5,0.90847254
+A049,AUDIO,,audio_only,Is Rachel surprised or angry?,Surprised,Rachel is surprised.,True,True,0.5,0.90847254
+A049,AUDIO,,transcript_only,Is Rachel surprised or angry?,Surprised,Rachel is surprised.,True,True,0.5,0.90847254
+A050,AUDIO,,audio_and_transcript,Does Joey sound threatening or nervous?,Nervous / afraid,Nervous,True,True,1.0,0.94384074
+A050,AUDIO,,audio_only,Does Joey sound threatening or nervous?,Nervous / afraid,Joey sounds nervous.,True,True,0.5,0.9043067
+A050,AUDIO,,transcript_only,Does Joey sound threatening or nervous?,Nervous / afraid,Nervous,True,True,1.0,0.94384074
+A051,AUDIO,,audio_and_transcript,"How intense is Ross's emotion: calm, mildly irritated, or angry?",Angry,angry,True,True,1.0,0.9741073
+A051,AUDIO,,audio_only,"How intense is Ross's emotion: calm, mildly irritated, or angry?",Angry,angry,True,True,1.0,0.9741073
+A051,AUDIO,,transcript_only,"How intense is Ross's emotion: calm, mildly irritated, or angry?",Angry,angry,True,True,1.0,0.9741073
+A052,AUDIO,,audio_and_transcript,"Does Monica sound happy, anxious, or sad?",Happy,Monica sounds happy.,True,True,0.5,0.91273594
+A052,AUDIO,,audio_only,"Does Monica sound happy, anxious, or sad?",Happy,Monica sounds happy.,True,True,0.5,0.91273594
+A052,AUDIO,,transcript_only,"Does Monica sound happy, anxious, or sad?",Happy,Anxious,False,False,0.0,0.93521935
+A053,AUDIO,,audio_and_transcript,"Does Robert sound angrily exasperated, or resigned and sad?",Resigned and sad,Robert sounds resigned and sad.,True,True,0.7499999999999999,0.9399177
+A053,AUDIO,,audio_only,"Does Robert sound angrily exasperated, or resigned and sad?",Resigned and sad,Robert sounds resigned and sad.,True,True,0.7499999999999999,0.9399177
+A053,AUDIO,,transcript_only,"Does Robert sound angrily exasperated, or resigned and sad?",Resigned and sad,Robert sounds resigned and sad.,True,True,0.7499999999999999,0.9399177
+A054,AUDIO,,audio_and_transcript,Is the girl joking or angry?,Angry,Angry,True,True,1.0,1.0
+A054,AUDIO,,audio_only,Is the girl joking or angry?,Angry,The girl is angry.,True,True,0.5,0.9193705
+A054,AUDIO,,transcript_only,Is the girl joking or angry?,Angry,angry,True,True,1.0,0.9741073
+A055,AUDIO,,audio_and_transcript,What is Joey's tone?,Angry / indignant,Skeptical,False,False,0.0,0.88887775
+A055,AUDIO,,audio_only,What is Joey's tone?,Angry / indignant,Joey's tone is sarcastic.,False,False,0.0,0.8719886
+A055,AUDIO,,transcript_only,What is Joey's tone?,Angry / indignant,Joey's tone is questioning.,False,False,0.0,0.8601055
+A056,AUDIO,,audio_and_transcript,"Does Ross sound defensive and annoyed, or happy?",Happy,Defensive and annoyed,False,False,0.0,0.88414544
+A056,AUDIO,,audio_only,"Does Ross sound defensive and annoyed, or happy?",Happy,Defensive and annoyed,False,False,0.0,0.88414544
+A056,AUDIO,,transcript_only,"Does Ross sound defensive and annoyed, or happy?",Happy,Defensive and annoyed,False,False,0.0,0.88414544
+A057,AUDIO,,audio_and_transcript,"Is Monica scolding, or is she being lighthearted?",Lighthearted / happy,Monica is being lighthearted.,True,True,0.4,0.8978271
+A057,AUDIO,,audio_only,"Is Monica scolding, or is she being lighthearted?",Lighthearted / happy,Monica is being lighthearted.,True,True,0.4,0.8978271
+A057,AUDIO,,transcript_only,"Is Monica scolding, or is she being lighthearted?",Lighthearted / happy,Monica is being lighthearted.,True,True,0.4,0.8978271
+A058,AUDIO,,audio_and_transcript,Is Chandler amused or angry?,Angry,Chandler is amused.,False,False,0.0,0.88514435
+A058,AUDIO,,audio_only,Is Chandler amused or angry?,Angry,Angry,True,True,1.0,1.0
+A058,AUDIO,,transcript_only,Is Chandler amused or angry?,Angry,Amused,False,False,0.0,0.93994695
+A059,AUDIO,,audio_and_transcript,Is Rachel's comparison affectionate or frustrated?,Frustrated / angry,Frustrated,True,True,1.0,0.95863414
+A059,AUDIO,,audio_only,Is Rachel's comparison affectionate or frustrated?,Frustrated / angry,Rachel's comparison is frustrated.,True,True,0.4,0.8769931
+A059,AUDIO,,transcript_only,Is Rachel's comparison affectionate or frustrated?,Frustrated / angry,Frustrated,True,True,1.0,0.95863414
+A060,AUDIO,,audio_and_transcript,"Does Janice sound fine, or upset?",Upset / sad,Janice sounds upset.,True,True,0.5,0.8924921
+A060,AUDIO,,audio_only,"Does Janice sound fine, or upset?",Upset / sad,Janice sounds upset.,True,True,0.5,0.8924921
+A060,AUDIO,,transcript_only,"Does Janice sound fine, or upset?",Upset / sad,Upset,True,True,1.0,0.9372337
+A061,AUDIO,,audio_and_transcript,What emotion does Phoebe express?,Disgust,Phoebe expresses disgust.,True,True,0.5,0.88764405
+A061,AUDIO,,audio_only,What emotion does Phoebe express?,Disgust,Phoebe expresses anger.,False,False,0.0,0.8742091
+A061,AUDIO,,transcript_only,What emotion does Phoebe express?,Disgust,Phoebe expresses anger.,False,False,0.0,0.8742091
+A062,AUDIO,,audio_and_transcript,Is Monica amused or fed up?,Fed up / disgusted,Fed up,True,True,1.0,0.93518245
+A062,AUDIO,,audio_only,Is Monica amused or fed up?,Fed up / disgusted,Monica is fed up.,True,True,0.6666666666666666,0.9150145
+A062,AUDIO,,transcript_only,Is Monica amused or fed up?,Fed up / disgusted,Fed up,True,True,1.0,0.9351823
+A063,AUDIO,,audio_and_transcript,"Judging by how Phoebe sounds, is her news likely good or bad?",Good; she sounds excited,It's likely good news.,True,True,0.25,0.8915068
+A063,AUDIO,,audio_only,"Judging by how Phoebe sounds, is her news likely good or bad?",Good; she sounds excited,It's likely good news.,True,True,0.25,0.8915068
+A063,AUDIO,,transcript_only,"Judging by how Phoebe sounds, is her news likely good or bad?",Good; she sounds excited,good,True,True,0.4,0.8697368
+A064,AUDIO,,audio_and_transcript,"Does Rachel sound calm, or distressed?",Distressed / sad,distressed,True,True,1.0,0.8888196
+A064,AUDIO,,audio_only,"Does Rachel sound calm, or distressed?",Distressed / sad,Rachel sounds distressed.,True,True,0.5,0.91314405
+A064,AUDIO,,transcript_only,"Does Rachel sound calm, or distressed?",Distressed / sad,distressed,True,True,1.0,0.8888196
+A065,AUDIO,,audio_and_transcript,"Is Ross pleading emotionally, or giving a casual instruction?",Pleading emotionally; he sounds sad,Ross is pleading emotionally.,True,True,0.4444444444444445,0.91629124
+A065,AUDIO,,audio_only,"Is Ross pleading emotionally, or giving a casual instruction?",Pleading emotionally; he sounds sad,Ross is pleading emotionally.,True,True,0.4444444444444445,0.91629124
+A065,AUDIO,,transcript_only,"Is Ross pleading emotionally, or giving a casual instruction?",Pleading emotionally; he sounds sad,Ross is pleading emotionally.,True,True,0.4444444444444445,0.91629124
+A066,AUDIO,,audio_and_transcript,Is Ross panicked or casually wondering?,Panicked / afraid,Ross is casually wondering.,False,False,0.0,0.86345035
+A066,AUDIO,,audio_only,Is Ross panicked or casually wondering?,Panicked / afraid,Ross is casually wondering.,False,False,0.0,0.86345035
+A066,AUDIO,,transcript_only,Is Ross panicked or casually wondering?,Panicked / afraid,Ross is casually wondering.,False,False,0.0,0.86345035
+A067,AUDIO,,audio_and_transcript,Does Rachel sound pleased by the compliment?,"No, she sounds sad","Yes, Rachel sounds pleased.",False,False,0.25,0.9393226
+A067,AUDIO,,audio_only,Does Rachel sound pleased by the compliment?,"No, she sounds sad","Yes, Rachel sounds pleased.",False,False,0.25,0.9393226
+A067,AUDIO,,transcript_only,Does Rachel sound pleased by the compliment?,"No, she sounds sad",Yes,False,False,0.0,0.8657436
+A068,AUDIO,,audio_and_transcript,"Does Ross ask the question calmly, or with alarm?",With alarm / surprise,Ross asks the question with alarm.,True,True,0.5714285714285715,0.8864025
+A068,AUDIO,,audio_only,"Does Ross ask the question calmly, or with alarm?",With alarm / surprise,Ross asks the question with alarm.,True,True,0.5714285714285715,0.8864025
+A068,AUDIO,,transcript_only,"Does Ross ask the question calmly, or with alarm?",With alarm / surprise,calmly,False,False,0.0,0.8462348
+A069,AUDIO,,audio_and_transcript,Does Monica sound angry while saying this?,"No, she sounds neutral / matter-of-fact","No, Monica does not sound angry.",True,True,0.2,0.9013261
+A069,AUDIO,,audio_only,Does Monica sound angry while saying this?,"No, she sounds neutral / matter-of-fact",No,True,True,0.4,0.85796005
+A069,AUDIO,,transcript_only,Does Monica sound angry while saying this?,"No, she sounds neutral / matter-of-fact","No, Monica does not sound angry.",True,True,0.2,0.9013261
+A070,AUDIO,,audio_and_transcript,"Is Ross upset, or calm and reassuring?",Calm and reassuring,Ross is upset.,False,False,0.0,0.8942447
+A070,AUDIO,,audio_only,"Is Ross upset, or calm and reassuring?",Calm and reassuring,Ross is calm and reassuring.,True,True,0.7499999999999999,0.9454249
+A070,AUDIO,,transcript_only,"Is Ross upset, or calm and reassuring?",Calm and reassuring,Ross is upset.,False,False,0.0,0.8942447
+A071,AUDIO,,audio_and_transcript,Is this line said by a single person or by several people together?,Several people together,single person,False,False,0.0,0.90240484
+A071,AUDIO,,audio_only,Is this line said by a single person or by several people together?,Several people together,several people together,True,True,1.0,0.9471786
+A071,AUDIO,,transcript_only,Is this line said by a single person or by several people together?,Several people together,single person,False,False,0.0,0.90240484
+A072,AUDIO,,audio_and_transcript,"Does the speaker's tone change at the end of the line, and if so, to what?","Yes, it shifts from counting to surprise","Yes, the speaker's tone changes to a questioning tone.",True,True,0.2857142857142857,0.8956804
+A072,AUDIO,,audio_only,"Does the speaker's tone change at the end of the line, and if so, to what?","Yes, it shifts from counting to surprise","Yes, the speaker's tone changes to laughter.",False,False,0.30769230769230765,0.90237314
+A072,AUDIO,,transcript_only,"Does the speaker's tone change at the end of the line, and if so, to what?","Yes, it shifts from counting to surprise","Yes, the speaker's tone changes to a questioning tone.",True,True,0.2857142857142857,0.8956804
+AT001,BOTH,Approved,audio_and_transcript,"What reaction does Monica predict from her parents, and does her delivery sound pleased or displeased?",She says her parents will be happy; she sounds displeased.,"Monica predicts that her parents will be happy, and her delivery sounds pleased.",False,False,0.5217391304347826,0.93270993
+AT001,BOTH,Approved,audio_only,"What reaction does Monica predict from her parents, and does her delivery sound pleased or displeased?",She says her parents will be happy; she sounds displeased.,"Monica predicts her parents will be happy, and her delivery sounds pleased.",False,False,0.5454545454545454,0.9330838
+AT001,BOTH,Approved,transcript_only,"What reaction does Monica predict from her parents, and does her delivery sound pleased or displeased?",She says her parents will be happy; she sounds displeased.,Monica predicts that her parents will be happy. Her delivery sounds pleased.,False,False,0.5454545454545454,0.9363121
+AT002,BOTH,Approved,audio_and_transcript,"What does Phoebe tell the other person to enjoy, and does she sound sincere?",The concert; she sounds irritated rather than sincerely encouraging.,"Phoebe tells the other person to enjoy their concert, but she does not sound sincere.",True,True,0.18181818181818182,0.88473004
+AT002,BOTH,Approved,audio_only,"What does Phoebe tell the other person to enjoy, and does she sound sincere?",The concert; she sounds irritated rather than sincerely encouraging.,"Phoebe tells the other person to enjoy their funeral, and she does not sound sincere.",False,False,0.09090909090909091,0.8761081
+AT002,BOTH,Approved,transcript_only,"What does Phoebe tell the other person to enjoy, and does she sound sincere?",The concert; she sounds irritated rather than sincerely encouraging.,Phoebe tells the other person to enjoy their concert. She does not sound sincere.,True,True,0.1904761904761905,0.89481395
+AT003,BOTH,Approved,audio_and_transcript,"What does Joey congratulate the other person on, and how does he sound?",Their big break; he sounds sad.,"Joey congratulates the other person on their big break, and he sounds happy.",False,False,0.5555555555555556,0.91527766
+AT003,BOTH,Approved,audio_only,"What does Joey congratulate the other person on, and how does he sound?",Their big break; he sounds sad.,"Joey congratulates the other person on their big break, and he sounds happy.",False,False,0.5555555555555556,0.91527766
+AT003,BOTH,Approved,transcript_only,"What does Joey congratulate the other person on, and how does he sound?",Their big break; he sounds sad.,"Joey congratulates the other person on their ""big break."" He sounds grateful.",False,False,0.5882352941176471,0.9101397
+AT004,BOTH,Approved,audio_and_transcript,"Who has arrived, and does Joey's good-luck wish sound supportive or annoyed?",Rachel has arrived; Joey sounds annoyed.,"Rachel has arrived, and Joey's good-luck wish sounds supportive.",False,False,0.5333333333333333,0.9240509
+AT004,BOTH,Approved,audio_only,"Who has arrived, and does Joey's good-luck wish sound supportive or annoyed?",Rachel has arrived; Joey sounds annoyed.,"Rachel has arrived, and Joey's good-luck wish sounds supportive.",False,False,0.5333333333333333,0.9240509
+AT004,BOTH,Approved,transcript_only,"Who has arrived, and does Joey's good-luck wish sound supportive or annoyed?",Rachel has arrived; Joey sounds annoyed.,"Rachel has arrived, and Joey's good-luck wish sounds annoyed.",True,True,0.6666666666666667,0.94172585
+AT005,BOTH,Approved,audio_and_transcript,"What does the woman say they are there to celebrate, and does she sound affectionate or angry?",Their love together; she sounds angry.,The woman says they are there to celebrate their love for each other. She sounds affectionate.,False,False,0.3809523809523809,0.8917822
+AT005,BOTH,Approved,audio_only,"What does the woman say they are there to celebrate, and does she sound affectionate or angry?",Their love together; she sounds angry.,"The woman says they are there to celebrate their love for each other, and she sounds affectionate.",False,False,0.36363636363636365,0.8927617
+AT005,BOTH,Approved,transcript_only,"What does the woman say they are there to celebrate, and does she sound affectionate or angry?",Their love together; she sounds angry.,The woman says they are there to celebrate their love together. She sounds affectionate.,False,False,0.5263157894736842,0.9047623
+AT006,BOTH,Approved,audio_and_transcript,"What has not happened after a couple of hours, and how does Phoebe seem to feel despite saying she does not care?",She has not called; Phoebe sounds hurt or disappointed.,"She hasn't called, and despite saying she doesn't care, Phoebe seems to be concerned.",True,True,0.2608695652173913,0.9248838
+AT006,BOTH,Approved,audio_only,"What has not happened after a couple of hours, and how does Phoebe seem to feel despite saying she does not care?",She has not called; Phoebe sounds hurt or disappointed.,"She hasn't called, and despite saying she doesn't care, Phoebe seems to be worried.",True,True,0.2608695652173913,0.92666113
+AT006,BOTH,Approved,transcript_only,"What has not happened after a couple of hours, and how does Phoebe seem to feel despite saying she does not care?",She has not called; Phoebe sounds hurt or disappointed.,"She hasn't called. Phoebe seems to feel somewhat concerned or anxious, despite saying she doesn't care.",True,True,0.32,0.92863697
+AT007,BOTH,Approved,audio_and_transcript,"What does Ross ask the other person to stop doing, and does his delivery sound offended or teasing?",To stop thinking about him; he sounds teasing.,Ross asks the other person to stop thinking about him. His delivery sounds teasing.,True,True,0.6666666666666667,0.92224073
+AT007,BOTH,Approved,audio_only,"What does Ross ask the other person to stop doing, and does his delivery sound offended or teasing?",To stop thinking about him; he sounds teasing.,"Ross asks the other person to stop thinking about him, and his delivery sounds teasing.",True,True,0.6363636363636364,0.9171759
+AT007,BOTH,Approved,transcript_only,"What does Ross ask the other person to stop doing, and does his delivery sound offended or teasing?",To stop thinking about him; he sounds teasing.,Ross asks the other person to stop thinking about him. His delivery sounds teasing.,True,True,0.6666666666666667,0.92224073
+AT008,BOTH,Approved,audio_and_transcript,"What does Phoebe claim about herself, and does her voice support that claim?",She says she is fine; she sounds sad.,"Phoebe claims she is fine, but her voice does not support that claim.",True,True,0.2857142857142857,0.9087612
+AT008,BOTH,Approved,audio_only,"What does Phoebe claim about herself, and does her voice support that claim?",She says she is fine; she sounds sad.,"Phoebe claims she is fine, and her voice does not contradict this claim.",True,True,0.2857142857142857,0.9108198
+AT008,BOTH,Approved,transcript_only,"What does Phoebe claim about herself, and does her voice support that claim?",She says she is fine; she sounds sad.,"Phoebe claims she is fine, but her voice does not support that claim.",True,True,0.2857142857142857,0.9087612
+AT009,BOTH,Approved,audio_and_transcript,"What has the other person got, and does Ross sound pleased for them or disappointed despite saying he does not care?",The apartment; he sounds pleased for the other person.,The other person has got the apartment. Ross sounds pleased for them.,True,True,0.7058823529411764,0.9272844
+AT009,BOTH,Approved,audio_only,"What has the other person got, and does Ross sound pleased for them or disappointed despite saying he does not care?",The apartment; he sounds pleased for the other person.,The other person has got the apartment. Ross sounds pleased for them.,True,True,0.7058823529411764,0.9272844
+AT009,BOTH,Approved,transcript_only,"What has the other person got, and does Ross sound pleased for them or disappointed despite saying he does not care?",The apartment; he sounds pleased for the other person.,The other person has got the apartment. Ross sounds disappointed despite saying he does not care.,False,False,0.4761904761904762,0.9065115
+AT010,BOTH,Approved,audio_and_transcript,"What role does Ross offer Joey, and does the offer sound warm or angry?",Best man; the offer sounds angry.,Ross offers Joey the role of his best man. The offer sounds warm and affectionate.,False,False,0.4444444444444444,0.8986653
+AT010,BOTH,Approved,audio_only,"What role does Ross offer Joey, and does the offer sound warm or angry?",Best man; the offer sounds angry.,"Ross offers Joey the role of best man, and the offer sounds warm.",False,False,0.5000000000000001,0.8958535
+AT010,BOTH,Approved,transcript_only,"What role does Ross offer Joey, and does the offer sound warm or angry?",Best man; the offer sounds angry.,Ross offers Joey the role of his best man. The offer sounds angry.,True,True,0.625,0.91850305
+AT011,BOTH,Approved,audio_and_transcript,"What does Joey tell the other person to take good care of, and does his voice sound genuinely enthusiastic or sarcastic?",He tells them to take good care of those babies; his delivery is fairly neutral but leans enthusiastic.,"Joey tells the other person to take good care of the babies, and his voice sounds sarcastic.",False,False,0.4848484848484848,0.91140723
+AT011,BOTH,Approved,audio_only,"What does Joey tell the other person to take good care of, and does his voice sound genuinely enthusiastic or sarcastic?",He tells them to take good care of those babies; his delivery is fairly neutral but leans enthusiastic.,"Joey tells the other person to take good care of the babies, and his voice sounds sarcastic.",False,False,0.4848484848484848,0.91140723
+AT011,BOTH,Approved,transcript_only,"What does Joey tell the other person to take good care of, and does his voice sound genuinely enthusiastic or sarcastic?",He tells them to take good care of those babies; his delivery is fairly neutral but leans enthusiastic.,Joey tells the other person to take good care of the babies. His voice sounds sarcastic.,False,False,0.5,0.91557586
+AT012,BOTH,Approved,audio_and_transcript,"Where does the fireman say they found the fire alarm, and does his delivery sound angry or calm?",They found the fire alarm in the trash chute; his delivery is fairly neutral and leans calm.,"The fire alarm was found in the trash chute, and the delivery sounds calm.",True,True,0.6923076923076923,0.939297
+AT012,BOTH,Approved,audio_only,"Where does the fireman say they found the fire alarm, and does his delivery sound angry or calm?",They found the fire alarm in the trash chute; his delivery is fairly neutral and leans calm.,"The fireman found the fire alarm in the trash chute, and his delivery sounds calm.",True,True,0.7407407407407408,0.9422641
+AT012,BOTH,Approved,transcript_only,"Where does the fireman say they found the fire alarm, and does his delivery sound angry or calm?",They found the fire alarm in the trash chute; his delivery is fairly neutral and leans calm.,The fireman says they found the fire alarm in the trash chute. His delivery sounds calm.,True,True,0.7142857142857142,0.9379006
+AT013,BOTH,Approved,audio_and_transcript,"What milestone does Rachel call impressive, and does she sound genuinely impressed or merely polite?",She calls 35 years impressive; she sounds genuinely impressed.,"Rachel calls the 35-year milestone impressive, and she sounds genuinely impressed.",True,True,0.631578947368421,0.95337117
+AT013,BOTH,Approved,audio_only,"What milestone does Rachel call impressive, and does she sound genuinely impressed or merely polite?",She calls 35 years impressive; she sounds genuinely impressed.,Rachel calls 35 years impressive and sounds genuinely impressed.,True,True,0.7777777777777778,0.97387314
+AT013,BOTH,Approved,transcript_only,"What milestone does Rachel call impressive, and does she sound genuinely impressed or merely polite?",She calls 35 years impressive; she sounds genuinely impressed.,Rachel calls the 35-year milestone impressive. She sounds genuinely impressed.,True,True,0.6666666666666666,0.9504023
+AT014,BOTH,Revise,audio_and_transcript,"What does Rachel say the other person wants her to quit, and does she sound angry or matter-of-fact?",She says the other person wants her to quit her job; she sounds angry.,"Rachel says the other person wants her to quit her job, and she sounds matter-of-fact.",False,False,0.8148148148148148,0.95424294
+AT014,BOTH,Revise,audio_only,"What does Rachel say the other person wants her to quit, and does she sound angry or matter-of-fact?",She says the other person wants her to quit her job; she sounds angry.,"Rachel says the other person wants her to quit her job, and she sounds matter-of-fact.",False,False,0.8148148148148148,0.95424294
+AT014,BOTH,Revise,transcript_only,"What does Rachel say the other person wants her to quit, and does she sound angry or matter-of-fact?",She says the other person wants her to quit her job; she sounds angry.,Rachel says the other person wants her to quit her job. She sounds matter-of-fact.,False,False,0.8461538461538461,0.9545444
+AT015,BOTH,Revise,audio_and_transcript,"What two things does Joey say should both be ordered, and does his voice sound frustrated or cheerful?",He says to order both soup and salad; he sounds frustrated.,Joey says both soup and salad should be ordered. His voice sounds frustrated.,True,True,0.5833333333333334,0.9605173
+AT015,BOTH,Revise,audio_only,"What two things does Joey say should both be ordered, and does his voice sound frustrated or cheerful?",He says to order both soup and salad; he sounds frustrated.,Joey says both soup and salad should be ordered. His voice sounds frustrated.,True,True,0.5833333333333334,0.9605173
+AT015,BOTH,Revise,transcript_only,"What two things does Joey say should both be ordered, and does his voice sound frustrated or cheerful?",He says to order both soup and salad; he sounds frustrated.,Joey says both soup and salad should be ordered. His voice sounds frustrated.,True,True,0.5833333333333334,0.9605173
+AT016,BOTH,Revise,audio_and_transcript,"What event does Phoebe say Roger is having, and does she sound excited or reluctant about inviting the others?","She says Roger is having a dinner thing and wants her to invite them; she sounds excited, though her delivery is fairly conversational.","Roger is having a dinner event, and Phoebe sounds reluctant about inviting the others.",False,False,0.3529411764705882,0.9065
+AT016,BOTH,Revise,audio_only,"What event does Phoebe say Roger is having, and does she sound excited or reluctant about inviting the others?","She says Roger is having a dinner thing and wants her to invite them; she sounds excited, though her delivery is fairly conversational.","Roger is having a dinner event, and Phoebe sounds reluctant about inviting the others.",False,False,0.3529411764705882,0.9065
+AT016,BOTH,Revise,transcript_only,"What event does Phoebe say Roger is having, and does she sound excited or reluctant about inviting the others?","She says Roger is having a dinner thing and wants her to invite them; she sounds excited, though her delivery is fairly conversational.",Roger is having a dinner event. Phoebe sounds reluctant about inviting the others.,False,False,0.30303030303030304,0.90564257
+AT017,BOTH,Revise,audio_and_transcript,"Whose place does Cassie say she stayed at before, and does she sound amused or uncomfortable when mentioning the staring?",She says she stayed at Monica's place; she sounds uncomfortable when mentioning that Monica's fiancé stares a lot.,"Cassie stayed at Monica's place, and she sounds uncomfortable when mentioning the staring.",True,True,0.6206896551724139,0.94219184
+AT017,BOTH,Revise,audio_only,"Whose place does Cassie say she stayed at before, and does she sound amused or uncomfortable when mentioning the staring?",She says she stayed at Monica's place; she sounds uncomfortable when mentioning that Monica's fiancé stares a lot.,"Cassie stayed at Monica's place, and she sounds uncomfortable when mentioning the staring.",True,True,0.6206896551724139,0.94219184
+AT017,BOTH,Revise,transcript_only,"Whose place does Cassie say she stayed at before, and does she sound amused or uncomfortable when mentioning the staring?",She says she stayed at Monica's place; she sounds uncomfortable when mentioning that Monica's fiancé stares a lot.,Cassie stayed at Monica's place. She sounds uncomfortable when mentioning the staring.,True,True,0.6428571428571428,0.94367445
+AT018,BOTH,Revise,audio_and_transcript,"What does Chandler ultimately say after thinking, and does his tone sound genuinely indifferent or irritated?","He ultimately says, 'I don't care'; his tone sounds indifferent.","Chandler says, ""I don't care."" His tone sounds irritated rather than genuinely indifferent.",False,False,0.6956521739130435,0.9330985
+AT018,BOTH,Revise,audio_only,"What does Chandler ultimately say after thinking, and does his tone sound genuinely indifferent or irritated?","He ultimately says, 'I don't care'; his tone sounds indifferent.","Chandler says, ""I don't care."" His tone sounds irritated.",False,False,0.7368421052631577,0.94217384
+AT018,BOTH,Revise,transcript_only,"What does Chandler ultimately say after thinking, and does his tone sound genuinely indifferent or irritated?","He ultimately says, 'I don't care'; his tone sounds indifferent.","Chandler ultimately says, ""I don't care."" His tone sounds irritated rather than genuinely indifferent.",False,False,0.75,0.9477443
+AT019,BOTH,Revise,audio_and_transcript,"How does Rachel describe what she is feeling, and does her voice sound frightened or suddenly startled?",She says something feels weird and 'not good weird'; she sounds suddenly startled rather than deeply frightened.,Rachel describes feeling something weird and not good weird. Her voice sounds frightened and suddenly startled.,False,False,0.6060606060606061,0.93854934
+AT019,BOTH,Revise,audio_only,"How does Rachel describe what she is feeling, and does her voice sound frightened or suddenly startled?",She says something feels weird and 'not good weird'; she sounds suddenly startled rather than deeply frightened.,Rachel describes her feelings as weird and not good weird. Her voice sounds frightened and suddenly startled.,False,False,0.5294117647058824,0.9298355
+AT019,BOTH,Revise,transcript_only,"How does Rachel describe what she is feeling, and does her voice sound frightened or suddenly startled?",She says something feels weird and 'not good weird'; she sounds suddenly startled rather than deeply frightened.,"Rachel describes what she is feeling as ""not good weird."" Her voice sounds frightened and suddenly startled.",False,False,0.5294117647058824,0.91965026
+AT020,BOTH,Revise,audio_and_transcript,"What activity does Rachel remember doing in Central Park, and does she sound happy when she adds that it was fun?","She remembers going to Central Park and renting boats; when she adds 'That was fun,' she sounds happy.","Rachel remembers renting boats in Central Park, and yes, she sounds happy when she says it was fun.",True,True,0.7222222222222222,0.9461268
+AT020,BOTH,Revise,audio_only,"What activity does Rachel remember doing in Central Park, and does she sound happy when she adds that it was fun?","She remembers going to Central Park and renting boats; when she adds 'That was fun,' she sounds happy.","Rachel remembers renting boats in Central Park, and she sounds happy when she says it was fun.",True,True,0.7428571428571428,0.95366913
+AT020,BOTH,Revise,transcript_only,"What activity does Rachel remember doing in Central Park, and does she sound happy when she adds that it was fun?","She remembers going to Central Park and renting boats; when she adds 'That was fun,' she sounds happy.","Rachel remembers renting boats in Central Park. Yes, she sounds happy when she adds that it was fun.",True,True,0.7777777777777778,0.9538292
+AT021,BOTH,Needs Review,audio_and_transcript,"What phrase does Ross use to describe the other person, and what emotion does he express while saying it?","He calls the other person ""pure evil,"" and he sounds disgusted.","Ross describes the other person as ""pure evil"" and expresses shock.",False,False,0.5,0.9407259
+AT021,BOTH,Needs Review,audio_only,"What phrase does Ross use to describe the other person, and what emotion does he express while saying it?","He calls the other person ""pure evil,"" and he sounds disgusted.","Ross describes the other person as ""pure evil"" and expresses anger.",True,True,0.5,0.94464254
+AT021,BOTH,Needs Review,transcript_only,"What phrase does Ross use to describe the other person, and what emotion does he express while saying it?","He calls the other person ""pure evil,"" and he sounds disgusted.","Ross uses the phrase ""pure evil"" to describe the other person, and he expresses shock while saying it.",False,False,0.4615384615384615,0.9362828
+AT022,BOTH,Needs Review,audio_and_transcript,"What reason does Charlie give for the breakup, and what emotion does she express while explaining it?","She says she and Joey are very different, and she sounds sad.","Charlie says they are ""so different"" and expresses frustration.",False,False,0.380952380952381,0.92806226
+AT022,BOTH,Needs Review,audio_only,"What reason does Charlie give for the breakup, and what emotion does she express while explaining it?","She says she and Joey are very different, and she sounds sad.","Charlie says they are too different, and she expresses sadness.",True,True,0.45454545454545453,0.9407891
+AT022,BOTH,Needs Review,transcript_only,"What reason does Charlie give for the breakup, and what emotion does she express while explaining it?","She says she and Joey are very different, and she sounds sad.","Charlie says they are ""so different"" and expresses frustration.",False,False,0.380952380952381,0.92806226
+AT023,BOTH,Needs Review,audio_and_transcript,"What does Rachel say she cannot do, and does her voice sound genuinely frightened or playful?","She says she cannot watch, and she sounds frightened.",Rachel says she cannot watch something because it's too scary. Her voice sounds genuinely frightened.,True,True,0.5,0.9259045
+AT023,BOTH,Needs Review,audio_only,"What does Rachel say she cannot do, and does her voice sound genuinely frightened or playful?","She says she cannot watch, and she sounds frightened.",Rachel says she cannot watch something because it's too scary. Her voice sounds genuinely frightened.,True,True,0.5,0.9259045
+AT023,BOTH,Needs Review,transcript_only,"What does Rachel say she cannot do, and does her voice sound genuinely frightened or playful?","She says she cannot watch, and she sounds frightened.",Rachel says she cannot watch something because it's too scary. Her voice sounds genuinely frightened.,True,True,0.5,0.9259045
+AT024,TEXT,Needs Review,audio_and_transcript,"What is Ross worried about choosing, and does he sound nervous when he says it?","He is worried about what to wear, and he sounds nervous.","Ross is worried about choosing what to wear, and yes, he sounds nervous when he says it.",True,True,0.7857142857142858,0.9557737
+AT024,TEXT,Needs Review,audio_only,"What is Ross worried about choosing, and does he sound nervous when he says it?","He is worried about what to wear, and he sounds nervous.","Ross is worried about choosing what to wear, and yes, he sounds nervous.",True,True,0.8333333333333333,0.9708069
+AT024,TEXT,Needs Review,transcript_only,"What is Ross worried about choosing, and does he sound nervous when he says it?","He is worried about what to wear, and he sounds nervous.","Ross is worried about choosing what to wear, and yes, he sounds nervous when he says it.",True,True,0.7857142857142858,0.9557737
+AT025,BOTH,,audio_and_transcript,"According to Monica, whose court is the ball in, and is she pleased about it?","His court; no, she sounds angry","The ball is in his court, and yes, Monica is pleased about it.",False,False,0.2222222222222222,0.8616284
+AT025,BOTH,,audio_only,"According to Monica, whose court is the ball in, and is she pleased about it?","His court; no, she sounds angry","The ball is in his court, and Monica is pleased about it.",False,False,0.23529411764705885,0.8618429
+AT025,BOTH,,transcript_only,"According to Monica, whose court is the ball in, and is she pleased about it?","His court; no, she sounds angry","The ball is in his court, and yes, Monica is pleased about it.",False,False,0.2222222222222222,0.8616284
+AT026,BOTH,,audio_and_transcript,"What past experience does Monica compare the situation to, and how does she feel about it?","Gym class; she sounds disgusted, not happy",Monica compares the situation to gym class and feels negatively about it.,True,True,0.2222222222222222,0.89316297
+AT026,BOTH,,audio_only,"What past experience does Monica compare the situation to, and how does she feel about it?","Gym class; she sounds disgusted, not happy",Monica compares the situation to gym class and feels frustrated.,False,False,0.25,0.9033221
+AT026,BOTH,,transcript_only,"What past experience does Monica compare the situation to, and how does she feel about it?","Gym class; she sounds disgusted, not happy","Monica compares the situation to gym class, and she feels negatively about it.",True,True,0.3157894736842105,0.8963763
+AT027,BOTH,,audio_and_transcript,"What is the man doing now, and does Monica actually think it is great?","He is waving back; no, she sounds disgusted","The man is waving back, and yes, Monica thinks it is great.",False,False,0.3157894736842105,0.9063662
+AT027,BOTH,,audio_only,"What is the man doing now, and does Monica actually think it is great?","He is waving back; no, she sounds disgusted","The man is waving back, and Monica thinks it is great.",False,False,0.33333333333333326,0.91265565
+AT027,BOTH,,transcript_only,"What is the man doing now, and does Monica actually think it is great?","He is waving back; no, she sounds disgusted","The man is waving back, and yes, Monica thinks it is great.",False,False,0.3157894736842105,0.9063662
+AT028,BOTH,,audio_and_transcript,"How does Joey describe the person being chosen, and does he actually approve of the choice?","As 'the sissy'; no, he sounds disgusted","Joey describes the person as a ""sissy"" and does not approve of the choice.",True,True,0.23529411764705885,0.8847748
+AT028,BOTH,,audio_only,"How does Joey describe the person being chosen, and does he actually approve of the choice?","As 'the sissy'; no, he sounds disgusted","Joey describes the person as a ""sissy"" and does not approve of the choice.",True,True,0.23529411764705885,0.8847748
+AT028,BOTH,,transcript_only,"How does Joey describe the person being chosen, and does he actually approve of the choice?","As 'the sissy'; no, he sounds disgusted","Joey describes the person being chosen as a ""sissy."" He does approve of the choice.",False,False,0.3333333333333333,0.8911946
+AT029,BOTH,,audio_and_transcript,"What message does Rachel want passed on to the friend, and is she being friendly?","'Nice try'; no, she sounds disgusted / dismissive","Rachel wants to pass on the message ""Nice try"" to her friend, and she is not being friendly.",True,True,0.2608695652173913,0.8757376
+AT029,BOTH,,audio_only,"What message does Rachel want passed on to the friend, and is she being friendly?","'Nice try'; no, she sounds disgusted / dismissive","Rachel wants to tell her friend ""nice try"" and she is being friendly.",False,False,0.3157894736842105,0.8711559
+AT029,BOTH,,transcript_only,"What message does Rachel want passed on to the friend, and is she being friendly?","'Nice try'; no, she sounds disgusted / dismissive","Rachel wants to pass on the message ""Nice try"" to her friend. She is not being friendly; she is being sarcastic.",True,True,0.23076923076923075,0.87838286
+AT030,BOTH,,audio_and_transcript,"What does Chandler claim must be very unfulfilling for the other person, and is his sympathy genuine?","Having sex with an endless line of beautiful women; no, he is sarcastic / disgusted","Chandler claims that having sex with an endless line of beautiful women must be very unfulfilling for the other person. His sympathy seems genuine, as he expresses concern for the other person's well-being.",False,False,0.4285714285714285,0.88406336
+AT030,BOTH,,audio_only,"What does Chandler claim must be very unfulfilling for the other person, and is his sympathy genuine?","Having sex with an endless line of beautiful women; no, he is sarcastic / disgusted",Chandler claims that having sex with an endless line of beautiful women must be very unfulfilling for the other person. His sympathy seems genuine.,True,True,0.4705882352941177,0.8941955
+AT030,BOTH,,transcript_only,"What does Chandler claim must be very unfulfilling for the other person, and is his sympathy genuine?","Having sex with an endless line of beautiful women; no, he is sarcastic / disgusted",Chandler claims that having sex with an endless line of beautiful women must be very unfulfilling for the other person. His sympathy does not seem genuine.,True,True,0.4444444444444444,0.8912656
+AT031,BOTH,,audio_and_transcript,"Which two places does Chandler mention, and is he in a playful mood?","Poughkeepsie and Albany; no, he sounds irritated / angry","Chandler mentions Poughkeepsie and Albany, and he is in a playful mood.",False,False,0.4444444444444444,0.9056758
+AT031,BOTH,,audio_only,"Which two places does Chandler mention, and is he in a playful mood?","Poughkeepsie and Albany; no, he sounds irritated / angry","Chandler mentions Poughkeepsie and Albany, and he is in a playful mood.",False,False,0.4444444444444444,0.9056758
+AT031,BOTH,,transcript_only,"Which two places does Chandler mention, and is he in a playful mood?","Poughkeepsie and Albany; no, he sounds irritated / angry","Chandler mentions Poughkeepsie and Albany. Yes, he is in a playful mood.",False,False,0.4444444444444444,0.9189979
+AT032,BOTH,,audio_and_transcript,"What effect does Monica say it has had on her, and does Monica share that happiness?","It made her so happy; no, Monica sounds angry / resentful","Monica says it has made her happy, and she shares that happiness.",False,False,0.4761904761904762,0.87957865
+AT032,BOTH,,audio_only,"What effect does Monica say it has had on her, and does Monica share that happiness?","It made her so happy; no, Monica sounds angry / resentful","Monica says it has made her happy, and she shares that happiness.",False,False,0.4761904761904762,0.87957865
+AT032,BOTH,,transcript_only,"What effect does Monica say it has had on her, and does Monica share that happiness?","It made her so happy; no, Monica sounds angry / resentful","Monica says it has made her happy, and she shares that happiness.",False,False,0.4761904761904762,0.87957865
+AT033,BOTH,,audio_and_transcript,"What does Joey say the three of them were trying on, and does he really think it is nice?","Slutty lingerie; no, he sounds disgusted","Joey says they were trying on lingerie, and he doesn't think it is nice.",True,True,0.2,0.8854241
+AT033,BOTH,,audio_only,"What does Joey say the three of them were trying on, and does he really think it is nice?","Slutty lingerie; no, he sounds disgusted","Joey says they were trying on lingerie, and he doesn't think it's nice.",True,True,0.21052631578947367,0.8861594
+AT033,BOTH,,transcript_only,"What does Joey say the three of them were trying on, and does he really think it is nice?","Slutty lingerie; no, he sounds disgusted",Joey says the three of them were trying on slutty lingerie together. He does not really think it is nice.,True,True,0.23999999999999996,0.89066213
+AT034,BOTH,,audio_and_transcript,"What does Chandler say the apartment does, and is he joking lightly or genuinely annoyed?",It sullies the good name of crap; he sounds genuinely angry,"Chandler says the apartment sullies the good name of crap, and he seems genuinely annoyed.",True,True,0.608695652173913,0.9348951
+AT034,BOTH,,audio_only,"What does Chandler say the apartment does, and is he joking lightly or genuinely annoyed?",It sullies the good name of crap; he sounds genuinely angry,Chandler says the apartment sullies the good name of crap. He is genuinely annoyed.,True,True,0.6363636363636365,0.9416797
+AT034,BOTH,,transcript_only,"What does Chandler say the apartment does, and is he joking lightly or genuinely annoyed?",It sullies the good name of crap; he sounds genuinely angry,Chandler says the apartment sullies the good name of crap. He is genuinely annoyed.,True,True,0.6363636363636365,0.9416797
+AT035,BOTH,,audio_and_transcript,"Who is the gift for, and does Chandler actually like the idea he calls good?","Janice; no, he is being sarcastic / disgusted",Janice; Yes,False,False,0.25,0.8854226
+AT035,BOTH,,audio_only,"Who is the gift for, and does Chandler actually like the idea he calls good?","Janice; no, he is being sarcastic / disgusted","Janice is the recipient of the gift, and Chandler does indeed like the idea he calls good.",False,False,0.3,0.8558998
+AT035,BOTH,,transcript_only,"Who is the gift for, and does Chandler actually like the idea he calls good?","Janice; no, he is being sarcastic / disgusted",Janice; Yes,False,False,0.25,0.8854226
+AT036,BOTH,,audio_and_transcript,"Where does Chandler think the other person should be, and is he impressed?","On the toilet; no, he sounds disgusted","Chandler thinks the other person should be on the toilet, and he is not impressed.",True,True,0.3157894736842105,0.88934237
+AT036,BOTH,,audio_only,"Where does Chandler think the other person should be, and is he impressed?","On the toilet; no, he sounds disgusted","Chandler thinks the other person should be on the toilet, and he is not impressed.",True,True,0.3157894736842105,0.88934237
+AT036,BOTH,,transcript_only,"Where does Chandler think the other person should be, and is he impressed?","On the toilet; no, he sounds disgusted","Chandler thinks the other person should be on the toilet, and he is not impressed.",True,True,0.3157894736842105,0.88934237
+AT037,BOTH,,audio_and_transcript,"Where did Barry go, and does he sound happy that it was nice?","To the place that would have been their honeymoon; no, he sounds sad","Barry went to a place that would have been their honeymoon, and he sounds happy that it was nice.",False,False,0.6666666666666667,0.9240145
+AT037,BOTH,,audio_only,"Where did Barry go, and does he sound happy that it was nice?","To the place that would have been their honeymoon; no, he sounds sad","Barry went to a place that would have been their honeymoon, and he sounds happy that it was nice.",False,False,0.6666666666666667,0.9240145
+AT037,BOTH,,transcript_only,"Where did Barry go, and does he sound happy that it was nice?","To the place that would have been their honeymoon; no, he sounds sad","Barry went to a place that would have been their honeymoon, and he sounds happy that it was nice.",False,False,0.6666666666666667,0.9240145
+AT038,BOTH,,audio_and_transcript,"What does Janice ask the other person to tell her about, and is she in a happy mood?","Their lovely wedding; no, she sounds sad","Janice asks the other person to tell her about their wedding, and she is not in a happy mood.",True,True,0.25,0.88264877
+AT038,BOTH,,audio_only,"What does Janice ask the other person to tell her about, and is she in a happy mood?","Their lovely wedding; no, she sounds sad","Janice asks the other person to tell her about their wedding, and she is in a happy mood.",False,False,0.26086956521739124,0.88381135
+AT038,BOTH,,transcript_only,"What does Janice ask the other person to tell her about, and is she in a happy mood?","Their lovely wedding; no, she sounds sad",Janice asks the other person to tell her about their wedding. She is not in a happy mood.,True,True,0.26086956521739124,0.8862497
+AT039,BOTH,,audio_and_transcript,"What does Joey say he has never known, and does he sound joyful about it?","Love like this; no, he sounds sad","Joey says he has never known love like this, and he sounds joyful about it.",False,False,0.4545454545454545,0.88729376
+AT039,BOTH,,audio_only,"What does Joey say he has never known, and does he sound joyful about it?","Love like this; no, he sounds sad","Joey says he has never known love like this, and he sounds joyful about it.",False,False,0.4545454545454545,0.88729376
+AT039,BOTH,,transcript_only,"What does Joey say he has never known, and does he sound joyful about it?","Love like this; no, he sounds sad",Joey says he has never known love like this. He does not sound joyful about it; he sounds sad.,True,True,0.46153846153846156,0.88846594
+AT040,BOTH,,audio_and_transcript,"What does Phoebe tell the other person, and what emotion lies underneath?",That they are so good; she sounds sad,"Phoebe tells the other person that they are really good, and the emotion underneath is admiration.",True,True,0.36363636363636365,0.87559116
+AT040,BOTH,,audio_only,"What does Phoebe tell the other person, and what emotion lies underneath?",That they are so good; she sounds sad,"Phoebe tells the other person they are good, and the emotion underneath is love.",False,False,0.3,0.8740896
+AT040,BOTH,,transcript_only,"What does Phoebe tell the other person, and what emotion lies underneath?",That they are so good; she sounds sad,Phoebe tells the other person that they are really good. The emotion underneath is admiration.,True,True,0.380952380952381,0.88060963
+AT041,BOTH,,audio_and_transcript,"What reason does Mr. Tribbiani give for having to go, and how does he feel while saying goodbye?",It's getting real late; he sounds sad,Mr. Tribbiani says he has to go because it's getting real late now. He feels that he misses the person he is saying goodbye to.,True,True,0.3225806451612903,0.8909933
+AT041,BOTH,,audio_only,"What reason does Mr. Tribbiani give for having to go, and how does he feel while saying goodbye?",It's getting real late; he sounds sad,Mr. Tribbiani says he has to go because he made an appointment with Dr. Bizzetta. He feels sad while saying goodbye.,False,False,0.14814814814814817,0.8560779
+AT041,BOTH,,transcript_only,"What reason does Mr. Tribbiani give for having to go, and how does he feel while saying goodbye?",It's getting real late; he sounds sad,Mr. Tribbiani says he has to go because it's getting real late. He feels that he misses the person he's saying goodbye to and loves them.,True,True,0.3125,0.88883007
+AT042,BOTH,,audio_and_transcript,"According to Chandler, what are married people not supposed to have, and is he sincere?","Secrets; no, he sounds angry / sarcastic",Married people aren't supposed to have secrets. Chandler seems sincere.,False,False,0.13333333333333333,0.8662108
+AT042,BOTH,,audio_only,"According to Chandler, what are married people not supposed to have, and is he sincere?","Secrets; no, he sounds angry / sarcastic",Married people aren't supposed to have secrets. Chandler seems sincere.,False,False,0.13333333333333333,0.8662108
+AT042,BOTH,,transcript_only,"According to Chandler, what are married people not supposed to have, and is he sincere?","Secrets; no, he sounds angry / sarcastic",Married people aren't supposed to have secrets. Chandler seems sincere.,False,False,0.13333333333333333,0.8662108
+AT043,BOTH,,audio_and_transcript,"Which name does Phoebe praise, and is she calm about it?","Chandler; no, she sounds angry / defensive","Chandler is the name Phoebe praises, and she is not calm about it.",True,True,0.23529411764705882,0.8639979
+AT043,BOTH,,audio_only,"Which name does Phoebe praise, and is she calm about it?","Chandler; no, she sounds angry / defensive","Phoebe praises Chandler, and she is not calm about it.",True,True,0.26666666666666666,0.8713509
+AT043,BOTH,,transcript_only,"Which name does Phoebe praise, and is she calm about it?","Chandler; no, she sounds angry / defensive",Chandler; yes,False,False,0.28571428571428575,0.9149749
+AT044,BOTH,,audio_and_transcript,"What does Joey offer the other person, and is it a warm offer?","Something to drink; no, he sounds angry","Joey offers a drink, and it's not specified if it's warm or not.",True,True,0.10526315789473685,0.8716594
+AT044,BOTH,,audio_only,"What does Joey offer the other person, and is it a warm offer?","Something to drink; no, he sounds angry","Joey offers a drink, which is a warm offer.",False,False,0.14285714285714285,0.8851163
+AT044,BOTH,,transcript_only,"What does Joey offer the other person, and is it a warm offer?","Something to drink; no, he sounds angry","Joey offers a drink, but it's not specified if it's warm or not.",True,True,0.10526315789473685,0.87134326
+AT045,BOTH,,audio_and_transcript,"Who does Phoebe say was looking forward to this, and how does she feel?",Roger; she sounds angry,"Roger was looking forward to this, and Phoebe feels annoyed.",True,True,0.14285714285714288,0.87037975
+AT045,BOTH,,audio_only,"Who does Phoebe say was looking forward to this, and how does she feel?",Roger; she sounds angry,"Roger was looking forward to this, and Phoebe feels annoyed.",True,True,0.14285714285714288,0.87037975
+AT045,BOTH,,transcript_only,"Who does Phoebe say was looking forward to this, and how does she feel?",Roger; she sounds angry,"Roger was looking forward to this, and Phoebe feels frustrated.",True,True,0.14285714285714288,0.865453
+AT046,BOTH,,audio_and_transcript,"What nickname did the boy give Rachel, and how does she feel while bringing it up?",Fun Aunt Rachel; she sounds angry / indignant,"The boy called Rachel ""Fun Aunt Rachel."" She feels proud and happy while bringing it up.",False,False,0.3809523809523809,0.86881596
+AT046,BOTH,,audio_only,"What nickname did the boy give Rachel, and how does she feel while bringing it up?",Fun Aunt Rachel; she sounds angry / indignant,"The boy called Rachel ""fun aunt Rachel."" She feels proud and happy while bringing it up.",False,False,0.3809523809523809,0.8693503
+AT046,BOTH,,transcript_only,"What nickname did the boy give Rachel, and how does she feel while bringing it up?",Fun Aunt Rachel; she sounds angry / indignant,"The boy called Rachel ""Fun Aunt Rachel."" She feels amused or proud while bringing it up.",False,False,0.3809523809523809,0.8713326
+AT047,BOTH,,audio_and_transcript,"What does Monica warn there will be a ton of, and is she agreeing happily?","Leftovers; no, she sounds sad / disappointed","Monica warns that there will be a ton of leftovers, and she is not agreeing happily.",True,True,0.2,0.8645447
+AT047,BOTH,,audio_only,"What does Monica warn there will be a ton of, and is she agreeing happily?","Leftovers; no, she sounds sad / disappointed","Monica warns that there will be a ton left over, and she is not agreeing happily.",True,True,0.1,0.86377233
+AT047,BOTH,,transcript_only,"What does Monica warn there will be a ton of, and is she agreeing happily?","Leftovers; no, she sounds sad / disappointed","Monica warns that there will be a ton of leftovers, and she is not agreeing happily.",True,True,0.2,0.8645447
+AT048,BOTH,,audio_and_transcript,"How does Monica respond to the information, and is she actually glad to hear it?","She says it's good to know; no, she sounds sad / hurt","Monica responds with a positive acknowledgment, indicating she is glad to hear the information.",False,False,0.1818181818181818,0.897181
+AT048,BOTH,,audio_only,"How does Monica respond to the information, and is she actually glad to hear it?","She says it's good to know; no, she sounds sad / hurt","Monica responds with a positive acknowledgment, indicating she is indeed glad to hear the information.",False,False,0.17391304347826086,0.894204
+AT048,BOTH,,transcript_only,"How does Monica respond to the information, and is she actually glad to hear it?","She says it's good to know; no, she sounds sad / hurt","Monica responds with ""Okay well that's good to know."" She is actually glad to hear it.",False,False,0.3076923076923077,0.8942603
+AT049,BOTH,,audio_and_transcript,"What does Rachel say she doesn't want to do, and does she sound happy about the sweet guy?","Do this alone; no, she sounds sad","Rachel says she doesn't want to do something alone, and she sounds happy about the sweet guy.",False,False,0.34782608695652173,0.88547814
+AT049,BOTH,,audio_only,"What does Rachel say she doesn't want to do, and does she sound happy about the sweet guy?","Do this alone; no, she sounds sad","Rachel says she doesn't want to do something alone, and she sounds happy about the sweet guy.",False,False,0.34782608695652173,0.88547814
+AT049,BOTH,,transcript_only,"What does Rachel say she doesn't want to do, and does she sound happy about the sweet guy?","Do this alone; no, she sounds sad",Rachel says she doesn't want to do something alone. She sounds happy about the sweet guy.,False,False,0.36363636363636365,0.8844645
+AT050,BOTH,,audio_and_transcript,"Who is Rachel addressing, and is she pleased?","Monica; no, she sounds upset / sad","Rachel is addressing Monica, and she is not pleased.",True,True,0.2857142857142857,0.8811706
+AT050,BOTH,,audio_only,"Who is Rachel addressing, and is she pleased?","Monica; no, she sounds upset / sad","Rachel is addressing someone, but she is not pleased.",False,False,0.14285714285714285,0.8819265
+AT050,BOTH,,transcript_only,"Who is Rachel addressing, and is she pleased?","Monica; no, she sounds upset / sad",Rachel is addressing Monica. She is not pleased.,True,True,0.3076923076923077,0.88188016
+AT051,BOTH,,audio_and_transcript,"What did Kate give up, and is she proud of her choice?","A part on a soap; no, she sounds sad / self-mocking","Kate gave up a part on a soap opera, and she seems proud of her choice.",False,False,0.38095238095238093,0.87489206
+AT051,BOTH,,audio_only,"What did Kate give up, and is she proud of her choice?","A part on a soap; no, she sounds sad / self-mocking","Kate gave up a fart on the soap for her choice, and she is proud of it.",False,False,0.27272727272727276,0.85795546
+AT051,BOTH,,transcript_only,"What did Kate give up, and is she proud of her choice?","A part on a soap; no, she sounds sad / self-mocking","Kate gave up a part on a soap opera, and she is proud of her choice.",True,True,0.38095238095238093,0.8733672
+AT052,BOTH,,audio_and_transcript,"When does Emily say people will come back, and does she sound optimistic?","When they can do it right; no, she sounds sad",Emily says people will come back when they can do it right. She sounds optimistic.,False,False,0.64,0.9011808
+AT052,BOTH,,audio_only,"When does Emily say people will come back, and does she sound optimistic?","When they can do it right; no, she sounds sad","Emily says people will come back when they can do it right, and she sounds optimistic.",False,False,0.6153846153846154,0.90024495
+AT052,BOTH,,transcript_only,"When does Emily say people will come back, and does she sound optimistic?","When they can do it right; no, she sounds sad",Emily says people will come back when they can do it right. She sounds optimistic.,False,False,0.64,0.9011808
+AT053,BOTH,,audio_and_transcript,"What does Ross say about the timing, and how is he feeling?",That it's not a great time for him; he sounds sad,"Ross says it's not a great time for him, and he seems to be feeling stressed or overwhelmed.",True,True,0.5185185185185185,0.92934054
+AT053,BOTH,,audio_only,"What does Ross say about the timing, and how is he feeling?",That it's not a great time for him; he sounds sad,"Ross says it's not a great time for him, and he sounds unhappy.",True,True,0.7272727272727272,0.9574852
+AT053,BOTH,,transcript_only,"What does Ross say about the timing, and how is he feeling?",That it's not a great time for him; he sounds sad,"Ross says it's not a great time for him, and he is feeling frustrated.",True,True,0.608695652173913,0.93659115
+AT054,BOTH,,audio_and_transcript,"What does Chandler say there's never a good time to stop doing, and is he joking cheerfully?","Catching on fire; no, he sounds sad / sympathetic","Chandler says there's never a good time to stop catching on fire, and yes, he is joking cheerfully.",False,False,0.3333333333333333,0.86955655
+AT054,BOTH,,audio_only,"What does Chandler say there's never a good time to stop doing, and is he joking cheerfully?","Catching on fire; no, he sounds sad / sympathetic","Chandler says there's never a good time to stop catching on fire, and yes, he is joking cheerfully.",False,False,0.3333333333333333,0.86955655
+AT054,BOTH,,transcript_only,"What does Chandler say there's never a good time to stop doing, and is he joking cheerfully?","Catching on fire; no, he sounds sad / sympathetic",Chandler says there's never a good time to stop catching on fire. He is not joking cheerfully.,False,False,0.34782608695652173,0.86439997
+AT055,BOTH,,audio_and_transcript,"What did Ross do with Amanda's number, and is he happy about it?","He dropped it; no, he sounds angry","Ross dropped Amanda's number, and he is not happy about it.",True,True,0.33333333333333326,0.8877988
+AT055,BOTH,,audio_only,"What did Ross do with Amanda's number, and is he happy about it?","He dropped it; no, he sounds angry","Ross dropped Amanda's number, and he is not happy about it.",True,True,0.33333333333333326,0.8877988
+AT055,BOTH,,transcript_only,"What did Ross do with Amanda's number, and is he happy about it?","He dropped it; no, he sounds angry",Ross dropped Amanda's number. He is not happy about it.,True,True,0.3529411764705882,0.8888404
+AT056,BOTH,,audio_and_transcript,"What item does Chandler ask about, and is he casually curious?","The pearls; no, he sounds angry",Chandler asks about pearls and he is not casually curious.,True,True,0.26666666666666666,0.8703536
+AT056,BOTH,,audio_only,"What item does Chandler ask about, and is he casually curious?","The pearls; no, he sounds angry",Chandler asks about pearls and he is not casually curious.,True,True,0.26666666666666666,0.8703536
+AT056,BOTH,,transcript_only,"What item does Chandler ask about, and is he casually curious?","The pearls; no, he sounds angry",Chandler asks about pearls. He is not casually curious; he is asking for an opinion.,False,False,0.21052631578947364,0.87137157
+AT057,BOTH,,audio_and_transcript,"What does Mrs. Geller ask about at the end, and is she as fine as she claims?","The person's hair; no, she sounds angry","Mrs. Geller asks about the other person's hair, and she is not as fine as she claims.",True,True,0.2727272727272727,0.8795109
+AT057,BOTH,,audio_only,"What does Mrs. Geller ask about at the end, and is she as fine as she claims?","The person's hair; no, she sounds angry","Mrs. Geller asks about the person's hair, and she is not as fine as she claims.",True,True,0.28571428571428575,0.8830077
+AT057,BOTH,,transcript_only,"What does Mrs. Geller ask about at the end, and is she as fine as she claims?","The person's hair; no, she sounds angry",Mrs. Geller asks about the person's hair. She is not as fine as she claims.,True,True,0.3,0.881625
+AT058,BOTH,,audio_and_transcript,"According to Phoebe, how does everyone else feel, and does Phoebe feel the same?","Happy that she's done; no, Phoebe sounds angry","Everyone else is happy, but Phoebe does not feel the same.",True,True,0.22222222222222224,0.8934389
+AT058,BOTH,,audio_only,"According to Phoebe, how does everyone else feel, and does Phoebe feel the same?","Happy that she's done; no, Phoebe sounds angry","According to Phoebe, everyone else is happy, but Phoebe feels differently.",True,True,0.2105263157894737,0.89331865
+AT058,BOTH,,transcript_only,"According to Phoebe, how does everyone else feel, and does Phoebe feel the same?","Happy that she's done; no, Phoebe sounds angry","According to Phoebe, everyone else is happy. Phoebe does not feel the same way.",True,True,0.1904761904761905,0.8893011
+AT059,BOTH,,audio_and_transcript,"Where does Phoebe say not to bring it, and is she really fine with it?","Into her mouth; no, she sounds disgusted","Phoebe says not to bring it in her mouth, and she is not really fine with it.",True,True,0.25,0.8697306
+AT059,BOTH,,audio_only,"Where does Phoebe say not to bring it, and is she really fine with it?","Into her mouth; no, she sounds disgusted",Phoebe says not to bring it in her mouth. She is not really fine with it.,True,True,0.26086956521739124,0.8694966
+AT059,BOTH,,transcript_only,"Where does Phoebe say not to bring it, and is she really fine with it?","Into her mouth; no, she sounds disgusted",Phoebe says not to bring it in her mouth. She is not really fine with it.,True,True,0.26086956521739124,0.8694966
+AT060,BOTH,,audio_and_transcript,"What physical feature did Joey's date have, and how does he feel recalling it?",The biggest Adam's apple; he sounds disgusted,"Joey's date had a big Adam's apple, and he feels embarrassed about it.",False,False,0.3333333333333333,0.89598
+AT060,BOTH,,audio_only,"What physical feature did Joey's date have, and how does he feel recalling it?",The biggest Adam's apple; he sounds disgusted,"Joey's date had the biggest Adam's apple, and he feels embarrassed recalling it.",True,True,0.4444444444444444,0.8986455
+AT060,BOTH,,transcript_only,"What physical feature did Joey's date have, and how does he feel recalling it?",The biggest Adam's apple; he sounds disgusted,Joey's date had a big Adam's apple. He feels amused by the memory.,False,False,0.3529411764705882,0.892863
+AT061,BOTH,,audio_and_transcript,"What does Phoebe say people don't see, and how does she sound?",All the good stuff and sweet stuff; she sounds sad,Phoebe says people don't see all the good stuff and all the sweet stuff. She sounds sad.,True,True,0.7499999999999999,0.92399937
+AT061,BOTH,,audio_only,"What does Phoebe say people don't see, and how does she sound?",All the good stuff and sweet stuff; she sounds sad,"Phoebe says people don't see all the good stuff and all the sweet stuff, and she sounds sad.",True,True,0.72,0.92204416
+AT061,BOTH,,transcript_only,"What does Phoebe say people don't see, and how does she sound?",All the good stuff and sweet stuff; she sounds sad,Phoebe says people don't see all the good stuff and all the sweet stuff. She sounds sad.,True,True,0.7499999999999999,0.92399937
+AT062,BOTH,,audio_and_transcript,"Who is Ross talking to, and is he insulted or in a good mood?",Chandler; he is in a good mood,"Ross is talking to Chandler, and he is insulted.",False,False,0.4,0.89164484
+AT062,BOTH,,audio_only,"Who is Ross talking to, and is he insulted or in a good mood?",Chandler; he is in a good mood,"Ross is talking to someone he considers an idiot, and he is clearly insulted.",False,False,0.21052631578947367,0.88347375
+AT062,BOTH,,transcript_only,"Who is Ross talking to, and is he insulted or in a good mood?",Chandler; he is in a good mood,Ross is talking to Chandler. He is insulted.,False,False,0.42857142857142855,0.89657426
+AT063,BOTH,,audio_and_transcript,"What does Paul call himself, and is he upset about it?","An idiot; no, he sounds happy","Paul calls himself an idiot, and he seems upset about it.",False,False,0.26666666666666666,0.8974912
+AT063,BOTH,,audio_only,"What does Paul call himself, and is he upset about it?","An idiot; no, he sounds happy","Paul calls himself an idiot, and he seems upset about it.",False,False,0.26666666666666666,0.8974912
+AT063,BOTH,,transcript_only,"What does Paul call himself, and is he upset about it?","An idiot; no, he sounds happy","Paul calls himself an idiot, and he seems upset about it.",False,False,0.26666666666666666,0.8974912
+AT064,BOTH,,audio_and_transcript,"What message does Ross say the photo seems to send, and is he disturbed or amused?",'I love you and that's why I have to kill you'; he is amused,"Ross says the photo seems to send the message ""I love you and that's why I have to kill you."" He is amused.",True,True,0.8,0.93410426
+AT064,BOTH,,audio_only,"What message does Ross say the photo seems to send, and is he disturbed or amused?",'I love you and that's why I have to kill you'; he is amused,"Ross says the photo seems to say ""I love you and that's why I have to kill you."" He is disturbed.",False,False,0.7647058823529412,0.9314918
+AT064,BOTH,,transcript_only,"What message does Ross say the photo seems to send, and is he disturbed or amused?",'I love you and that's why I have to kill you'; he is amused,"Ross says the photo seems to say, ""I love you and that's why I have to kill you."" He is disturbed.",False,False,0.7647058823529412,0.9299144
+AT065,BOTH,,audio_and_transcript,"What does Joey say the other person should respect, and is he scolding angrily?","His wife's privacy; no, he sounds playful / happy","Joey says the other person should respect their wife's privacy, and he is not scolding angrily.",True,True,0.27272727272727276,0.8715681
+AT065,BOTH,,audio_only,"What does Joey say the other person should respect, and is he scolding angrily?","His wife's privacy; no, he sounds playful / happy","Joey says the other person should respect their wife's privacy, and he is not scolding angrily.",True,True,0.27272727272727276,0.8715681
+AT065,BOTH,,transcript_only,"What does Joey say the other person should respect, and is he scolding angrily?","His wife's privacy; no, he sounds playful / happy",Joey says the other person should respect his wife's privacy. He is not scolding angrily.,True,True,0.38095238095238093,0.87841326
+AT066,BOTH,,audio_and_transcript,"What two phrases does Phoebe mention, and is she upset about them?","'You suck' and 'shut up and go home'; no, she sounds happy","Phoebe mentions ""You suck"" and ""shut up and go home."" She is upset about them.",False,False,0.6666666666666665,0.9229261
+AT066,BOTH,,audio_only,"What two phrases does Phoebe mention, and is she upset about them?","'You suck' and 'shut up and go home'; no, she sounds happy","Phoebe mentions ""you suck"" and ""shut up and go home."" She is upset about them.",False,False,0.6666666666666665,0.92378485
+AT066,BOTH,,transcript_only,"What two phrases does Phoebe mention, and is she upset about them?","'You suck' and 'shut up and go home'; no, she sounds happy","Phoebe mentions ""You suck"" and ""shut up and go home."" She is upset about them.",False,False,0.6666666666666665,0.9229261
+AT067,BOTH,,audio_and_transcript,"What does Chandler say the other person looked like, and is he being mean or playful?",An idiot; playful / amused,"Chandler says the other person looked like an idiot, and it seems playful rather than mean.",True,True,0.25,0.8637733
+AT067,BOTH,,audio_only,"What does Chandler say the other person looked like, and is he being mean or playful?",An idiot; playful / amused,"Chandler says the other person looked like an idiot, and it seems playful.",True,True,0.3076923076923077,0.8635044
+AT067,BOTH,,transcript_only,"What does Chandler say the other person looked like, and is he being mean or playful?",An idiot; playful / amused,Chandler says the other person looked like an idiot. He is being playful.,True,True,0.3076923076923077,0.86517423
+AT068,BOTH,,audio_and_transcript,"What question does Joey ask, and is he upset?","'Who's stupid now?'; no, he sounds triumphant / happy","Joey asks, ""Who's stupid now?"" and he is not upset.",True,True,0.47058823529411764,0.9074369
+AT068,BOTH,,audio_only,"What question does Joey ask, and is he upset?","'Who's stupid now?'; no, he sounds triumphant / happy","Joey asks, ""Who's stupid now, huh?"" and he is upset.",False,False,0.47058823529411764,0.9036482
+AT068,BOTH,,transcript_only,"What question does Joey ask, and is he upset?","'Who's stupid now?'; no, he sounds triumphant / happy","Joey asks ""Who's stupid now?"" and he is not upset.",True,True,0.47058823529411764,0.9091134
+AT069,BOTH,,audio_and_transcript,"What does Rachel say it was stupid to get upset about, and how does she feel now?",Not having a husband and kids; she sounds happy,"Rachel says it was stupid to get upset about not having a husband and kids, and she feels that it was a realization she came to.",True,True,0.375,0.9019598
+AT069,BOTH,,audio_only,"What does Rachel say it was stupid to get upset about, and how does she feel now?",Not having a husband and kids; she sounds happy,"Rachel says it was stupid to get upset about not having a husband again, and she feels that she has realized this.",False,False,0.3448275862068965,0.8837458
+AT069,BOTH,,transcript_only,"What does Rachel say it was stupid to get upset about, and how does she feel now?",Not having a husband and kids; she sounds happy,Rachel says it was stupid to get upset about not having a husband and kids. She feels that it was not worth getting upset about.,True,True,0.375,0.90164053
+AT070,BOTH,,audio_and_transcript,"How long a period is Joey looking back on, and is he complaining?","Two weeks; no, he sounds happy","Joey is looking back on a two-week period, and he is not complaining.",True,True,0.1111111111111111,0.8815568
+AT070,BOTH,,audio_only,"How long a period is Joey looking back on, and is he complaining?","Two weeks; no, he sounds happy","Joey is looking back on two weeks, and he is not complaining.",True,True,0.3333333333333333,0.89345396
+AT070,BOTH,,transcript_only,"How long a period is Joey looking back on, and is he complaining?","Two weeks; no, he sounds happy",Joey is looking back on two weeks. He is not complaining.,True,True,0.3529411764705882,0.8958048
+AT071,BOTH,,audio_and_transcript,"What animal is Phoebe talking about, and does she sound calm?","Minks; no, she sounds angry","Phoebe is talking about minks, and she does not sound calm.",True,True,0.25000000000000006,0.881482
+AT071,BOTH,,audio_only,"What animal is Phoebe talking about, and does she sound calm?","Minks; no, she sounds angry","Phoebe is talking about a mink, and she does not sound calm.",True,True,0.12500000000000003,0.88196045
+AT071,BOTH,,transcript_only,"What animal is Phoebe talking about, and does she sound calm?","Minks; no, she sounds angry","Phoebe is talking about minks, and she does not sound calm.",True,True,0.25000000000000006,0.881482
+AT072,BOTH,,audio_and_transcript,"How does Rachel promise to straighten things out, and does she sound upbeat?","Tomorrow in person or via e-mail; no, she sounds sad / apologetic","Rachel promises to straighten things out with Ross tomorrow, either in person or via email. She does not sound upbeat; her tone is apologetic and hesitant.",True,True,0.3888888888888889,0.9008052
+AT072,BOTH,,audio_only,"How does Rachel promise to straighten things out, and does she sound upbeat?","Tomorrow in person or via e-mail; no, she sounds sad / apologetic","Rachel promises to straighten things out either in person or via email, and she sounds upbeat.",False,False,0.5384615384615384,0.8975313
+AT072,BOTH,,transcript_only,"How does Rachel promise to straighten things out, and does she sound upbeat?","Tomorrow in person or via e-mail; no, she sounds sad / apologetic","Rachel promises to straighten things out with him tomorrow, either in person or via e-mail. She does not sound upbeat; her tone is apologetic and somewhat anxious.",True,True,0.37837837837837834,0.9025303
+AT073,BOTH,,audio_and_transcript,"Who does Ross want to be told that he loves, and does he sound tender?","Emily; no, he sounds angry","Ross wants Emily to be told that he loves her, and yes, he sounds tender.",False,False,0.3,0.8866741
+AT073,BOTH,,audio_only,"Who does Ross want to be told that he loves, and does he sound tender?","Emily; no, he sounds angry","Ross wants to be told that he loves Rachel, and he sounds tender.",False,False,0.2222222222222222,0.88197917
+AT073,BOTH,,transcript_only,"Who does Ross want to be told that he loves, and does he sound tender?","Emily; no, he sounds angry","Ross wants Emily to be told that he loves her. Yes, he sounds tender.",False,False,0.3157894736842105,0.8914102
+AT074,BOTH,,audio_and_transcript,"Who does Ross greet, and is he being friendly?","Susan; no, he sounds hostile / angry","Ross greets Susan, and he seems to be being friendly.",False,False,0.26666666666666666,0.889624
+AT074,BOTH,,audio_only,"Who does Ross greet, and is he being friendly?","Susan; no, he sounds hostile / angry",Ross greets Susan and he is being friendly.,False,False,0.3076923076923077,0.8867749
+AT074,BOTH,,transcript_only,"Who does Ross greet, and is he being friendly?","Susan; no, he sounds hostile / angry","Ross greets Susan, and yes, he is being friendly.",False,False,0.2857142857142857,0.8906279
+T001,TEXT,Approved,audio_and_transcript,What system was Chandler's company transitioning to?,GR-6,GR-6,True,True,1.0,1.0
+T001,TEXT,Approved,audio_only,What system was Chandler's company transitioning to?,GR-6,GR6,True,True,1.0,0.9586181
+T001,TEXT,Approved,transcript_only,What system was Chandler's company transitioning to?,GR-6,GR-6,True,True,1.0,1.0
+T002,TEXT,Approved,audio_and_transcript,Approximately how many people will be working under the person being interviewed?,30,30,True,True,1.0,0.99999994
+T002,TEXT,Approved,audio_only,Approximately how many people will be working under the person being interviewed?,30,30,True,True,1.0,0.99999994
+T002,TEXT,Approved,transcript_only,Approximately how many people will be working under the person being interviewed?,30,30,True,True,1.0,0.99999994
+T003,TEXT,Approved,audio_and_transcript,What kind of place are they turning it into?,A coffee place,coffee place,True,True,1.0,0.9529248
+T003,TEXT,Approved,audio_only,What kind of place are they turning it into?,A coffee place,coffee place,True,True,1.0,0.9529248
+T003,TEXT,Approved,transcript_only,What kind of place are they turning it into?,A coffee place,coffee place,True,True,1.0,0.9529248
+T004,TEXT,Approved,audio_and_transcript,What poster does Jade say shows her legs?,The new James Bond poster,James Bond poster,True,True,0.8571428571428571,0.95664555
+T004,TEXT,Approved,audio_only,What poster does Jade say shows her legs?,The new James Bond poster,James Bond poster,True,True,0.8571428571428571,0.95664555
+T004,TEXT,Approved,transcript_only,What poster does Jade say shows her legs?,The new James Bond poster,James Bond poster,True,True,0.8571428571428571,0.95664555
+T005,TEXT,Approved,audio_and_transcript,Where is the eighteenth-century Indian artifact from?,Calcutta,Calcutta,True,True,1.0,1.0000001
+T005,TEXT,Approved,audio_only,Where is the eighteenth-century Indian artifact from?,Calcutta,Calcutta,True,True,1.0,1.0000001
+T005,TEXT,Approved,transcript_only,Where is the eighteenth-century Indian artifact from?,Calcutta,Calcutta,True,True,1.0,1.0000001
+T006,TEXT,Approved,audio_and_transcript,When are Joey's auditions scheduled for?,Tomorrow,Tomorrow,True,True,1.0,0.99999994
+T006,TEXT,Approved,audio_only,When are Joey's auditions scheduled for?,Tomorrow,Tomorrow,True,True,1.0,0.99999994
+T006,TEXT,Approved,transcript_only,When are Joey's auditions scheduled for?,Tomorrow,Tomorrow,True,True,1.0,0.99999994
+T007,TEXT,Approved,audio_and_transcript,What animal does Joey mention?,Kangaroo,kangaroo,True,True,1.0,0.9836482
+T007,TEXT,Approved,audio_only,What animal does Joey mention?,Kangaroo,kangaroo,True,True,1.0,0.9836482
+T007,TEXT,Approved,transcript_only,What animal does Joey mention?,Kangaroo,kangaroo,True,True,1.0,0.9836482
+T008,TEXT,Approved,audio_and_transcript,What does Phoebe say will wander the nether world?,Her spirit,Phoebe says her spirit will wander the nether world.,True,True,0.4,0.8841411
+T008,TEXT,Approved,audio_only,What does Phoebe say will wander the nether world?,Her spirit,Phoebe says her spirit will wander the nether world.,True,True,0.4,0.8841411
+T008,TEXT,Approved,transcript_only,What does Phoebe say will wander the nether world?,Her spirit,Phoebe says her spirit will wander the nether world.,True,True,0.4,0.8841411
+T009,TEXT,Approved,audio_and_transcript,What was Joey doing when the stomach pain started?,He was lifting weigts / Lifting weights,lifting weights,True,True,1.0,0.85277
+T009,TEXT,Approved,audio_only,What was Joey doing when the stomach pain started?,He was lifting weigts / Lifting weights,lifting weights,True,True,1.0,0.85277
+T009,TEXT,Approved,transcript_only,What was Joey doing when the stomach pain started?,He was lifting weigts / Lifting weights,lifting weights,True,True,1.0,0.85277
+T010,TEXT,Approved,audio_and_transcript,Who does Charlie say she broke up with?,Joey,Joey,True,True,1.0,1.0
+T010,TEXT,Approved,audio_only,Who does Charlie say she broke up with?,Joey,Joey,True,True,1.0,1.0
+T010,TEXT,Approved,transcript_only,Who does Charlie say she broke up with?,Joey,Joey,True,True,1.0,1.0
+T011,TEXT,Approved,audio_and_transcript,What day will the interviewer give a definite answer?,Monday,Monday,True,True,1.0,1.0
+T011,TEXT,Approved,audio_only,What day will the interviewer give a definite answer?,Monday,Monday,True,True,1.0,1.0
+T011,TEXT,Approved,transcript_only,What day will the interviewer give a definite answer?,Monday,Monday,True,True,1.0,1.0
+T012,TEXT,Approved,audio_and_transcript,Who says the bar is closing down?,Chris,Chris says the bar is closing down.,True,True,0.2857142857142857,0.89186853
+T012,TEXT,Approved,audio_only,Who says the bar is closing down?,Chris,Chris says the bar is closing down.,True,True,0.2857142857142857,0.89186853
+T012,TEXT,Approved,transcript_only,Who says the bar is closing down?,Chris,Chris says the bar is closing down.,True,True,0.2857142857142857,0.89186853
+T013,TEXT,Approved,audio_and_transcript,Who is described as the empty vase?,Monica,Monica,True,True,1.0,1.0
+T013,TEXT,Approved,audio_only,Who is described as the empty vase?,Monica,Monica is described as the empty vase.,True,True,0.2857142857142857,0.8952715
+T013,TEXT,Approved,transcript_only,Who is described as the empty vase?,Monica,Monica,True,True,1.0,1.0
+T014,TEXT,Approved,audio_and_transcript,Which war does Chandler mention?,World War I,World War I,True,True,1.0,1.0
+T014,TEXT,Approved,audio_only,Which war does Chandler mention?,World War I,World War One,True,True,0.6666666666666666,0.98443675
+T014,TEXT,Approved,transcript_only,Which war does Chandler mention?,World War I,World War I,True,True,1.0,1.0
+T015,TEXT,Approved,audio_and_transcript,Who does Joey think they need to tell about the dessert?,Rachel,Rachel,True,True,1.0,1.0000001
+T015,TEXT,Approved,audio_only,Who does Joey think they need to tell about the dessert?,Rachel,Joey thinks they need to tell Rachel about the dessert.,True,True,0.19999999999999998,0.871837
+T015,TEXT,Approved,transcript_only,Who does Joey think they need to tell about the dessert?,Rachel,Rachel,True,True,1.0,1.0000001
+T016,TEXT,Approved,audio_and_transcript,Who does Chandler hope will not show up?,Bob,Bob,True,True,1.0,0.99999994
+T016,TEXT,Approved,audio_only,Who does Chandler hope will not show up?,Bob,Chandler hopes that Joey will not show up.,False,False,0.0,0.87040627
+T016,TEXT,Approved,transcript_only,Who does Chandler hope will not show up?,Bob,Bob,True,True,1.0,0.99999994
+T017,TEXT,Approved,audio_and_transcript,Which city does Joey mention?,London,London,True,True,1.0,1.0
+T017,TEXT,Approved,audio_only,Which city does Joey mention?,London,New York,False,False,0.0,0.93383276
+T017,TEXT,Approved,transcript_only,Which city does Joey mention?,London,London,True,True,1.0,1.0
+T018,TEXT,Approved,audio_and_transcript,What medical condition does Chandler suspect?,A hernia,hernia,True,True,1.0,0.83054215
+T018,TEXT,Approved,audio_only,What medical condition does Chandler suspect?,A hernia,hernia,True,True,1.0,0.83054215
+T018,TEXT,Approved,transcript_only,What medical condition does Chandler suspect?,A hernia,hernia,True,True,1.0,0.83054215
+T019,TEXT,Approved,audio_and_transcript,What does Jade say she teaches?,Aerobics,Jade says she teaches aerobics.,True,True,0.33333333333333337,0.8993127
+T019,TEXT,Approved,audio_only,What does Jade say she teaches?,Aerobics,Jade says she teaches aerobics.,True,True,0.33333333333333337,0.8993127
+T019,TEXT,Approved,transcript_only,What does Jade say she teaches?,Aerobics,Jade says she teaches aerobics.,True,True,0.33333333333333337,0.8993127
+T020,TEXT,Approved,audio_and_transcript,What object does Phoebe say nobody respects?,The bucket,bucket,True,True,1.0,0.8798176
+T020,TEXT,Approved,audio_only,What object does Phoebe say nobody respects?,The bucket,bucket,True,True,1.0,0.8798176
+T020,TEXT,Approved,transcript_only,What object does Phoebe say nobody respects?,The bucket,bucket,True,True,1.0,0.8798176
+T021,TEXT,Needs Review,audio_and_transcript,Where does Chandler suggest meeting?,Central Perk,Central Perk in the Village,True,True,0.6666666666666666,0.90533113
+T021,TEXT,Needs Review,audio_only,Where does Chandler suggest meeting?,Central Perk,Central Perk,True,True,1.0,0.9999999
+T021,TEXT,Needs Review,transcript_only,Where does Chandler suggest meeting?,Central Perk,Central Perk,True,True,1.0,0.9999999
+T022,TEXT,Needs Review,audio_and_transcript,What does Ross give to the other person?,A key to his apartment,Ross gives the other person a key to his apartment.,True,True,0.6666666666666666,0.9269754
+T022,TEXT,Needs Review,audio_only,What does Ross give to the other person?,A key to his apartment,Ross gives a gift to the other person.,False,False,0.2,0.87672967
+T022,TEXT,Needs Review,transcript_only,What does Ross give to the other person?,A key to his apartment,Ross gives the other person a key to his apartment.,True,True,0.6666666666666666,0.9269754
+T023,TEXT,Needs Review,audio_and_transcript,What kind of commercial does Monica say it is?,A diaper commercial,It's a diaper commercial.,True,True,0.8,0.9560554
+T023,TEXT,Needs Review,audio_only,What kind of commercial does Monica say it is?,A diaper commercial,Monica says it's a diaper commercial.,True,True,0.5714285714285715,0.92530465
+T023,TEXT,Needs Review,transcript_only,What kind of commercial does Monica say it is?,A diaper commercial,diaper commercial,True,True,1.0,0.93156934
+T024,TEXT,Needs Review,audio_and_transcript,What does Ross say he picks out himself?,His clothes,clothes,True,True,0.6666666666666666,0.9276998
+T024,TEXT,Needs Review,audio_only,What does Ross say he picks out himself?,His clothes,Ross says he picks out his own clothes.,True,True,0.4,0.90842986
+T024,TEXT,Needs Review,transcript_only,What does Ross say he picks out himself?,His clothes,clothes,True,True,0.6666666666666666,0.9276998
+T025,TEXT,,audio_and_transcript,Which night does the fireman say is their busiest of the year?,Valentine's (night),Valentine's,True,True,0.6666666666666666,0.9627928
+T025,TEXT,,audio_only,Which night does the fireman say is their busiest of the year?,Valentine's (night),Valentine's,True,True,0.6666666666666666,0.9627928
+T025,TEXT,,transcript_only,Which night does the fireman say is their busiest of the year?,Valentine's (night),Valentine's,True,True,0.6666666666666666,0.9627928
+T026,TEXT,,audio_and_transcript,Which floor does Ross say the Paleontology section is on?,The fifth floor,fifth floor,True,True,1.0,0.9286278
+T026,TEXT,,audio_only,Which floor does Ross say the Paleontology section is on?,The fifth floor,Fifth floor,True,True,1.0,0.9469397
+T026,TEXT,,transcript_only,Which floor does Ross say the Paleontology section is on?,The fifth floor,fifth floor,True,True,1.0,0.9286278
+T027,TEXT,,audio_and_transcript,On which night do they want to take Rachel and the others out?,Saturday night,Saturday night,True,True,1.0,1.0
+T027,TEXT,,audio_only,On which night do they want to take Rachel and the others out?,Saturday night,Saturday night,True,True,1.0,1.0
+T027,TEXT,,transcript_only,On which night do they want to take Rachel and the others out?,Saturday night,Saturday night,True,True,1.0,1.0
+T028,TEXT,,audio_and_transcript,By what age does Rachel plan to have the first of her three kids?,35,35,True,True,1.0,1.0
+T028,TEXT,,audio_only,By what age does Rachel plan to have the first of her three kids?,35,35,True,True,1.0,1.0
+T028,TEXT,,transcript_only,By what age does Rachel plan to have the first of her three kids?,35,35,True,True,1.0,1.0
+T029,TEXT,,audio_and_transcript,In how many states would the other person's lie make someone a felon?,48,48 states,True,True,0.6666666666666666,0.897156
+T029,TEXT,,audio_only,In how many states would the other person's lie make someone a felon?,48,48 states,True,True,0.6666666666666666,0.897156
+T029,TEXT,,transcript_only,In how many states would the other person's lie make someone a felon?,48,48 states,True,True,0.6666666666666666,0.897156
+T030,TEXT,,audio_and_transcript,How many drinks has Phoebe actually had today?,Six,six,True,True,1.0,0.96129215
+T030,TEXT,,audio_only,How many drinks has Phoebe actually had today?,Six,Phoebe has had six drinks today.,True,True,0.2857142857142857,0.85469586
+T030,TEXT,,transcript_only,How many drinks has Phoebe actually had today?,Six,six,True,True,1.0,0.96129215
+T031,TEXT,,audio_and_transcript,Who does Monica offer to let the other person stay with tonight?,Rachel and Monica,Rachel and Monica.,True,True,1.0,0.9940771
+T031,TEXT,,audio_only,Who does Monica offer to let the other person stay with tonight?,Rachel and Monica,Rachel,True,True,0.5,0.9156738
+T031,TEXT,,transcript_only,Who does Monica offer to let the other person stay with tonight?,Rachel and Monica,Rachel,True,True,0.5,0.9156738
+T032,TEXT,,audio_and_transcript,What chance does Dr. Zane say doing five gives that at least one will attach?,A 25% chance,25%,True,True,0.6666666666666666,0.92930496
+T032,TEXT,,audio_only,What chance does Dr. Zane say doing five gives that at least one will attach?,A 25% chance,25%,True,True,0.6666666666666666,0.92930496
+T032,TEXT,,transcript_only,What chance does Dr. Zane say doing five gives that at least one will attach?,A 25% chance,25%,True,True,0.6666666666666666,0.92930496
+T033,TEXT,,audio_and_transcript,"In Cups, what do you have to do once you get $700?",Double it,You have to double it.,True,True,0.5714285714285715,0.91072
+T033,TEXT,,audio_only,"In Cups, what do you have to do once you get $700?",Double it,You have to double it.,True,True,0.5714285714285715,0.91072
+T033,TEXT,,transcript_only,"In Cups, what do you have to do once you get $700?",Double it,You have to double it.,True,True,0.5714285714285715,0.91072
+T034,TEXT,,audio_and_transcript,Which region was Ross backpacking across a few years ago?,Western Europe,Ross was backpacking across Western Europe a few years ago.,True,True,0.3636363636363636,0.89087266
+T034,TEXT,,audio_only,Which region was Ross backpacking across a few years ago?,Western Europe,Ross was backpacking across Western Europe a few years ago.,True,True,0.3636363636363636,0.89087266
+T034,TEXT,,transcript_only,Which region was Ross backpacking across a few years ago?,Western Europe,Ross was backpacking across Western Europe a few years ago.,True,True,0.3636363636363636,0.89087266
+T035,TEXT,,audio_and_transcript,Why does Chandler say the health insurance expired?,Because the person did not work enough last year,Chandler says the health insurance expired because the person didn't work enough last year.,True,True,0.6,0.916296
+T035,TEXT,,audio_only,Why does Chandler say the health insurance expired?,Because the person did not work enough last year,Chandler says the health insurance expired because the person didn't work enough last year.,True,True,0.6,0.916296
+T035,TEXT,,transcript_only,Why does Chandler say the health insurance expired?,Because the person did not work enough last year,Chandler says the health insurance expired because the person didn't work enough last year.,True,True,0.6,0.916296
+T036,TEXT,,audio_and_transcript,How many questions does Phoebe say Joey has left?,19,19,True,True,1.0,1.0000001
+T036,TEXT,,audio_only,How many questions does Phoebe say Joey has left?,19,19,True,True,1.0,1.0000001
+T036,TEXT,,transcript_only,How many questions does Phoebe say Joey has left?,19,19,True,True,1.0,1.0000001
+T037,TEXT,,audio_and_transcript,What percentage jealous does Rachel say she is?,2%,2%,True,True,1.0,0.99999964
+T037,TEXT,,audio_only,What percentage jealous does Rachel say she is?,2%,2%,True,True,1.0,0.99999964
+T037,TEXT,,transcript_only,What percentage jealous does Rachel say she is?,2%,2%,True,True,1.0,0.99999964
+T038,TEXT,,audio_and_transcript,How long has Earl been working at his job?,Ten years,ten years,True,True,1.0,0.96693933
+T038,TEXT,,audio_only,How long has Earl been working at his job?,Ten years,Years.,False,False,0.6666666666666666,0.9424473
+T038,TEXT,,transcript_only,How long has Earl been working at his job?,Ten years,ten years,True,True,1.0,0.96693933
+T039,TEXT,,audio_and_transcript,What position does Dr. Oberman say they actually hold?,A first-year resident,First year resident,True,True,0.4,0.9579168
+T039,TEXT,,audio_only,What position does Dr. Oberman say they actually hold?,A first-year resident,Dr. Oberman says they are actually a first-year resident.,True,True,0.4,0.90740275
+T039,TEXT,,transcript_only,What position does Dr. Oberman say they actually hold?,A first-year resident,First year resident,True,True,0.4,0.9579168
+T040,TEXT,,audio_and_transcript,How much per hour did the electrician cost?,$200 an hour,$200,True,True,0.6666666666666666,0.9412192
+T040,TEXT,,audio_only,How much per hour did the electrician cost?,$200 an hour,$200,True,True,0.6666666666666666,0.9412192
+T040,TEXT,,transcript_only,How much per hour did the electrician cost?,$200 an hour,$200,True,True,0.6666666666666666,0.9412192
+T041,TEXT,,audio_and_transcript,Around what time does Jim suggest meeting for dinner tomorrow night?,Around 8 o'clock,8 o'clock,True,True,0.8,0.962554
+T041,TEXT,,audio_only,Around what time does Jim suggest meeting for dinner tomorrow night?,Around 8 o'clock,8 o'clock,True,True,0.8,0.962554
+T041,TEXT,,transcript_only,Around what time does Jim suggest meeting for dinner tomorrow night?,Around 8 o'clock,8 o'clock,True,True,0.8,0.962554
+T042,TEXT,,audio_and_transcript,What is Russell's profession?,Divorce attorney,Divorce attorney,True,True,1.0,0.9999998
+T042,TEXT,,audio_only,What is Russell's profession?,Divorce attorney,Attorney,True,True,0.6666666666666666,0.8651991
+T042,TEXT,,transcript_only,What is Russell's profession?,Divorce attorney,Divorce attorney,True,True,1.0,0.9999998
+T043,TEXT,,audio_and_transcript,"According to Rachel, how long did it take Ross to admit he liked her?",Ten years,Ten years.,True,True,1.0,0.98360354
+T043,TEXT,,audio_only,"According to Rachel, how long did it take Ross to admit he liked her?",Ten years,10 years,True,True,0.5,0.9897327
+T043,TEXT,,transcript_only,"According to Rachel, how long did it take Ross to admit he liked her?",Ten years,Ten years,True,True,1.0,1.0000006
+T044,TEXT,,audio_and_transcript,Which two routes does Phoebe ask to have checked?,76 and 93,76 and 93,True,True,1.0,1.0000005
+T044,TEXT,,audio_only,Which two routes does Phoebe ask to have checked?,76 and 93,76 and 93,True,True,1.0,1.0000005
+T044,TEXT,,transcript_only,Which two routes does Phoebe ask to have checked?,76 and 93,76 and 93,True,True,1.0,1.0000005
+T045,TEXT,,audio_and_transcript,How much money does Phoebe hand over?,$7.50,$7.50,True,True,1.0,0.99999976
+T045,TEXT,,audio_only,How much money does Phoebe hand over?,$7.50,$750,False,False,1.0,0.9466655
+T045,TEXT,,transcript_only,How much money does Phoebe hand over?,$7.50,$7.50,True,True,1.0,0.99999976
+T046,TEXT,,audio_and_transcript,What round amount does Ross propose calling the bill?,An even $110,110,True,True,0.6666666666666666,0.85794014
+T046,TEXT,,audio_only,What round amount does Ross propose calling the bill?,An even $110,110,True,True,0.6666666666666666,0.85794014
+T046,TEXT,,transcript_only,What round amount does Ross propose calling the bill?,An even $110,110,True,True,0.6666666666666666,0.85794014
+T047,TEXT,,audio_and_transcript,"Besides a raise, what is Joanna offering?",Her own office,An office.,True,True,0.5,0.94959486
+T047,TEXT,,audio_only,"Besides a raise, what is Joanna offering?",Her own office,An office.,True,True,0.5,0.94959486
+T047,TEXT,,transcript_only,"Besides a raise, what is Joanna offering?",Her own office,An office.,True,True,0.5,0.94959486
+T048,TEXT,,audio_and_transcript,What is the name of the assistant who comes in early?,Betty,Betty,True,True,1.0,0.9999992
+T048,TEXT,,audio_only,What is the name of the assistant who comes in early?,Betty,Betty,True,True,1.0,0.9999992
+T048,TEXT,,transcript_only,What is the name of the assistant who comes in early?,Betty,Betty,True,True,1.0,0.9999992
+T049,TEXT,,audio_and_transcript,On which days does Chandler say they play?,Sundays and Monday nights,Sundays and Monday nights.,True,True,1.0,0.9882093
+T049,TEXT,,audio_only,On which days does Chandler say they play?,Sundays and Monday nights,Chandler says they play on Sundays and Monday nights.,True,True,0.6153846153846153,0.8970039
+T049,TEXT,,transcript_only,On which days does Chandler say they play?,Sundays and Monday nights,Chandler says they play on Sundays and Monday nights.,True,True,0.6153846153846153,0.8970039
+T050,TEXT,,audio_and_transcript,How much money does Joey say the other person spent?,A hundred dollars,$100,True,True,0.0,0.9377946
+T050,TEXT,,audio_only,How much money does Joey say the other person spent?,A hundred dollars,$100,True,True,0.0,0.93779457
+T050,TEXT,,transcript_only,How much money does Joey say the other person spent?,A hundred dollars,$100,True,True,0.0,0.93779457
+T051,TEXT,,audio_and_transcript,Which day does Jake need to check his schedule for?,Tuesday,Tuesday,True,True,1.0,1.0
+T051,TEXT,,audio_only,Which day does Jake need to check his schedule for?,Tuesday,Tuesday,True,True,1.0,1.0
+T051,TEXT,,transcript_only,Which day does Jake need to check his schedule for?,Tuesday,Tuesday,True,True,1.0,1.0
+T052,TEXT,,audio_and_transcript,What kind of restaurant were they sent to last year?,A medieval times restaurant,Medieval Times restaurant.,True,True,1.0,0.94837844
+T052,TEXT,,audio_only,What kind of restaurant were they sent to last year?,A medieval times restaurant,Medieval Times restaurant.,True,True,1.0,0.94837844
+T052,TEXT,,transcript_only,What kind of restaurant were they sent to last year?,A medieval times restaurant,medieval times,True,True,0.8,0.885341
+T053,TEXT,,audio_and_transcript,What is the name of the band Chandler mentions?,Starlight Magic 7,Starlight Magic 7,True,True,1.0,1.0
+T053,TEXT,,audio_only,What is the name of the band Chandler mentions?,Starlight Magic 7,The band's name is Starlight Magic.,True,True,0.5,0.8961907
+T053,TEXT,,transcript_only,What is the name of the band Chandler mentions?,Starlight Magic 7,Starlight Magic 7,True,True,1.0,1.0
+T054,TEXT,,audio_and_transcript,What is the name of the man Melissa has been going out with?,Allan,Allan,True,True,1.0,1.0
+T054,TEXT,,audio_only,What is the name of the man Melissa has been going out with?,Allan,Alan,True,True,0.0,0.94545597
+T054,TEXT,,transcript_only,What is the name of the man Melissa has been going out with?,Allan,Allan,True,True,1.0,1.0
+T055,TEXT,,audio_and_transcript,Where is Chandler going tomorrow at 3:30?,The courthouse,The courthouse.,True,True,1.0,0.980168
+T055,TEXT,,audio_only,Where is Chandler going tomorrow at 3:30?,The courthouse,The courthouse.,True,True,1.0,0.980168
+T055,TEXT,,transcript_only,Where is Chandler going tomorrow at 3:30?,The courthouse,The courthouse.,True,True,1.0,0.980168
+T056,TEXT,,audio_and_transcript,Which radio station is the announcer from?,"92.3 WXRK, K-Rock","92.3 WXRK, K-Rock",True,True,1.0,1.0000001
+T056,TEXT,,audio_only,Which radio station is the announcer from?,"92.3 WXRK, K-Rock",92.3 WXRT,False,False,0.4,0.94041044
+T056,TEXT,,transcript_only,Which radio station is the announcer from?,"92.3 WXRK, K-Rock","92.3, WXRK, K-Rock",True,True,1.0,0.9895317
+T057,TEXT,,audio_and_transcript,How many boxes of cookies did Debbie sell?,321,321,True,True,1.0,1.0
+T057,TEXT,,audio_only,How many boxes of cookies did Debbie sell?,321,Debbie sold 10 boxes of cookies.,False,False,0.0,0.8339998
+T057,TEXT,,transcript_only,How many boxes of cookies did Debbie sell?,321,321,True,True,1.0,1.0
+T058,TEXT,,audio_and_transcript,How much money does Mr. Geller say was spent on the wedding?,Forty thousand dollars,"$40,000",True,True,0.0,0.925272
+T058,TEXT,,audio_only,How much money does Mr. Geller say was spent on the wedding?,Forty thousand dollars,"$40,000",True,True,0.0,0.925272
+T058,TEXT,,transcript_only,How much money does Mr. Geller say was spent on the wedding?,Forty thousand dollars,Forty thousand dollars.,True,True,1.0,0.9875919
+T059,TEXT,,audio_and_transcript,Which two animals is Joey calling to ask about?,The chick and the duck,chick and duck,True,True,1.0,0.9410267
+T059,TEXT,,audio_only,Which two animals is Joey calling to ask about?,The chick and the duck,chicken and duck,True,True,0.6666666666666666,0.9227032
+T059,TEXT,,transcript_only,Which two animals is Joey calling to ask about?,The chick and the duck,chick and duck,True,True,1.0,0.9410267
+T060,TEXT,,audio_and_transcript,Who is Rachel going to see tomorrow?,Her doctor,Rachel is going to see her doctor tomorrow.,True,True,0.4,0.907884
+T060,TEXT,,audio_only,Who is Rachel going to see tomorrow?,Her doctor,Rachel is going to see her doctor tomorrow.,True,True,0.4,0.907884
+T060,TEXT,,transcript_only,Who is Rachel going to see tomorrow?,Her doctor,Rachel is going to see her doctor tomorrow.,True,True,0.4,0.907884
+T061,TEXT,,audio_and_transcript,How long did Monica have to wait in line?,Three hours,three hours,True,True,1.0,0.9678469
+T061,TEXT,,audio_only,How long did Monica have to wait in line?,Three hours,3 hours,True,True,0.5,0.9850867
+T061,TEXT,,transcript_only,How long did Monica have to wait in line?,Three hours,three hours,True,True,1.0,0.9678469
+T062,TEXT,,audio_and_transcript,How old does Monica say she is?,26,26,True,True,1.0,0.99999994
+T062,TEXT,,audio_only,How old does Monica say she is?,26,Six.,False,False,0.0,0.9488373
+T062,TEXT,,transcript_only,How old does Monica say she is?,26,26,True,True,1.0,0.99999994
+T063,TEXT,,audio_and_transcript,Which two men has Monica gone out with in the last year?,Richard and Julio,Richard and Julio,True,True,1.0,1.0000001
+T063,TEXT,,audio_only,Which two men has Monica gone out with in the last year?,Richard and Julio,Richard and Julio.,True,True,1.0,0.9869225
+T063,TEXT,,transcript_only,Which two men has Monica gone out with in the last year?,Richard and Julio,Richard and Julio,True,True,1.0,1.0000001
+T064,TEXT,,audio_and_transcript,What score does Chandler give the person on his dumbness scale?,19 (on a scale from 1 to 10),19,True,True,0.25,0.85674745
+T064,TEXT,,audio_only,What score does Chandler give the person on his dumbness scale?,19 (on a scale from 1 to 10),19,True,True,0.25,0.85674745
+T064,TEXT,,transcript_only,What score does Chandler give the person on his dumbness scale?,19 (on a scale from 1 to 10),19,True,True,0.25,0.85674745
+T065,TEXT,,audio_and_transcript,What is the full name of the person calling Joey?,Jane Rogers,Jane Rogers,True,True,1.0,0.9999999
+T065,TEXT,,audio_only,What is the full name of the person calling Joey?,Jane Rogers,Jan Rogers,True,True,0.5,0.96511924
+T065,TEXT,,transcript_only,What is the full name of the person calling Joey?,Jane Rogers,Jane Rogers,True,True,1.0,0.9999999
+T066,TEXT,,audio_and_transcript,What does Pete want to become?,The Ultimate Fighting Champion,The Ultimate Fighting Champion.,True,True,1.0,0.9881533
+T066,TEXT,,audio_only,What does Pete want to become?,The Ultimate Fighting Champion,Pete wants to become the ultimate fighting champion.,True,True,0.6,0.91120064
+T066,TEXT,,transcript_only,What does Pete want to become?,The Ultimate Fighting Champion,The Ultimate Fighting Champion.,True,True,1.0,0.9881533
+T067,TEXT,,audio_and_transcript,How much does Gunther say he makes an hour?,Four bucks,Four bucks an hour.,True,True,0.8,0.9207841
+T067,TEXT,,audio_only,How much does Gunther say he makes an hour?,Four bucks,Four bucks an hour.,True,True,0.8,0.9207841
+T067,TEXT,,transcript_only,How much does Gunther say he makes an hour?,Four bucks,Four bucks an hour.,True,True,0.8,0.9207841
+T068,TEXT,,audio_and_transcript,"By what year will computers match the human brain, according to what Ross read?",2030,2030,True,True,1.0,1.0
+T068,TEXT,,audio_only,"By what year will computers match the human brain, according to what Ross read?",2030,2030,True,True,1.0,1.0
+T068,TEXT,,transcript_only,"By what year will computers match the human brain, according to what Ross read?",2030,2030,True,True,1.0,1.0
+T069,TEXT,,audio_and_transcript,When will the professional musician play?,On Sunday afternoons,Sunday afternoons,True,True,0.8,0.9690801
+T069,TEXT,,audio_only,When will the professional musician play?,On Sunday afternoons,Sunday afternoon.,True,True,0.4,0.91876835
+T069,TEXT,,transcript_only,When will the professional musician play?,On Sunday afternoons,Sunday afternoons.,True,True,0.8,0.9716092
+T070,TEXT,,audio_and_transcript,What phone number does Chip give?,555-9323,555-9323,True,True,1.0,1.0
+T070,TEXT,,audio_only,What phone number does Chip give?,555-9323,555-932-3,False,False,1.0,0.8872349
+T070,TEXT,,transcript_only,What phone number does Chip give?,555-9323,555-9323,True,True,1.0,1.0
+T071,TEXT,,audio_and_transcript,Which mission does Ross say did not actually land on the moon?,Apollo 8,Apollo 8,True,True,1.0,1.0
+T071,TEXT,,audio_only,Which mission does Ross say did not actually land on the moon?,Apollo 8,Apollo 8,True,True,1.0,1.0
+T071,TEXT,,transcript_only,Which mission does Ross say did not actually land on the moon?,Apollo 8,Apollo 8,True,True,1.0,1.0
+T072,TEXT,,audio_and_transcript,How long has the patient been in a coma?,Five years,Five years.,True,True,1.0,0.98630047
+T072,TEXT,,audio_only,How long has the patient been in a coma?,Five years,The patient has been in a coma for five years.,True,True,0.4,0.8904857
+T072,TEXT,,transcript_only,How long has the patient been in a coma?,Five years,Five years,True,True,1.0,1.0
+T073,TEXT,,audio_and_transcript,About how many phone numbers did Tag get last night?,About 20,20,True,True,0.6666666666666666,0.92006373
+T073,TEXT,,audio_only,About how many phone numbers did Tag get last night?,About 20,20,True,True,0.6666666666666666,0.92006373
+T073,TEXT,,transcript_only,About how many phone numbers did Tag get last night?,About 20,20,True,True,0.6666666666666666,0.92006373
+T074,TEXT,,audio_and_transcript,What event does Kyle have tickets for?,The ballroom dancing finals,Ballroom dancing finals.,True,True,1.0,0.9613151
+T074,TEXT,,audio_only,What event does Kyle have tickets for?,The ballroom dancing finals,ballroom dancing finals,True,True,1.0,0.95824987
+T074,TEXT,,transcript_only,What event does Kyle have tickets for?,The ballroom dancing finals,ballroom dancing finals,True,True,1.0,0.95824987
+test-dia201_utt0-q1,AUDIO,Approved,audio_and_transcript,How many times did the speak pause while speaking?,He paused 3 times,1,False,False,0.0,0.836154
+test-dia201_utt0-q1,AUDIO,Approved,audio_only,How many times did the speak pause while speaking?,He paused 3 times,1,False,False,0.0,0.836154
+test-dia201_utt0-q1,AUDIO,Approved,transcript_only,How many times did the speak pause while speaking?,He paused 3 times,1,False,False,0.0,0.836154
+test-dia201_utt0-q2,BOTH,Approved,audio_and_transcript,Can you list the words the speaker said before taking a brief pause while speaking,"He said ""friend, construction, compartment",This is the unit for you my friend.,False,False,0.16666666666666666,0.84488606
+test-dia201_utt0-q2,BOTH,Approved,audio_only,Can you list the words the speaker said before taking a brief pause while speaking,"He said ""friend, construction, compartment",sturdy construction,False,False,0.28571428571428575,0.83678883
+test-dia201_utt0-q2,BOTH,Approved,transcript_only,Can you list the words the speaker said before taking a brief pause while speaking,"He said ""friend, construction, compartment",This is the unit for you my friend.,False,False,0.16666666666666666,0.84488606
+test-dia205_utt1-q1,BOTH,Revise,audio_and_transcript,What phrase was said when the audience stopped laughing?,"""No way""","Mr.Salty is a sailor, all right, he's got to be, like, thetoughest snack there is.",False,False,0.0,0.8433791
+test-dia205_utt1-q1,BOTH,Revise,audio_only,What phrase was said when the audience stopped laughing?,"""No way""",No way.,True,True,1.0,0.96025884
+test-dia205_utt1-q1,BOTH,Revise,transcript_only,What phrase was said when the audience stopped laughing?,"""No way""",No way!,True,True,1.0,0.9590098
+test-dia210_utt4-q1,AUDIO,Revise,audio_and_transcript,How many people spoke through out the entire conversation?,Only 1 person spoke thoughtout the conversation,one,True,True,0.0,0.8260888
+test-dia210_utt4-q1,AUDIO,Revise,audio_only,How many people spoke through out the entire conversation?,Only 1 person spoke thoughtout the conversation,One person spoke throughout the entire conversation.,True,True,0.5,0.92084026
+test-dia210_utt4-q1,AUDIO,Revise,transcript_only,How many people spoke through out the entire conversation?,Only 1 person spoke thoughtout the conversation,One,True,True,0.0,0.8322948
+test-dia210_utt4-q2,AUDIO,Revise,audio_and_transcript,How did the audience feel while the speaker was talking?,They were laughing so they felt happy,The audience felt amused.,True,True,0.2,0.91327375
+test-dia210_utt4-q2,AUDIO,Revise,audio_only,How did the audience feel while the speaker was talking?,They were laughing so they felt happy,The audience felt amused.,True,True,0.2,0.91327375
+test-dia210_utt4-q2,AUDIO,Revise,transcript_only,How did the audience feel while the speaker was talking?,They were laughing so they felt happy,The audience felt amused.,True,True,0.2,0.91327375
+test-dia210_utt4-q3,AUDIO,Approved,audio_and_transcript,Was the speaker happy while talking?,"No, they were angry",Yes,False,False,0.0,0.85963386
+test-dia210_utt4-q3,AUDIO,Approved,audio_only,Was the speaker happy while talking?,"No, they were angry","Yes, the speaker was happy.",False,False,0.0,0.93851805
+test-dia210_utt4-q3,AUDIO,Approved,transcript_only,Was the speaker happy while talking?,"No, they were angry",No,True,True,0.4,0.86620754
+test-dia222_utt11-q1,TEXT,Revise,audio_and_transcript,Is the speaker excited to fry the chicken leftover they got?,"No, the speaker is talking about making Salmon","No, the speaker is not excited about frying the chicken leftover.",False,False,0.5,0.902466
+test-dia222_utt11-q1,TEXT,Revise,audio_only,Is the speaker excited to fry the chicken leftover they got?,"No, the speaker is talking about making Salmon","No, the speaker is not excited about frying the leftover chicken.",False,False,0.5,0.9028605
+test-dia222_utt11-q1,TEXT,Revise,transcript_only,Is the speaker excited to fry the chicken leftover they got?,"No, the speaker is talking about making Salmon",No,False,False,0.25,0.8508569
+test-dia279_utt14-q1,AUDIO,Approved,audio_and_transcript,How many people spoke in the audio?,There were 2 people in the audio,Two.,True,True,0.0,0.9094775
+test-dia279_utt14-q1,AUDIO,Approved,audio_only,How many people spoke in the audio?,There were 2 people in the audio,Two people spoke in the audio.,True,True,0.5454545454545454,0.94478196
+test-dia279_utt14-q1,AUDIO,Approved,transcript_only,How many people spoke in the audio?,There were 2 people in the audio,Two people spoke in the audio.,True,True,0.5454545454545454,0.94478196
+test-dia279_utt14-q2,BOTH,Approved,audio_and_transcript,What did the first speaker say in the audio?,"The first speaker said ""deal""",Deal.,True,True,0.4,0.918897
+test-dia279_utt14-q2,BOTH,Approved,audio_only,What did the first speaker say in the audio?,"The first speaker said ""deal""",To you.,False,False,0.0,0.88768
+test-dia279_utt14-q2,BOTH,Approved,transcript_only,What did the first speaker say in the audio?,"The first speaker said ""deal""","The first speaker said, ""Deal.""",True,True,1.0,0.9649259
+test-dia279_utt14-q3,BOTH,Approved,audio_and_transcript,What did the second speaker say in the audio?,"The second speaker said ""Monica you really think I should try this phasing out thing?""","The second speaker said, ""Deal. Monica you really think I should try this phasing out thing?""",False,False,0.9655172413793104,0.95846844
+test-dia279_utt14-q3,BOTH,Approved,audio_only,What did the second speaker say in the audio?,"The second speaker said ""Monica you really think I should try this phasing out thing?""","The second speaker said, ""Monica, you really think I should try this phasing out thing.""",True,True,1.0,0.9779379
+test-dia279_utt14-q3,BOTH,Approved,transcript_only,What did the second speaker say in the audio?,"The second speaker said ""Monica you really think I should try this phasing out thing?""",Deal.,False,False,0.0,0.86984277
+test-dia279_utt14-q4,AUDIO,Revise,audio_and_transcript,What is the gender of the first and second speaker in this conversation?,The first speaker is female and the second speaker is male,"The first speaker is male, and the second speaker is female.",False,False,1.0,0.9819655
+test-dia279_utt14-q4,AUDIO,Revise,audio_only,What is the gender of the first and second speaker in this conversation?,The first speaker is female and the second speaker is male,"The first speaker is male, and the second speaker is female.",False,False,1.0,0.9819655
+test-dia279_utt14-q4,AUDIO,Revise,transcript_only,What is the gender of the first and second speaker in this conversation?,The first speaker is female and the second speaker is male,"The first speaker is male, and the second speaker is female.",False,False,1.0,0.9819655

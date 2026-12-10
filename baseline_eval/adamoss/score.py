@@ -20,10 +20,22 @@ from bert_score import score as bert_score
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from adamoss.metrics import mcnemar_exact, token_f1, wilson_interval
-from adamoss.prompts import JUDGE_SYSTEM_PROMPT, JUDGE_TEMPLATE, SETTINGS
+from adamoss.prompts import (
+    AUDIO_AND_TRANSCRIPT,
+    AUDIO_ONLY,
+    JUDGE_SYSTEM_PROMPT,
+    JUDGE_TEMPLATE,
+    SETTINGS,
+    TRANSCRIPT_ONLY,
+)
 
 SUBSETS = {"all": lambda df: df, "approved": lambda df: df[df["review_status"] == "Approved"]}
 QUESTION_TYPES = ("ALL", "TEXT", "AUDIO", "BOTH")
+SETTINGS_BY_QUESTION_TYPE = {
+    "TEXT": TRANSCRIPT_ONLY,
+    "AUDIO": AUDIO_ONLY,
+    "BOTH": AUDIO_AND_TRANSCRIPT,
+}
 KEY = ["qid", "setting"]
 
 
@@ -92,31 +104,38 @@ def apply_overrides(df: pd.DataFrame, path: Path) -> pd.DataFrame:
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
     """Compute one row of metrics per subset, question type and setting."""
+    groups = list(itertools.product(QUESTION_TYPES, SETTINGS))
+    if "route_correct" in df.columns:
+        groups.append(("ALL", "ALL"))
+
     rows = []
     for subset, select in SUBSETS.items():
-        for question_type, setting in itertools.product(QUESTION_TYPES, SETTINGS):
-            group = select(df)
-            group = group[group["setting"] == setting]
+        subset_rows = select(df)
+        for question_type, setting in groups:
+            group = subset_rows
+            if setting != "ALL":
+                group = group[group["setting"] == setting]
             if question_type != "ALL":
                 group = group[group["question_type"] == question_type]
-            if group.empty:
+            if group.empty and setting != "ALL":
                 continue
             low, high = wilson_interval(int(group["correct"].sum()), len(group))
-            rows.append(
-                {
-                    "subset": subset,
-                    "question_type": question_type,
-                    "setting": setting,
-                    "n": len(group),
-                    "judge_accuracy": group["correct"].mean(),
-                    "ci95_low": low,
-                    "ci95_high": high,
-                    "token_f1": group["token_f1"].mean(),
-                    "bertscore_f1": group["bertscore_f1"].mean(),
-                    "mean_input_tokens": group["input_tokens"].mean(),
-                    "mean_latency_s": group["latency_s"].mean(),
-                }
-            )
+            metrics = {
+                "subset": subset,
+                "question_type": question_type,
+                "setting": setting,
+                "n": len(group),
+                "judge_accuracy": group["correct"].mean(),
+                "ci95_low": low,
+                "ci95_high": high,
+                "token_f1": group["token_f1"].mean(),
+                "bertscore_f1": group["bertscore_f1"].mean(),
+                "mean_input_tokens": group["input_tokens"].mean(),
+                "mean_latency_s": group["latency_s"].mean(),
+            }
+            if setting == "ALL":
+                metrics["routing_accuracy"] = group["route_correct"].mean()
+            rows.append(metrics)
     return pd.DataFrame(rows)
 
 
@@ -156,6 +175,13 @@ def main() -> None:
     args = parser.parse_args()
 
     predictions = read_jsonl(args.run_dir / "predictions.jsonl").fillna({"prediction": ""})
+    is_router_run = "router" in predictions.columns
+    if is_router_run:
+        if predictions["router"].fillna("").eq("").any():
+            parser.error("predictions.jsonl mixes rows with and without a router")
+        annotated_settings = predictions["question_type"].map(SETTINGS_BY_QUESTION_TYPE)
+        predictions["route_correct"] = predictions["setting"].eq(annotated_settings)
+
     df = predictions.merge(run_judge(predictions, args.run_dir, args.judge_model), on=KEY, validate="one_to_one")
     df = apply_overrides(df, args.run_dir / "judge_overrides.csv")
 
@@ -164,6 +190,8 @@ def main() -> None:
 
     columns = ["qid", "question_type", "review_status", "setting", "question", "gold_answer", "prediction",
                "correct", "judge_correct", "token_f1", "bertscore_f1"]  # fmt: skip
+    if is_router_run:
+        columns.extend(["router", "route_correct"])
     df[columns].sort_values(KEY).to_csv(args.run_dir / "per_example.csv", index=False)
 
     summary = summarize(df)

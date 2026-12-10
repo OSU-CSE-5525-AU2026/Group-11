@@ -9,7 +9,9 @@ The main idea is that different questions may require different input modalities
 - **AUDIO**: acoustic or paralinguistic information is needed.
 - **BOTH**: the answer requires complementary information from both the transcript and the audio.
 
-Our goal is to build a small controlled QA dataset that can be used to test whether a router can correctly choose between **TEXT, AUDIO, and BOTH** for each query. The dataset will later support modality-ablation experiments and adaptive routing experiments.
+Our goal is to build a controlled QA dataset that can be used to test whether a router can correctly choose between **TEXT, AUDIO, and BOTH** for each query. The dataset supports modality-ablation experiments and adaptive routing experiments.
+
+For setup and instructions to reproduce the baseline experiments, see the [baseline evaluation guide](baseline_eval/README.md#reproducing).
 
 ## Source Dataset
 
@@ -28,7 +30,7 @@ This allows every question to be traced back to the original data.
 
 Each team member first selected one modality category and created a set of questions from MELD samples. Questions were designed to have a clear gold answer and an intended modality requirement.
 
-The construction table contains **17 columns**:
+The original construction table used these fields:
 
 1. `example_id` – unique ID for the constructed QA example  
 2. `split` – MELD split (`train`, `dev`, or `test`)  
@@ -48,6 +50,8 @@ The construction table contains **17 columns**:
 16. `reviewed_by` – teammate who reviewed the question  
 17. `reviewer_notes` – comments or suggested revisions from the reviewer  
 
+The [unified QA CSV](baseline_eval/data/meld_qa.csv) contains 231 questions. Its first column holds the example IDs, and `qa_set` identifies the original baseline or expansion. Evaluation uses `question_type_corrected` when a revised label is available and `question_type` otherwise.
+
 ## Question-Type Guidelines
 
 ### TEXT
@@ -63,7 +67,7 @@ Gold answers do not have to come directly from an existing MELD label. Human-der
 
 ## Review Process
 
-After question construction, each set was reviewed by another team member. Reviewers checked the following criteria:
+Team members used the following criteria to review questions from the original set:
 
 1. **Gold Answer Reliability**  
    The answer should be clear, specific, and reasonably reproducible by another reviewer.
@@ -87,34 +91,29 @@ Reviewers recorded feedback in `reviewer_notes` and updated `review_status` when
 
 ## Next Step
 
-The reviewed QA dataset will be used for a controlled modality-ablation experiment under three inference conditions:
+The modality-ablation baseline evaluates every question under three inference conditions:
 
 - Transcript Only
 - Audio Only
 - Audio + Transcript
 
-These results will be used to test whether different question types show different modality requirements and, later, whether an adaptive router can achieve a better accuracy-efficiency tradeoff than fixed modality strategies.
+The next step is to compare the accuracy and cost of adaptive routers against these fixed-modality baselines.
 
 ## Modality-Ablation Baseline Results
 
-We ran this experiment on the 81-question version of the dataset with two audio LLMs, **Qwen2.5-Omni-7B** and **Gemma 4 E4B** (`google/gemma-4-E4B-it`). Every question was asked in all three conditions, and answers were graded against the gold answer by an LLM judge (Qwen2-7B-Instruct), with clear judge errors corrected by hand. The table shows correct answers out of the total, split by the question's `question_type_corrected` label.
+We ran the baseline on all **231 questions** with **Qwen2.5-Omni-7B** and **Gemma 4 E4B** (`google/gemma-4-E4B-it`). Each model produced 693 answers. Qwen2-7B-Instruct graded each answer against the gold answer. The table reports the original judge verdicts for these runs.
 
 | Question type | Model | Transcript Only | Audio Only | Audio + Transcript |
 | --- | --- | --- | --- | --- |
-| TEXT (26) | Qwen | 25 | 22 | 25 |
-| | Gemma | 25 | 19 | 25 |
-| AUDIO (28) | Qwen | 14 | 15 | 16 |
-| | Gemma | 8 | 12 | 12 |
-| BOTH (27) | Qwen | 14 | 12 | 12 |
-| | Gemma | 12 | 12 | 15 |
-| All (81) | Qwen | 53 | 49 | 53 |
-| | Gemma | 45 | 43 | 52 |
+| TEXT (76) | Qwen | 75 | 66 | 75 |
+| | Gemma | 74 | 62 | 74 |
+| AUDIO (78) | Qwen | 45 | 49 | 50 |
+| | Gemma | 42 | 41 | 41 |
+| BOTH (77) | Qwen | 42 | 34 | 41 |
+| | Gemma | 35 | 32 | 31 |
+| All (231) | Qwen | 162 | 149 | 166 |
+| | Gemma | 151 | 135 | 146 |
 
-Main findings:
+With transcript only, both models answered a higher share of `TEXT` questions correctly than `AUDIO` questions. With both inputs, Qwen answered four more questions correctly than with transcript only, and Gemma answered five fewer. The paired tests for these two changes yielded p-values of 0.5034 and 0.4869, respectively.
 
-- **Without audio, both models do much worse on AUDIO questions than on TEXT questions** (transcript only: 25/26 on TEXT vs 14/28 and 8/28 on AUDIO), which supports the idea that these questions need audio.
-- **Giving the audio does not fully close the gap:** AUDIO questions reach only 15/28 and 12/28 with audio alone, so they are also hard in general.
-- **Without the transcript, TEXT accuracy drops,** mostly because the models mishear names and words.
-- **Having both modalities helps Gemma** (52/81 vs 45/81 transcript only) **but not Qwen.**
-
-With about 27 questions per type, most differences are not statistically significant. Code, per-question outputs, confidence intervals, significance tests and instructions for rerunning are in [`baseline_eval/`](baseline_eval/README.md).
+The [baseline evaluation guide](baseline_eval/README.md#full-dataset-231-questions) has confidence intervals, per-question outputs, and instructions for rerunning. The [historical 81-question results](baseline_eval/README.md#historical-81-question-results) include manual corrections to judge verdicts.

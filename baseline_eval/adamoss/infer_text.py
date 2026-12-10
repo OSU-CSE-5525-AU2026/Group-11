@@ -14,7 +14,7 @@ Predictions are written in the same format as ``adamoss.infer`` (setting
 ``transcript_only``), so ``adamoss.score`` works on the run directory unchanged. Finished
 questions are skipped on restart, so an interrupted job resumes.
 
-    python -m adamoss.infer_text --run-dir results/qwen2.5-7b-instruct --model-id Qwen/Qwen2.5-7B-Instruct
+    python -m adamoss.infer_text --run-dir results/baselines/qwen2.5-7b-instruct --model-id Qwen/Qwen2.5-7B-Instruct
 """
 
 from __future__ import annotations

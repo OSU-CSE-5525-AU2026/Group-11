@@ -5,7 +5,7 @@ recognizer heard, so this is an audio-only baseline built from a text-only model
 use tone or other paralinguistic cues, which the audio LLMs may. Predictions use the
 ``audio_only`` setting, so ``adamoss.score`` works on the run directory unchanged.
 
-    python -m adamoss.infer_asr --run-dir results/whisper-qwen2.5-7b --llm-id Qwen/Qwen2.5-7B-Instruct
+    python -m adamoss.infer_asr --run-dir results/baselines/whisper-qwen2.5-7b --llm-id Qwen/Qwen2.5-7B-Instruct
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import time
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from adamoss.data import QAExample, load_examples
+from adamoss.data import MELD_DATA_ROOT, QAExample, load_examples
 from adamoss.infer_text import ANSWERERS, KINDS, infer_kind
 from adamoss.prepare_audio import SAMPLE_RATE
 from adamoss.prompts import AUDIO_ONLY
@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument("--asr-id", default="openai/whisper-large-v3-turbo")
     parser.add_argument("--kind", choices=KINDS, help="How to run the answering model; guessed from the id if omitted")
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
-    parser.add_argument("--audio-dir", type=Path, default=Path("data/audio"))
+    parser.add_argument("--audio-dir", type=Path, default=MELD_DATA_ROOT / "audio")
     parser.add_argument("--max-new-tokens", type=int, default=64)
     parser.add_argument("--limit", type=int, help="Only use the first N questions (for smoke tests)")
     args = parser.parse_args()
