@@ -41,5 +41,7 @@ torch.cuda.synchronize()
 print(f"CUDA check passed on {torch.cuda.get_device_name(0)}")
 PY
 
-python -m adamoss.infer --run-model --run-dir "$RUN_DIR" --model-id "$MODEL_ID" "${LIMIT_ARGS[@]}"
+# All three settings run by default. To run fewer, set SETTINGS when submitting:
+#   SETTINGS=audio_and_transcript sbatch slurm/run_eval.sbatch <run-name> <model-id>
+python -m adamoss.infer --run-model --run-dir "$RUN_DIR" --model-id "$MODEL_ID" "${LIMIT_ARGS[@]}" ${SETTINGS:+--settings $SETTINGS}
 python -m adamoss.score --run-dir "$RUN_DIR"
