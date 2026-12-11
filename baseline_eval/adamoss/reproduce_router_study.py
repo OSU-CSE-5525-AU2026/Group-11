@@ -19,7 +19,9 @@ BENCHMARK_DIR = Path(__file__).resolve().parents[1]
 STUDY_DIR = BENCHMARK_DIR / "results" / "router_study"
 
 
-def reproduce(decisions_path: Path, output_dir: Path) -> None:
+def reproduce(
+    decisions_path: Path, output_dir: Path, three_way_decisions_path: Path | None = None,
+) -> None:
     decisions = pd.read_csv(decisions_path, dtype={"qid": str}).set_index("qid", verify_integrity=True)
     reference = pd.Series({
         example.qid: example.question_type
@@ -44,6 +46,18 @@ def reproduce(decisions_path: Path, output_dir: Path) -> None:
     }
     if not decisions["audio_gate_route"].isin(("TEXT", "BOTH")).all():
         raise ValueError("The archived gate must choose TEXT or BOTH.")
+
+    if three_way_decisions_path is not None:
+        three_way = pd.read_csv(three_way_decisions_path, dtype={"qid": str})
+        if three_way["qid"].duplicated().any() or set(three_way["qid"]) != set(reference.index):
+            raise ValueError("Three-way decisions must contain each benchmark question once.")
+        three_way = three_way.set_index("qid").reindex(reference.index)
+        if not reference.eq(three_way["annotated_route"]).all():
+            raise ValueError("Three-way annotations disagree with the QA dataset.")
+        routes = three_way["predicted_route"]
+        policies["acoustic_lexical_three_way"] = routes
+        policies["matched_gate_text_audio"] = routes.where(routes.eq("TEXT"), "AUDIO")
+        policies["matched_gate_text_both"] = routes.where(routes.eq("TEXT"), "BOTH")
 
     comparisons = []
     opportunity_summaries = []
@@ -101,9 +115,13 @@ def reproduce(decisions_path: Path, output_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--decisions", type=Path, default=STUDY_DIR / "route_decisions.csv")
+    parser.add_argument(
+        "--three-way-decisions", type=Path,
+        help="Include a saved three-way policy and two controls with the same audio decisions.",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    reproduce(args.decisions, args.output_dir)
+    reproduce(args.decisions, args.output_dir, args.three_way_decisions)
 
 
 if __name__ == "__main__":

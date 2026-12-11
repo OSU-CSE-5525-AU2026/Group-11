@@ -12,7 +12,7 @@ from time import perf_counter
 from adamoss.data import MELD_DATA_ROOT, load_examples
 from adamoss.infer import BASELINE_DIRS, DEFAULT_MODEL_ID, load_answerer
 from adamoss.prompts import SETTINGS_BY_ROUTE, TRANSCRIPT_ONLY
-from adamoss.routers import DEFAULT_ROUTER_MODEL_ID, ZERO_SHOT_METHOD, ZeroShotRouter
+from adamoss.routers import DEFAULT_ROUTER_MODEL_ID, build_zero_shot_router
 
 
 POLICIES = ("always-text", "always-both", "zero-shot")
@@ -48,6 +48,10 @@ def main():
     parser.add_argument("--model-id", choices=tuple(BASELINE_DIRS), default=DEFAULT_MODEL_ID)
     parser.add_argument("--router-model-id", default=DEFAULT_ROUTER_MODEL_ID)
     parser.add_argument("--router-device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument(
+        "--router-audio-route", choices=("AUDIO", "BOTH"),
+        help="Use the legacy binary gate with this fixed positive route. Omit for three-way routing.",
+    )
     parser.add_argument("--qa-csv", type=Path, default=Path("data/meld_qa.csv"))
     parser.add_argument("--audio-dir", type=Path, default=MELD_DATA_ROOT / "audio")
     parser.add_argument("--limit", type=int, help="Random sample size; defaults to all questions")
@@ -77,7 +81,9 @@ def main():
             parser.error(f"Missing MELD WAV: {wav}. Run adamoss.prepare_audio first.")
 
     args.output_dir.mkdir(parents=True, exist_ok=False)
-    router = ZeroShotRouter(args.router_model_id, args.router_device)
+    router, router_method = build_zero_shot_router(
+        args.router_model_id, args.router_device, args.router_audio_route
+    )
     answerer = load_answerer(args.model_id, args.max_new_tokens)
     synchronize = torch.cuda.synchronize
 
@@ -111,7 +117,8 @@ def main():
     metadata = {
         "model_id": args.model_id,
         "router_model_id": args.router_model_id,
-        "router_method": ZERO_SHOT_METHOD,
+        "router_method": router_method,
+        "router_audio_route": args.router_audio_route,
         "router_device": args.router_device,
         "gpu": torch.cuda.get_device_name(),
         "host": platform.node(),
