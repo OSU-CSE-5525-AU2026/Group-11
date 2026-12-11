@@ -1,0 +1,9 @@
+subset,question_type,setting,n,judge_accuracy,ci95_low,ci95_high,token_f1,bertscore_f1,mean_input_tokens,mean_latency_s
+all,ALL,audio_only,231,0.5455,0.4810,0.6084,0.4237,0.9094,73.7056,0.3290
+all,TEXT,audio_only,76,0.9079,0.8219,0.9547,0.6632,0.9369,75.7500,0.2057
+all,AUDIO,audio_only,78,0.3462,0.2501,0.4567,0.2363,0.8955,66.6795,0.2761
+all,BOTH,audio_only,77,0.3896,0.2884,0.5013,0.3772,0.8962,78.8052,0.5042
+approved,ALL,audio_only,46,0.6304,0.4860,0.7548,0.5371,0.9195,73.1087,0.3512
+approved,TEXT,audio_only,20,0.9000,0.6990,0.9721,0.7169,0.9324,72.0500,0.2676
+approved,AUDIO,audio_only,10,0.5000,0.2366,0.7634,0.2832,0.9082,68.6000,0.3132
+approved,BOTH,audio_only,16,0.3750,0.1848,0.6136,0.4711,0.9104,77.2500,0.4793
