@@ -1,0 +1,31 @@
+model,group,method,variant,correct,sd,tflops,compute_pct_of_both,vs_always_drop_audio
+Qwen2.5-Omni-7B,Naive,Always drop audio,,162.0,0.0,1.311,40.657,0.0
+Qwen2.5-Omni-7B,Naive,Always drop transcript,,149.0,0.0,2.884,89.436,-13.0
+Qwen2.5-Omni-7B,Naive,Drop one at random,,155.5,0.0,2.097,65.047,-6.5
+Qwen2.5-Omni-7B,Naive,Keep both,,166.0,0.0,3.224,100.0,4.0
+Qwen2.5-Omni-7B,No probe,Annotation oracle,,165.0,0.0,2.36,73.203,3.0
+Qwen2.5-Omni-7B,No probe,TF-IDF router,,165.0,0.0,2.572,79.754,3.0
+Qwen2.5-Omni-7B,No probe,Length threshold,"[drop-audio, lambda=0.0]",168.8,2.36,2.597,80.557,6.8
+Qwen2.5-Omni-7B,Attention,Drop weaker,"question/per token, transcript-audio-question",162.6,0.8,2.956,91.666,0.6
+Qwen2.5-Omni-7B,Attention,Attention threshold,"[drop-audio, lambda=0.05]",168.7,1.73,2.453,76.075,6.7
+Qwen2.5-Omni-7B,Reference,Best single modality per question,,181.0,0.0,1.408,43.656,19.0
+Gemma 4 E4B,Naive,Always drop audio,,151.0,0.0,0.801,44.986,0.0
+Gemma 4 E4B,Naive,Always drop transcript,,135.0,0.0,1.579,88.725,-16.0
+Gemma 4 E4B,Naive,Drop one at random,,143.0,0.0,1.19,66.856,-8.0
+Gemma 4 E4B,Naive,Keep both,,146.0,0.0,1.78,100.0,-5.0
+Gemma 4 E4B,No probe,Annotation oracle,,146.0,0.0,1.321,74.221,-5.0
+Gemma 4 E4B,No probe,TF-IDF router,,144.0,0.0,1.432,80.473,-7.0
+Gemma 4 E4B,No probe,Length threshold,"[drop-audio, lambda=0.1]",150.6,0.8,0.802,45.065,-0.4
+Gemma 4 E4B,Attention,Drop weaker,"last/per token, transcript-audio-question",150.1,1.22,1.806,101.455,-0.9
+Gemma 4 E4B,Attention,Attention threshold,"[drop-audio, lambda=0.2]",151.0,0.0,0.904,50.767,0.0
+Gemma 4 E4B,Reference,Best single modality per question,,170.0,0.0,0.852,47.84,19.0
+Qwen2-Audio-7B,Naive,Always drop audio,,152.0,0.0,1.414,26.102,0.0
+Qwen2-Audio-7B,Naive,Always drop transcript,,140.0,0.0,5.028,92.79,-12.0
+Qwen2-Audio-7B,Naive,Drop one at random,,146.0,0.0,3.221,59.447,-6.0
+Qwen2-Audio-7B,Naive,Keep both,,149.0,0.0,5.419,100.0,-3.0
+Qwen2-Audio-7B,No probe,Annotation oracle,,154.0,0.0,3.853,71.102,2.0
+Qwen2-Audio-7B,No probe,TF-IDF router,,149.0,0.0,4.253,78.482,-3.0
+Qwen2-Audio-7B,No probe,Length threshold,"[drop-audio, lambda=0.1]",151.4,1.11,1.64,30.261,-0.6
+Qwen2-Audio-7B,Attention,Drop weaker,"question/per token, model default",147.7,1.73,5.693,105.058,-4.3
+Qwen2-Audio-7B,Attention,Attention threshold,"[drop-audio, lambda=0.0]",154.6,2.06,7.269,134.144,2.6
+Qwen2-Audio-7B,Reference,Best single modality per question,,178.0,0.0,1.809,33.38,26.0

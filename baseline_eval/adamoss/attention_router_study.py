@@ -17,8 +17,7 @@ had to run. Cost is in FLOPs per question, from a ``--count-flops`` baseline run
 
 Thresholds, the layer and the share variant are chosen by repeated, stratified
 cross-validation, since only 231 questions exist. ``--lambdas`` trades accuracy for
-FLOPs during that selection. A logistic regression on the same attention features
-(alone and with the TF-IDF router's probabilities) is cross-validated the same way.
+FLOPs during that selection.
 
 Length control: in this dataset, transcript and clip length alone predict the
 annotated modality. The same rules are therefore also fitted on token counts
@@ -38,10 +37,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import RepeatedStratifiedKFold
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 from adamoss.attention_probe import SPANS
 from adamoss.attention_signal import audio_share
@@ -153,10 +149,6 @@ class Study:
                 best_score, best = score[index], (name, layer, *pairs[index])
         return best
 
-    # ---- learned rule --------------------------------------------------------------------------
-    def attention_features(self, max_layer: int) -> np.ndarray:
-        return np.concatenate([share[:, : max_layer + 1] for share in self.shares.values()], axis=1)
-
 
 def cross_validate(study: Study, fit_predict, repeats: int, seed: int) -> tuple[list[np.ndarray], list[np.ndarray]]:
     """Return out-of-fold routes and probe FLOPs, one vector each per repeat.
@@ -249,7 +241,7 @@ def main() -> None:
 
     questions = {e.qid: e.question for e in load_examples(args.qa_csv)}
     question_text = [questions[qid] for qid in study.qids]
-    tfidf_proba, tfidf_routes = tfidf_probabilities(args.tfidf_artifact, question_text)
+    _, tfidf_routes = tfidf_probabilities(args.tfidf_artifact, question_text)
     rows.append(summarize(study, "tfidf_logistic_regression", [tfidf_routes]))
     best_possible = np.where(study.correct[:, TEXT], TEXT, np.where(study.correct[:, AUDIO], AUDIO, BOTH))
     rows.append(summarize(study, "post_hoc_cheapest_correct (ceiling)", [best_possible]))
@@ -274,30 +266,6 @@ def main() -> None:
             ))
             chosen.extend({"source": source, "rule": allowed, "lambda": lam, "bank": f[0], "column": f[1],
                            "t_low": f[2], "t_high": f[3]} for f in fits)
-
-    # Logistic regression on annotation labels, cross-validated with the same folds.
-    no_probe = np.zeros(n)
-    feature_sets = {"length": (study.lengths, no_probe), "length + tfidf": (np.hstack([study.lengths, tfidf_proba]), no_probe)}
-    for max_layer in sorted({study.num_layers // 4 - 1, study.num_layers // 2 - 1, study.num_layers - 1}):
-        attention = study.attention_features(max_layer)
-        cost = study.probe_flops[:, max_layer]
-        feature_sets[f"attention 0-{max_layer}"] = (attention, cost)
-        feature_sets[f"attention 0-{max_layer} + length"] = (np.hstack([attention, study.lengths]), cost)
-        feature_sets[f"attention 0-{max_layer} + length + tfidf"] = (np.hstack([attention, study.lengths, tfidf_proba]), cost)
-    # Two training targets: the annotated route, and the outcome target (the cheapest
-    # setting whose answer was graded correct, or transcript-only when none was).
-    outcome_labels = np.where(study.correct[:, TEXT], TEXT, np.where(study.correct[:, BOTH], BOTH,
-                              np.where(study.correct[:, AUDIO], AUDIO, TEXT)))
-    for target, labels in (("annotation", study.labels), ("outcome", outcome_labels)):
-        for name, (features, cost) in feature_sets.items():
-
-            def fit_predict(train, test, features=features, cost=cost, labels=labels):
-                model = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=2000))
-                model.fit(features[train], labels[train])
-                return model.predict(features[test]), cost[test]
-
-            routings, probes = cross_validate(study, fit_predict, args.repeats, args.seed)
-            rows.append(summarize(study, f"logreg-{target}[{name}]", routings, probes))
 
     output_dir = args.output_dir / args.model_key
     output_dir.mkdir(parents=True, exist_ok=True)

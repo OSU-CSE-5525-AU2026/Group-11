@@ -119,15 +119,20 @@ def main() -> None:
                 add("drop weaker, fixed layer", keep[:, layer], probe_cost[:, layer], query=query, norm=norm, layer=layer)
             # Layer chosen on training folds, scored on held-out folds.
             right = np.where(keep, correct[:, [1]], correct[:, [0]])  # [n, layer]
-            totals, chosen = np.zeros(args.repeats), []
+            totals, flops, chosen = np.zeros(args.repeats), np.zeros(args.repeats), []
             for fold, (train, test) in enumerate(splitter.split(np.zeros(n), probe["question_type"])):
                 layer = int(right[train].mean(0).argmax())
                 chosen.append(layer)
                 totals[fold // 5] += right[test, layer].sum()
+                kept = keep[test, layer].astype(int)
+                flops[fold // 5] += (cost[test, kept] + probe_cost[test, layer]).sum()
+            mean_flops = flops.mean() / n
             rows.append({
                 "rule": "drop weaker, layer chosen by CV", "query": query, "norm": norm,
                 "correct": round(float(totals.mean()), 2), "correct_sd": round(float(totals.std()), 2),
                 "layer": pd.Series(chosen).mode()[0],
+                "mean_tflops": round(float(mean_flops) / 1e12, 4),
+                "flops_saved_vs_both": round(1 - float(mean_flops) / cost[:, 2].mean(), 4),
             })
 
     table = pd.DataFrame(rows)

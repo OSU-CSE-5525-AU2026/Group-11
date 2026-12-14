@@ -19,8 +19,12 @@ selection. Here the selection is a whole modality.
 - Per-token attention is decided mostly by length. The transcript is about 17 tokens
   and the audio about 110, so per token the transcript always wins.
 - The probe costs more compute than it saves. The rule has to run the audio encoder
-  and the decoder on the full prompt before it can decide. That makes every
-  attention rule 17–84% *more* expensive than simply keeping both modalities.
+  and the decoder on the full prompt before it can decide. Probing all layers makes
+  the rule 17–84% *more* expensive than simply keeping both modalities. Probing
+  fewer layers is cheaper, but no attention method gets close to the cost of
+  always dropping the audio.
+
+Section 7 compares every method on accuracy and compute in one figure.
 
 ## 1. Method
 
@@ -305,8 +309,8 @@ last prompt token and the model's default order. The *audio share* is
 - The objective is correct answers minus λ × relative FLOPs.
 - *Rerun* charges the probe plus a fresh request. *Resume* lets a keep-both decision
   continue from layer *r* without paying for those layers twice.
-- Controls: the same rules on token counts alone (free, known before any model
-  runs), and logistic regressions.
+- Control: the same rules on token counts alone (free, known before any model
+  runs).
 
 **There is a signal for the annotation.** ROC AUC of the best layer and variant,
 against a 95% shuffled-label null of about 0.62:
@@ -330,7 +334,7 @@ relative to keep-both.
 | Always drop audio | 162 (saves 59%) | **151** (55%) | 152 (74%) |
 | Keep both | 166 (0%) | 146 (0%) | 149 (0%) |
 | Annotation Oracle | 165 (27%) | 146 (26%) | 154 (29%) |
-| TF-IDF logistic regression | 165 (20%) | 144 (20%) | 149 (22%) |
+| TF-IDF router (existing) | 165 (20%) | 144 (20%) | 149 (22%) |
 | Best attention threshold rule | 168.7 ± 1.7, λ=0.05 (24% / 29%) | 151.0 ± 0.0, λ=0.2 (49%) | 154.6 ± 2.1, λ=0 (−34% / −7%) |
 | Best length threshold rule | 167.7 ± 1.1, λ=0.05 (**50%**) | 150.6 ± 0.8, λ=0.2 (55%) | 151.4 ± 1.1, λ=0.1 (70%) |
 | Cheapest correct setting (ceiling) | 183 (44%) | 177 (38%) | 186 (50%) |
@@ -341,12 +345,55 @@ relative to keep-both.
   saves twice the compute.
 - Gemma's best attention rule learns to always drop the audio.
 - Qwen2-Audio's best attention rule costs *more* than keeping both.
-- Logistic regressions trained on the cheapest correct setting route everything to
-  the transcript, for every feature set.
 
 The complete tables are in `results/attention_router/<model>/policy_comparison.csv`.
 
-## 7. Why it does not work
+## 7. All methods side by side
+
+The figure and table below compare every method we tried, for all three models,
+on accuracy and compute. Each method shows its best variant (the layer set, λ,
+query, comparison and prompt order with the most correct answers). That choice was
+made after seeing the cross-validated results, so it flatters the methods with many
+variants, which are the attention-based ones. Compute is mean FLOPs per question as
+a percentage of keeping both modalities, and includes the probe and the rerun.
+
+![All methods compared](results/comparison/comparison.png)
+
+Correct answers out of 231 (compute as % of keep-both):
+
+| Group | Method | Qwen2.5-Omni | Gemma 4 E4B | Qwen2-Audio |
+| --- | --- | ---: | ---: | ---: |
+| Naive | Always drop audio | 162 (41%) | **151** (45%) | 152 (26%) |
+| Naive | Always drop transcript | 149 (89%) | 135 (89%) | 140 (93%) |
+| Naive | Drop one at random | 155.5 (65%) | 143 (67%) | 146 (59%) |
+| Naive | Keep both | 166 (100%) | 146 (100%) | 149 (100%) |
+| No probe | Annotation oracle | 165 (73%) | 146 (74%) | 154 (71%) |
+| No probe | TF-IDF router | 165 (80%) | 144 (80%) | 149 (79%) |
+| No probe | Length threshold | **168.8** ± 2.4 (81%) | 150.6 ± 0.8 (45%) | 151.4 ± 1.1 (30%) |
+| Attention | Drop weaker | 162.6 ± 0.8 (92%) | 150.1 ± 1.2 (101%) | 147.7 ± 1.7 (105%) |
+| Attention | Attention threshold | 168.7 ± 1.7 (76%) | 151.0 ± 0.0 (51%) | **154.6** ± 2.1 (134%) |
+| Reference | Best single modality per question | 181 (44%) | 170 (48%) | 178 (33%) |
+
+How to read it:
+
+- **Always drop audio is the cheapest policy for every model**, at 26–45% of the
+  compute of keeping both. Only the ceiling is cheaper, and the ceiling needs to know
+  the answers.
+- **The drop-weaker rule is at or below always-drop-audio on accuracy** and costs
+  about as much as keeping both, because it must run the full probe first.
+- **The best accuracies are within noise of free baselines.**
+  - Qwen2.5-Omni: the attention threshold (168.7) ties the length threshold
+    (168.8), which needs no model at all.
+  - Qwen2-Audio: the attention threshold (154.6) is 2.6 above always-drop-audio,
+    but it is not significant (McNemar p = 0.52 against keep-both) and it costs
+    134% of keep-both against 26% for always-drop-audio.
+- **No method closes much of the gap to the ceiling.** The best method recovers at most 7 of
+  the 19–26 questions that a perfect drop-one rule would gain.
+
+The table is in `results/comparison/comparison.csv`, which also lists the variant
+chosen for each method.
+
+## 8. Why it does not work
 
 1. **Position bias.** Attention mass is concentrated near the query, so the
    modality next to the question wins. Section 5 shows the decision flipping with
@@ -371,12 +418,12 @@ between the *rerun* and *resume* columns. That is not enough to beat
 always-drop-audio, so we did not build it. `AttentionRouter` in
 `adamoss/routers.py` remains a stub.
 
-## 8. Caveats
+## 9. Caveats
 
 - n = 231. Differences of about ±3 questions are within noise. The CV standard
   deviations are 1–3 questions.
-- Qwen2-Audio was graded by the LLM judge only. Unlike the other two models, it
-  has no manually reviewed `judge_overrides.csv`.
+- All three models were graded by the LLM judge (Qwen2-7B-Instruct) only, without
+  manual corrections.
 - The prompt order was changed only for the probe. We did not test whether
   *answering* with both modalities in the T, A, Q order changes accuracy.
 - Attention weights are taken from the eager implementation. They show where
@@ -385,7 +432,7 @@ always-drop-audio, so we did not build it. `AttentionRouter` in
 - The example figures use three hand-picked questions to illustrate the
   mechanism. The tables in sections 3 and 6 are the evidence.
 
-## 9. Reproduce
+## 10. Reproduce
 
 Run from `baseline_eval/`, with `MELD_DATA_ROOT` pointing at a folder that contains
 `MELD.Raw/`, and `HF_HUB_OFFLINE=1` once the models are cached.
@@ -410,11 +457,14 @@ python -m adamoss.attention_router_study --model-key qwen2-audio
 python -m adamoss.attention_examples --model-id Qwen/Qwen2.5-Omni-7B --layout audio-first \
     --qids T062 A068 AT028 --output results/attention_examples/qwen-audio-first.json
 python -m adamoss.plot_attention_examples --examples-dir results/attention_examples
+
+# All methods side by side (CPU, after the probes and router studies):
+python -m adamoss.compare_methods
 ```
 
 On OSC, `--account=PAS2836 --clusters=ascend --partition=nextgen` worked when the
 default queue was busy. Probing takes about 25 min for Qwen2.5-Omni and 63 min for
-Gemma on one H100.
+Gemma on one A100.
 
 | File | Contents |
 | --- | --- |
@@ -422,12 +472,14 @@ Gemma on one H100.
 | `adamoss/attention_probe.py` | Attention per span, layer and head, plus probe FLOPs; `--layout` sets the prompt order |
 | `adamoss/drop_weaker.py` | The drop-weaker rule against naive dropping |
 | `adamoss/attention_signal.py` | AUC per layer, permutation null, length control |
-| `adamoss/attention_router_study.py` | Cross-validated threshold and logistic routers, FLOP accounting |
+| `adamoss/attention_router_study.py` | Cross-validated threshold routers, FLOP accounting |
 | `adamoss/attention_examples.py` | Token-level attention for chosen questions |
 | `adamoss/plot_attention_examples.py` | The example figures and `example_scores.csv` |
 | `results/attention_probe/<model>[-<layout>]/` | `probe.npz`, `drop_weaker.csv`, `signal_*.csv` |
 | `results/attention_router/<model>/` | `policy_comparison.csv`, `threshold_fits.csv` |
+| `adamoss/compare_methods.py` | Every method on accuracy and compute, for all models |
 | `results/attention_examples/` | Example JSON, `figures/`, `example_scores.csv` |
+| `results/comparison/` | `comparison.csv`, `comparison.png` |
 | `results/baselines/<model>-flops-231/`, `qwen2-audio-full-231/` | Baselines with FLOPs per request |
 
 `results/attention_probe/qwen` and `results/attention_probe/qwen2-audio` use the A, T, Q

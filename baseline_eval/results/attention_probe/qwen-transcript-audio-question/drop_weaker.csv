@@ -33,7 +33,7 @@ keep both (no drop),166.0,,,3.2243,0.0,,,,,,
 "drop weaker, fixed layer",149.0,2.0,229.0,5.5746,-0.7289,0.0095,0.0919,question,mass,25.0,
 "drop weaker, fixed layer",152.0,6.0,225.0,5.6266,-0.7451,0.0288,0.1934,question,mass,26.0,
 "drop weaker, fixed layer",152.0,7.0,224.0,5.7272,-0.7763,0.0288,0.1934,question,mass,27.0,
-"drop weaker, layer chosen by CV",161.0,,,,,,,question,mass,14.0,0.0
+"drop weaker, layer chosen by CV",161.0,,,4.3973,-0.3638,,,question,mass,14.0,0.0
 "drop weaker, mean over layers",163.0,230.0,1.0,4.1925,-0.3003,0.6636,1.0,question,per token,,
 "drop weaker, fixed layer",163.0,226.0,5.0,1.7012,0.4724,0.6636,1.0,question,per token,0.0,
 "drop weaker, fixed layer",162.0,231.0,0.0,1.7805,0.4478,0.5034,1.0,question,per token,1.0,
@@ -63,7 +63,7 @@ keep both (no drop),166.0,,,3.2243,0.0,,,,,,
 "drop weaker, fixed layer",162.0,223.0,8.0,4.0231,-0.2478,0.5235,1.0,question,per token,25.0,
 "drop weaker, fixed layer",162.0,229.0,2.0,4.1032,-0.2726,0.5034,1.0,question,per token,26.0,
 "drop weaker, fixed layer",162.0,227.0,4.0,4.1978,-0.3019,0.5034,1.0,question,per token,27.0,
-"drop weaker, layer chosen by CV",162.6,,,,,,,question,per token,16.0,0.8
+"drop weaker, layer chosen by CV",162.6,,,2.9556,0.0833,,,question,per token,16.0,0.8
 "drop weaker, mean over layers",149.0,1.0,230.0,5.7638,-0.7876,0.0095,0.0919,last,mass,,
 "drop weaker, fixed layer",152.0,6.0,225.0,3.2494,-0.0078,0.0336,0.1934,last,mass,0.0,
 "drop weaker, fixed layer",150.0,2.0,229.0,3.3519,-0.0396,0.0139,0.1189,last,mass,1.0,
@@ -93,7 +93,7 @@ keep both (no drop),166.0,,,3.2243,0.0,,,,,,
 "drop weaker, fixed layer",157.0,12.0,219.0,5.5077,-0.7082,0.1496,0.5424,last,mass,25.0,
 "drop weaker, fixed layer",158.0,19.0,212.0,5.5451,-0.7198,0.2005,0.644,last,mass,26.0,
 "drop weaker, fixed layer",160.0,21.0,210.0,5.6298,-0.7461,0.3449,0.8746,last,mass,27.0,
-"drop weaker, layer chosen by CV",161.4,,,,,,,last,mass,22.0,0.92
+"drop weaker, layer chosen by CV",161.4,,,5.084,-0.5768,,,last,mass,22.0,0.92
 "drop weaker, mean over layers",163.0,227.0,4.0,4.1991,-0.3023,0.6636,1.0,last,per token,,
 "drop weaker, fixed layer",162.0,230.0,1.0,1.69,0.4759,0.5034,1.0,last,per token,0.0,
 "drop weaker, fixed layer",162.0,231.0,0.0,1.7805,0.4478,0.5034,1.0,last,per token,1.0,
@@ -123,4 +123,4 @@ keep both (no drop),166.0,,,3.2243,0.0,,,,,,
 "drop weaker, fixed layer",162.0,223.0,8.0,4.0356,-0.2516,0.5034,1.0,last,per token,25.0,
 "drop weaker, fixed layer",162.0,227.0,4.0,4.1084,-0.2742,0.5034,1.0,last,per token,26.0,
 "drop weaker, fixed layer",162.0,228.0,3.0,4.1993,-0.3024,0.5034,1.0,last,per token,27.0,
-"drop weaker, layer chosen by CV",161.5,,,,,,,last,per token,22.0,1.69
+"drop weaker, layer chosen by CV",161.5,,,3.295,-0.0219,,,last,per token,22.0,1.69
